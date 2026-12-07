@@ -1,0 +1,30 @@
+name: selftest
+
+# Runs this action against the demo library in examples/ringbuf:
+# cross-compile with qcc, boot QNX 8.0 in QEMU, run the tests on it.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qnx:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          myqnx-user: ${{ secrets.MYQNX_USER }}
+          myqnx-password: ${{ secrets.MYQNX_PASSWORD }}
+          license-key: ${{ secrets.QNX_LICENSE_KEY }}
+          cache-passphrase: ${{ secrets.QNX_CACHE_PASSPHRASE }}
+          accept-qnx-license: ${{ vars.ACCEPT_QNX_LICENSE }}
+          build: make -C examples/ringbuf CC="qcc -Vgcc_ntox86_64" test_ringbuf
+          files: examples/ringbuf/test_ringbuf
+          test: ./test_ringbuf

@@ -1,0 +1,151 @@
+#!/usr/bin/env bash
+# Install, cache and expose the QNX SDP on a CI runner.
+#
+#   sdp.sh check     decide whether this run has what it needs (secrets, licence consent)
+#   sdp.sh unpack    decrypt a restored cache file into $HOME
+#   sdp.sh install   headless install from the maintainer's own myQNX account and licence key
+#   sdp.sh pack      encrypt the installed SDP into the cache file
+#   sdp.sh env       export the SDP environment to later workflow steps
+#   sdp.sh cleanup   remove the SDP, the licence and the cache file from the runner
+#
+# Nothing from the SDP is ever written to logs, artifacts or an unencrypted cache.
+set -euo pipefail
+
+SDP_DIR="${SETUP_QNX_SDP_DIR:-$HOME/qnx800}"
+LICENSE_DIR="$HOME/.qnx"
+QSC_DIR="${SETUP_QNX_QSC_DIR:-$HOME/qnx}"
+STATE_DIR="${SETUP_QNX_STATE_DIR:-${RUNNER_TEMP:-/tmp}/setup-qnx}"
+CACHE_FILE="$STATE_DIR/sdp.tar.zst.enc"
+CACHE_MAC="$CACHE_FILE.mac"
+QSC_URL="${SETUP_QNX_QSC_URL:-https://www.qnx.com/download/download/79441/qnx-setup-2.0.4-202501021438-linux.run}"
+BASELINE="${SETUP_QNX_BASELINE:-qnx800}"
+PACKAGE="${SETUP_QNX_PACKAGE:-com.qnx.qnx800}"
+
+say()    { printf '%s\n' "$*"; }
+notice() { printf '::notice title=setup-qnx::%s\n' "$*"; }
+fail()   { printf '::error title=setup-qnx::%s\n' "$*"; exit 1; }
+output() { [ -n "${GITHUB_OUTPUT:-}" ] && printf '%s=%s\n' "$1" "$2" >> "$GITHUB_OUTPUT"; return 0; }
+
+need() {
+  local name
+  for name in "$@"; do
+    [ -n "${!name:-}" ] || return 1
+  done
+}
+
+mac_of() {
+  openssl dgst -sha256 -hmac "$QNX_CACHE_PASSPHRASE" -r "$1" | cut -d' ' -f1
+}
+
+cmd_check() {
+  mkdir -p "$STATE_DIR"
+  if ! need MYQNX_USER MYQNX_PASSWORD QNX_LICENSE_KEY QNX_CACHE_PASSPHRASE; then
+    notice "Skipped: the QNX secrets are not available to this run. Pull requests from forks never receive secrets, so QNX tests run after merge or from a branch in this repository."
+    output skipped true
+    return 0
+  fi
+  if [ "${ACCEPT_QNX_LICENSE:-false}" != "true" ]; then
+    fail "Set accept-qnx-license: true. The install accepts the QNX licence terms on behalf of the account in MYQNX_USER, so the account owner has to opt in."
+  fi
+  output skipped false
+}
+
+cmd_unpack() {
+  [ -f "$CACHE_FILE" ] && [ -f "$CACHE_MAC" ] || { output restored false; return 0; }
+  if [ "$(mac_of "$CACHE_FILE")" != "$(cat "$CACHE_MAC")" ]; then
+    notice "The cached SDP did not match its checksum (changed passphrase or damaged cache). Installing again."
+    rm -f "$CACHE_FILE" "$CACHE_MAC"
+    output restored false
+    return 0
+  fi
+  openssl enc -d -aes-256-ctr -pbkdf2 -iter 200000 -pass env:QNX_CACHE_PASSPHRASE -in "$CACHE_FILE" \
+    | zstd -d -T0 | tar -C "$HOME" -xf -
+  rm -f "$CACHE_FILE" "$CACHE_MAC"
+  [ -f "$SDP_DIR/qnxsdp-env.sh" ] || fail "The cached SDP is incomplete. Delete the setup-qnx cache and run again."
+  say "SDP restored from the encrypted cache."
+  output restored true
+}
+
+cmd_install() {
+  local installer="$STATE_DIR/qnx-setup.run" cookies="$STATE_DIR/myqnx.cookies"
+  local clt="$QSC_DIR/qnxsoftwarecenter/qnxsoftwarecenter_clt"
+  mkdir -p "$LICENSE_DIR" "$STATE_DIR"
+
+  say "Signing in to myQNX."
+  curl --silent --show-error --fail --location --cookie-jar "$cookies" \
+    --form-string "userlogin=$MYQNX_USER" --form-string "password=$MYQNX_PASSWORD" \
+    --output /dev/null https://www.qnx.com/account/login.html \
+    || fail "Could not sign in to myQNX. Check MYQNX_USER and MYQNX_PASSWORD."
+
+  say "Downloading QNX Software Center."
+  curl --silent --show-error --fail --location --cookie "$cookies" --output "$installer" "$QSC_URL" \
+    || fail "Could not download QNX Software Center. The account needs a QNX licence deployed to it."
+  rm -f "$cookies"
+  head -c 4 "$installer" | grep -q . || fail "The QNX Software Center download was empty."
+  if head -c 512 "$installer" | grep -qi '<html'; then
+    fail "myQNX returned a web page instead of the installer. The sign-in failed or the account has no licence yet."
+  fi
+  chmod +x "$installer"
+
+  say "Installing QNX Software Center."
+  "$installer" force-override disable-auto-start agree-to-license-terms "$QSC_DIR" > "$STATE_DIR/qsc-install.log" 2>&1 \
+    || fail "QNX Software Center did not install. See the step log on the runner."
+  rm -f "$installer"
+
+  say "Adding the licence key."
+  "$clt" -myqnx.user "$MYQNX_USER" -myqnx.password "$MYQNX_PASSWORD" -addLicenseKey "$QNX_LICENSE_KEY" \
+    > "$STATE_DIR/qsc-license.log" 2>&1 \
+    || fail "The licence key was not accepted for this myQNX account."
+
+  say "Installing QNX SDP 8.0. This takes a while on the first run."
+  "$clt" -myqnx.user "$MYQNX_USER" -myqnx.password "$MYQNX_PASSWORD" \
+    -cleanInstall -mirrorBaseline "$BASELINE" -installBaseline "$PACKAGE" -destination "$SDP_DIR" \
+    > "$STATE_DIR/qsc-sdp.log" 2>&1 \
+    || fail "The SDP did not install. See the step log on the runner."
+
+  [ -f "$SDP_DIR/qnxsdp-env.sh" ] || fail "The SDP installed without qnxsdp-env.sh. Nothing to build with."
+  rm -rf "$QSC_DIR"
+  say "SDP installed."
+}
+
+cmd_pack() {
+  mkdir -p "$STATE_DIR"
+  rm -f "$LICENSE_DIR"/myqnxcookies.auth
+  tar -C "$HOME" -cf - "$(basename "$SDP_DIR")" .qnx | zstd -T0 -3 \
+    | openssl enc -aes-256-ctr -pbkdf2 -iter 200000 -salt -pass env:QNX_CACHE_PASSPHRASE -out "$CACHE_FILE"
+  mac_of "$CACHE_FILE" > "$CACHE_MAC"
+  say "Encrypted SDP cache: $(du -h "$CACHE_FILE" | cut -f1)."
+}
+
+cmd_env() {
+  [ -f "$SDP_DIR/qnxsdp-env.sh" ] || fail "No SDP at $SDP_DIR."
+  # shellcheck disable=SC1091
+  ( set +u; source "$SDP_DIR/qnxsdp-env.sh" > /dev/null
+    {
+      printf 'QNX_HOST=%s\n' "$QNX_HOST"
+      printf 'QNX_TARGET=%s\n' "$QNX_TARGET"
+      printf 'QNX_CONFIGURATION_EXCLUSIVE=%s\n' "${QNX_CONFIGURATION_EXCLUSIVE:-}"
+      printf 'QNX_CONFIGURATION=%s\n' "${QNX_CONFIGURATION:-}"
+      printf 'SETUP_QNX_SDP=%s\n' "$SDP_DIR"
+      printf 'SETUP_QNX_ARCH=%s\n' "${SETUP_QNX_ARCH:-x86_64}"
+      printf 'SETUP_QNX_TOOLCHAIN=%s\n' "${SETUP_QNX_TOOLCHAIN:-}"
+    } >> "${GITHUB_ENV:-/dev/null}"
+    {
+      printf '%s\n' "$QNX_HOST/usr/bin"
+    } >> "${GITHUB_PATH:-/dev/null}"
+  )
+  local version
+  version="$(sed -n 's/.*<version>\(.*\)<\/version>.*/\1/p' "$SDP_DIR"/.packages/*/*.xml 2>/dev/null | sort -V | tail -1 || true)"
+  output sdp-dir "$SDP_DIR"
+  output sdp-version "${version:-8.0}"
+}
+
+cmd_cleanup() {
+  rm -rf "$SDP_DIR" "$LICENSE_DIR" "$QSC_DIR" "$STATE_DIR"
+  say "Removed the SDP and the licence from this runner."
+}
+
+case "${1:-}" in
+  check|unpack|install|pack|env|cleanup) "cmd_$1" ;;
+  *) echo "usage: sdp.sh check|unpack|install|pack|env|cleanup" >&2; exit 2 ;;
+esac

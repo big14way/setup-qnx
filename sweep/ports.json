@@ -1,0 +1,3053 @@
+{
+  "generated_from": "https://github.com/qnx-ports/build-files/tree/835748fdef1cf9cb2cc00e4103d68c187140ba3c",
+  "counts": {
+    "fork": 77,
+    "upstream": 35,
+    "mixed": 19,
+    "no-source": 10
+  },
+  "ports": [
+    {
+      "name": "CANdb",
+      "workflow": "CANdb.yml",
+      "port_dir": "CANdb",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/CANdb",
+          "ref": null,
+          "path": "CANdb",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\ncd CANdb\ngit submodule update --init --recursive\ncd -\nmake -C build-files/ports/CANdb install"
+      ]
+    },
+    {
+      "name": "Catch2",
+      "workflow": "Catch2.yml",
+      "port_dir": "Catch2",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/Catch2",
+          "ref": null,
+          "path": "Catch2",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\ncd Catch2\n./tools/scripts/generateAmalgamatedFiles.py\ncd -\nmake -C build-files/ports/Catch2 install"
+      ]
+    },
+    {
+      "name": "ComputeLibrary",
+      "workflow": "ComputeLibrary.yml",
+      "port_dir": "ComputeLibrary",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/ComputeLibrary",
+          "ref": null,
+          "path": "ComputeLibrary",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 800 ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nBUILD_EXAMPLES=\"ON\" BUILD_TESTING=\"ON\" QNX_PROJECT_ROOT=\"$(pwd)/ComputeLibrary\" make -C build-files/ports/ComputeLibrary install"
+      ]
+    },
+    {
+      "name": "Fast-CDR",
+      "workflow": "Fast-CDR.yml",
+      "port_dir": "Fast-CDR",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "eProsima/Fast-CDR",
+          "ref": "v2.2.5",
+          "path": "Fast-CDR",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/Fast-CDR\" JLEVEL=$(nproc) make -C build-files/ports/Fast-CDR clean install"
+      ]
+    },
+    {
+      "name": "Fast-DDS",
+      "workflow": "Fast-DDS.yml",
+      "port_dir": "asio",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/Fast-DDS",
+          "ref": "qnx_v2.14.4",
+          "path": "Fast-DDS",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/tinyxml2",
+          "ref": null,
+          "path": "tinyxml2",
+          "submodules": false
+        },
+        {
+          "repository": "eProsima/Fast-CDR",
+          "ref": "v2.2.5",
+          "path": "Fast-CDR",
+          "submodules": false
+        },
+        {
+          "repository": "eProsima/foonathan_memory_vendor",
+          "ref": "v1.3.1",
+          "path": "foonathan_memory_vendor",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/asio",
+          "ref": null,
+          "path": "asio",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nWORKSPACE=$PWD\n\ncd asio/asio\n./autogen.sh\ncd $WORKSPACE\nmake -C build-files/ports/asio install -j$(nproc)\n\nQNX_PROJECT_ROOT=\"$(pwd)/Fast-CDR\" JLEVEL=$(nproc) make -C build-files/ports/Fast-CDR clean install\nQNX_PROJECT_ROOT=\"$(pwd)/foonathan_memory_vendor\" JLEVEL=$(nproc) make -C build-files/ports/foonathan_memory_vendor clean install\nJLEVEL=$(nproc) BUILD_TESTING=\"OFF\" QNX_PROJECT_ROOT=\"$(pwd)/tinyxml2\" make -C build-files/ports/tinyxml2 install \nQNX_PROJECT_ROOT=\"$(pwd)/Fast-DDS\" JLEVEL=$(nproc) make -C build-files/ports/Fast-DDS clean install"
+      ]
+    },
+    {
+      "name": "FreeImage",
+      "workflow": "FreeImage.yml",
+      "port_dir": "FreeImage",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/FreeImage",
+          "ref": null,
+          "path": "FreeImage",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nOSLIST=\"nto\" QNX_PROJECT_ROOT=\"$(pwd)/FreeImage\" make -C build-files/ports/FreeImage install"
+      ]
+    },
+    {
+      "name": "METIS",
+      "workflow": "METIS.yml",
+      "port_dir": "METIS",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "KarypisLab/GKlib",
+          "ref": "8bd6bad750b2b0d90800c632cf18e8ee93ad72d7",
+          "path": "GKlib",
+          "submodules": true
+        },
+        {
+          "repository": "qnx-ports/METIS",
+          "ref": null,
+          "path": "METIS",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nWORKSPACE=$PWD\ncd $WORKSPACE/GKlib\ngit apply ../build-files/ports/METIS/patches/GKlib.patch\ncd $WORKSPACE\nmake -C build-files/ports/METIS install"
+      ]
+    },
+    {
+      "name": "OpenBLAS",
+      "workflow": "OpenBLAS.yml",
+      "port_dir": "OpenBLAS",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/OpenBLAS",
+          "ref": null,
+          "path": "OpenBLAS",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nmake -C build-files/ports/OpenBLAS install"
+      ]
+    },
+    {
+      "name": "RetroArch",
+      "workflow": "RetroArch.yml",
+      "port_dir": "RetroPie",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/RetroArch",
+          "ref": "qnx_master",
+          "path": "RetroArch",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nPREFIX=\"/usr/local\" QNX_PROJECT_ROOT=\"$(pwd)/RetroArch\" make -C build-files/ports/RetroPie/RetroArch -j$(nproc)"
+      ]
+    },
+    {
+      "name": "SDL",
+      "workflow": "SDL.yml",
+      "port_dir": "SDL",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/SDL",
+          "ref": "qnx-release-2.0.14",
+          "path": "SDL",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nENABLE_AUDIO=\"no\" PREFIX=\"usr/local\" QNX_PROJECT_ROOT=\"$(pwd)/SDL\" make -C build-files/ports/SDL install -j$(nproc)"
+      ]
+    },
+    {
+      "name": "SDL_ttf",
+      "workflow": "SDL_ttf.yml",
+      "port_dir": "SDL",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/SDL_ttf",
+          "ref": "qnx-release-2.0.18",
+          "path": "SDL_ttf",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/SDL",
+          "ref": "qnx-release-2.0.14",
+          "path": "SDL",
+          "submodules": false
+        },
+        {
+          "repository": "freetype/freetype",
+          "ref": "VER-2-13-3",
+          "path": "freetype",
+          "submodules": false
+        },
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "path": "meson",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nENABLE_AUDIO=\"no\" PREFIX=\"usr/local\" QNX_PROJECT_ROOT=\"$(pwd)/SDL\" make -C build-files/ports/SDL install -j$(nproc)\n\nchmod +x build-files/ports/freetype/install_all.sh\nJLEVEL=$(nproc) ./build-files/ports/freetype/install_all.sh\nJLEVEL=$(nproc) QNX_PROJECT_ROOT=\"$(pwd)/freetype\" make -C build-files/ports/freetype install\n\nPREFIX=\"usr/local\" QNX_PROJECT_ROOT=\"$(pwd)/SDL_ttf\" make -C build-files/ports/SDL_ttf install -j$(nproc)"
+      ]
+    },
+    {
+      "name": "SuiteSparse",
+      "workflow": "SuiteSparse.yml",
+      "port_dir": "METIS",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/OpenBLAS",
+          "ref": null,
+          "path": "OpenBLAS",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/clapack",
+          "ref": null,
+          "path": "clapack",
+          "submodules": false
+        },
+        {
+          "repository": "KarypisLab/GKlib",
+          "ref": "8bd6bad750b2b0d90800c632cf18e8ee93ad72d7",
+          "path": "GKlib",
+          "submodules": true
+        },
+        {
+          "repository": "qnx-ports/METIS",
+          "ref": null,
+          "path": "METIS",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/SuiteSparse",
+          "ref": null,
+          "path": "SuiteSparse",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\n\nWORKSPACE=$PWD\ncd $WORKSPACE/GKlib\ngit apply ../build-files/ports/METIS/patches/GKlib.patch\ncd $WORKSPACE\nmake -C build-files/ports/METIS install\nmake -C build-files/ports/OpenBLAS install\nQNX_PROJECT_ROOT=\"$(pwd)/clapack\" make -C build-files/ports/clapack install\nQNX_PROJECT_ROOT=\"$(pwd)/gmp\" make -C build-files/ports/gmp clean\nQNX_PROJECT_ROOT=\"$(pwd)/gmp\" make -C build-files/ports/gmp install\nQNX_PROJECT_ROOT=\"$(pwd)/mpfr\" make -C build-files/ports/mpfr clean\nQNX_PROJECT_ROOT=\"$(pwd)/mpfr\" make -C build-files/ports/mpfr install\nmake -C build-files/ports/SuiteSparse install"
+      ]
+    },
+    {
+      "name": "XNNPACK",
+      "workflow": "XNNPACK.yml",
+      "port_dir": "XNNPACK",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/XNNPACK",
+          "ref": "qnx_master",
+          "path": "XNNPACK",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "WORKSPACE=$PWD\nsource ~/qnx/800/qnxsdp-env.sh\nsource /usr/local/qnx/env/bin/activate\ncd $WORKSPACE\nQNX_PROJECT_ROOT=\"$(pwd)/XNNPACK\" make -C build-files/ports/XNNPACK install"
+      ]
+    },
+    {
+      "name": "abseil-cpp",
+      "workflow": "abseil-cpp.yml",
+      "port_dir": "muslflt",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/abseil-cpp",
+          "ref": "qnx_20240116.0",
+          "path": "abseil-cpp",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": null,
+          "path": "muslflt",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": null,
+          "path": "googletest",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/check-tools",
+          "ref": "v0.1.4",
+          "path": "check-tools",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/test-tools",
+          "ref": null,
+          "path": "test-tools",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 800 ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\ntouch build-files/ports/muslflt/nto-arm/a.le.v7/Makefile.dnm\ntouch build-files/ports/muslflt/nto-arm/o.le.v7/Makefile.dnm\ntouch build-files/ports/muslflt/nto-arm/so.le.v7/Makefile.dnm\nif [[ ${{ matrix.qnx_env }} == 800 ]]; then\n  touch build-files/ports/googletest/nto-arm-le-v7/Makefile.dnm\n  touch build-files/ports/abseil-cpp/nto-arm-le-v7/Makefile.dnm\nfi\nBUILD_TESTING=\"OFF\" QNX_PROJECT_ROOT=\"$(pwd)/googletest\" make -C build-files/ports/googletest INSTALL_ROOT_nto=$PWD/stage USE_INSTALL_ROOT=true install\nQNX_PROJECT_ROOT=\"$(pwd)/muslflt\" make -C build-files/ports/muslflt/ INSTALL_ROOT_nto=$PWD/stage USE_INSTALL_ROOT=true install\nBUILD_TESTING=\"ON\" QNX_PROJECT_ROOT=\"$(pwd)/abseil-cpp\" make -C build-files/ports/abseil-cpp INSTALL_ROOT_nto=$PWD/stage USE_INSTALL_ROOT=true install"
+      ]
+    },
+    {
+      "name": "amqp-cpp",
+      "workflow": "amqp-cpp.yml",
+      "port_dir": "libev",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libev",
+          "ref": null,
+          "path": "libev",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/libuv",
+          "ref": null,
+          "path": "libuv",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/AMQP-CPP",
+          "ref": "qnx-v4.3.27",
+          "path": "AMQP-CPP",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nmake -C build-files/ports/libev install",
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nmake -C build-files/ports/libuv install",
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/AMQP-CPP\" make -C build-files/ports/amqp-cpp/ install"
+      ]
+    },
+    {
+      "name": "asio",
+      "workflow": "asio.yml",
+      "port_dir": "asio",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/asio",
+          "ref": null,
+          "path": "asio",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\ncd asio/asio\n./autogen.sh\ncd -\nmake -C build-files/ports/asio install"
+      ]
+    },
+    {
+      "name": "aws-c-cal",
+      "workflow": "aws-c-cal.yml",
+      "port_dir": "aws-c-common",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/aws-c-common",
+          "ref": null,
+          "path": "aws-c-common",
+          "submodules": false
+        },
+        {
+          "repository": "awslabs/aws-c-cal",
+          "ref": "v0.9.10",
+          "path": "aws-c-cal",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nmake -C build-files/ports/aws-c-common install\nmake -C build-files/ports/aws-c-cal install"
+      ]
+    },
+    {
+      "name": "aws-c-common",
+      "workflow": "aws-c-common.yml",
+      "port_dir": "aws-c-common",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/aws-c-common",
+          "ref": null,
+          "path": "aws-c-common",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nmake -C build-files/ports/aws-c-common install"
+      ]
+    },
+    {
+      "name": "aws-c-io",
+      "workflow": "aws-c-io.yml",
+      "port_dir": "epoll",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/epoll",
+          "ref": null,
+          "path": "epoll",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/aws-c-common",
+          "ref": null,
+          "path": "aws-c-common",
+          "submodules": false
+        },
+        {
+          "repository": "awslabs/aws-c-cal",
+          "ref": null,
+          "path": "aws-c-cal",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/s2n-tls",
+          "ref": null,
+          "path": "s2n-tls",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/aws-c-io",
+          "ref": null,
+          "path": "aws-c-io",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nmake -C build-files/ports/epoll install\nmake -C build-files/ports/aws-c-common install\nmake -C build-files/ports/s2n-tls install\nmake -C build-files/ports/aws-c-cal install\nmake -C build-files/ports/aws-c-io install"
+      ]
+    },
+    {
+      "name": "aws-crt-cpp",
+      "workflow": "aws-crt-cpp.yml",
+      "port_dir": "epoll",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/epoll",
+          "ref": null,
+          "path": "epoll",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/aws-crt-cpp",
+          "ref": null,
+          "path": "aws-crt-cpp",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nmake -C build-files/ports/epoll install\nmake -C build-files/ports/aws-crt-cpp install"
+      ]
+    },
+    {
+      "name": "azure-iot-sdk-c",
+      "workflow": "azure-iot-sdk-c.yml",
+      "port_dir": "azure-iot-sdk-c",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/azure-iot-sdk-c",
+          "ref": null,
+          "path": "azure-iot-sdk-c",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nWORKSPACE=$PWD\ncd $WORKSPACE/build-files/ports/azure-iot-sdk-c\n./scripts/patch.sh $WORKSPACE/azure-iot-sdk-c\ncd $WORKSPACE\nQNX_PROJECT_ROOT=\"$(pwd)/azure-iot-sdk-c\" make -C build-files/ports/azure-iot-sdk-c install"
+      ]
+    },
+    {
+      "name": "bash",
+      "workflow": "bash.yml",
+      "port_dir": "bash",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/bash",
+          "ref": null,
+          "path": "bash",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/bash\" JLEVEL=$(nproc) make -C build-files/ports/bash install"
+      ]
+    },
+    {
+      "name": "benchmark",
+      "workflow": "benchmark.yml",
+      "port_dir": "googletest",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/benchmark",
+          "ref": null,
+          "path": "benchmark",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": null,
+          "path": "googletest",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nBUILD_TESTING=\"OFF\" QNX_PROJECT_ROOT=\"$(pwd)/googletest\" make -C build-files/ports/googletest install\nQNX_PROJECT_ROOT=\"$(pwd)/benchmark\" make -C build-files/ports/benchmark install"
+      ]
+    },
+    {
+      "name": "boost",
+      "workflow": "boost.yml",
+      "port_dir": "boost",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "boostorg/boost",
+          "ref": "boost-1.82.0",
+          "path": "boost",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nWORKSPACE=$PWD\ncd boost/tools/build\ngit apply ../../../build-files/ports/boost/tools_qnx.patch\ncd $WORKSPACE\ncd boost/libs/asio && git apply ../../../build-files/ports/boost/asio_1.82.0_qnx.patch\ncd $WORKSPACE\nQNX_PROJECT_ROOT=\"$(pwd)/boost\" make -C build-files/ports/boost install"
+      ]
+    },
+    {
+      "name": "brotli",
+      "workflow": "brotli.yml",
+      "port_dir": "brotli",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/brotli",
+          "ref": null,
+          "path": "brotli",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/brotli\" make -C build-files/ports/brotli install"
+      ]
+    },
+    {
+      "name": "bzip2",
+      "workflow": "bzip2.yml",
+      "port_dir": "bzip2",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libarchive/bzip2",
+          "ref": "bzip2-1.0.8",
+          "path": "bzip2",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/bzip2\" JLEVEL=$(nproc) make -C build-files/ports/bzip2 install"
+      ]
+    },
+    {
+      "name": "c-ares",
+      "workflow": "c-ares.yml",
+      "port_dir": "googletest",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": null,
+          "path": "googletest",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/c-ares",
+          "ref": null,
+          "path": "c-ares",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nWORKSPACE=$PWD\nPREFIX=\"/usr\" BUILD_TESTING=\"OFF\" QNX_PROJECT_ROOT=\"$(pwd)/googletest\" make -C build-files/ports/googletest install\ncd $WORKSPACE/c-ares\n./buildconf\ncd $WORKSPACE\nQNX_PROJECT_ROOT=\"$(pwd)/c-ares\" make -C build-files/ports/c-ares install"
+      ]
+    },
+    {
+      "name": "cJSON",
+      "workflow": "cJSON.yml",
+      "port_dir": "cJSON",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/cJSON",
+          "ref": null,
+          "path": "cJSON",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nBUILD_TESTING=\"ON\" QNX_PROJECT_ROOT=\"$(pwd)/cJSON\" make -C build-files/ports/cJSON install"
+      ]
+    },
+    {
+      "name": "cairo",
+      "workflow": "cairo.yml",
+      "port_dir": "cairo",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "path": "meson",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nchmod +x ./build-files/ports/cairo/install_all.sh \nJLEVEL=$(nproc) ./build-files/ports/cairo/install_all.sh\ngit clone -b 1.18.2 https://gitlab.freedesktop.org/cairo/cairo.git\nJLEVEL=$(nproc) QNX_PROJECT_ROOT=\"$(pwd)/cairo\" make -C build-files/ports/cairo install"
+      ]
+    },
+    {
+      "name": "capnproto",
+      "workflow": "capnproto.yml",
+      "port_dir": "muslflt",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/capnproto",
+          "ref": null,
+          "path": "capnproto",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": null,
+          "path": "muslflt",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nQNX_PROJECT_ROOT=\"$(pwd)/muslflt\" make -C build-files/ports/muslflt/ install\nBUILD_TESTING=\"ON\" QNX_PROJECT_ROOT=\"$(pwd)/capnproto\" make -C build-files/ports/capnproto install"
+      ]
+    },
+    {
+      "name": "ceres-solver",
+      "workflow": "ceres-solver.yml",
+      "port_dir": "muslflt",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": null,
+          "path": "muslflt",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/eigen",
+          "ref": null,
+          "path": "eigen",
+          "submodules": false
+        },
+        {
+          "repository": "ceres-solver/ceres-solver",
+          "ref": "2.2.0",
+          "path": "ceres-solver",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\ntouch build-files/ports/muslflt/nto-arm/Makefile.dnm\nQNX_PROJECT_ROOT=\"$(pwd)/muslflt\" make -C build-files/ports/muslflt/ install\nQNX_PROJECT_ROOT=\"$(pwd)/eigen\" make -C build-files/ports/eigen install\nmake -C build-files/ports/ceres-solver install"
+      ]
+    },
+    {
+      "name": "check",
+      "workflow": "check.yml",
+      "port_dir": "check",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/check",
+          "ref": "qnx-0.15.2_p0",
+          "path": "check",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nBUILD_TESTING=\"ON\" QNX_PROJECT_ROOT=\"$(pwd)/check\" make -C build-files/ports/check install"
+      ]
+    },
+    {
+      "name": "chrony",
+      "workflow": "chrony.yml",
+      "port_dir": "gmp",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/gnutls",
+          "ref": "qnx-3.6.15",
+          "path": "gnutls",
+          "submodules": false
+        },
+        {
+          "repository": "gnutls/nettle",
+          "ref": "nettle_3.8.1_release_20220727",
+          "path": "nettle",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/gmp\" make -C build-files/ports/gmp install",
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\ncd gnutls\ngit submodule update --init --recursive\n./bootstrap\ncd ..\nQNX_PROJECT_ROOT=\"$(pwd)/gnutls\" make -C build-files/ports/gnutls install",
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/nettle\" make -C build-files/ports/nettle clean\nQNX_PROJECT_ROOT=\"$(pwd)/nettle\" make -C build-files/ports/nettle install",
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/chrony\" make -C build-files/ports/chrony clean\nQNX_PROJECT_ROOT=\"$(pwd)/chrony\" make -C build-files/ports/chrony install"
+      ]
+    },
+    {
+      "name": "clapack",
+      "workflow": "clapack.yml",
+      "port_dir": "clapack",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/clapack",
+          "ref": null,
+          "path": "clapack",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nQNX_PROJECT_ROOT=\"$(pwd)/clapack\" make -C build-files/ports/clapack install"
+      ]
+    },
+    {
+      "name": "cpuinfo",
+      "workflow": "cpuinfo.yml",
+      "port_dir": "cpuinfo",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/cpuinfo",
+          "ref": null,
+          "path": "cpuinfo",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nQNX_PROJECT_ROOT=\"$(pwd)/cpuinfo\" make -C build-files/ports/cpuinfo install"
+      ]
+    },
+    {
+      "name": "csmith",
+      "workflow": "csmith.yml",
+      "port_dir": "csmith",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/csmith",
+          "ref": null,
+          "path": "csmith",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/csmith\" make -C build-files/ports/csmith install"
+      ]
+    },
+    {
+      "name": "cunit",
+      "workflow": "cunit.yml",
+      "port_dir": "cunit",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "jacklicn/CUnit",
+          "ref": "v2.1-3",
+          "path": "CUnit",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/CUnit\" make -C build-files/ports/cunit/ install"
+      ]
+    },
+    {
+      "name": "dlt-daemon",
+      "workflow": "dlt-daemon.yml",
+      "port_dir": "dlt-daemon",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/dlt-daemon",
+          "ref": null,
+          "path": "dlt-daemon",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nBUILD_TESTING=\"ON\" QNX_PROJECT_ROOT=\"$(pwd)/dlt-daemon\" make -C build-files/ports/dlt-daemon install"
+      ]
+    },
+    {
+      "name": "dnsmasq",
+      "workflow": "dnsmasq.yml",
+      "port_dir": "dnsmasq",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/dnsmasq",
+          "ref": "qnx-v2.92",
+          "path": "dnsmasq",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\n  make -C build-files/ports/dnsmasq/ install\nelse\n  source ~/qnx/710/qnxsdp-env.sh\n  USE_IOSOCK=true make -C build-files/ports/dnsmasq/ install\nfi"
+      ]
+    },
+    {
+      "name": "dump1090",
+      "workflow": "dump1090.yml",
+      "port_dir": "libusb",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/dump1090",
+          "ref": null,
+          "path": "dump1090",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/rtl-sdr",
+          "ref": null,
+          "path": "rtl-sdr",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/libusb",
+          "ref": null,
+          "path": "libusb",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/libusb\" make -C build-files/ports/libusb/ install\nQNX_PROJECT_ROOT=\"$(pwd)/rtl-sdr\" make -C build-files/ports/rtl-sdr/ install\nQNX_PROJECT_ROOT=\"$(pwd)/dump1090\" make -C build-files/ports/dump1090/ install"
+      ]
+    },
+    {
+      "name": "eigen",
+      "workflow": "eigen.yml",
+      "port_dir": "muslflt",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/eigen",
+          "ref": null,
+          "path": "eigen",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": null,
+          "path": "muslflt",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nQNX_PROJECT_ROOT=\"$(pwd)/muslflt\" make -C build-files/ports/muslflt/ install\nQNX_PROJECT_ROOT=\"$(pwd)/eigen\" make -C build-files/ports/eigen install"
+      ]
+    },
+    {
+      "name": "epoll",
+      "workflow": "epoll.yml",
+      "port_dir": "epoll",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/epoll",
+          "ref": null,
+          "path": "epoll",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nmake -C build-files/ports/epoll install"
+      ]
+    },
+    {
+      "name": "farmhash",
+      "workflow": "farmhash.yml",
+      "port_dir": "tinyxml2",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/tinyxml2",
+          "ref": null,
+          "path": "tinyxml2",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nBUILD_TESTING=\"ON\" QNX_PROJECT_ROOT=\"$(pwd)/tinyxml2\" make -C build-files/ports/tinyxml2 install"
+      ]
+    },
+    {
+      "name": "flatbuffers",
+      "workflow": "flatbuffers.yml",
+      "port_dir": "flatbuffers",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/flatbuffers",
+          "ref": "qnx-v25.9.23",
+          "path": "flatbuffers",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 800 ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nBUILD_TESTING=ON QNX_PROJECT_ROOT=\"$(pwd)/flatbuffers\" make -C build-files/ports/flatbuffers INSTALL_ROOT_linux=$PWD/stage USE_INSTALL_ROOT=true install"
+      ]
+    },
+    {
+      "name": "fontconfig",
+      "workflow": "fontconfig.yml",
+      "port_dir": "fontconfig",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "path": "meson",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nchmod +x ./build-files/ports/fontconfig/install_all.sh \nJLEVEL=$(nproc) ./build-files/ports/fontconfig/install_all.sh\ngit clone -b 2.16.0 https://gitlab.freedesktop.org/fontconfig/fontconfig.git \nJLEVEL=$(nproc) QNX_PROJECT_ROOT=\"$(pwd)/fontconfig\" make -C build-files/ports/fontconfig install"
+      ]
+    },
+    {
+      "name": "foonathan_memory_vendor",
+      "workflow": "foonathan_memory_vendor.yml",
+      "port_dir": "foonathan_memory_vendor",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "eProsima/foonathan_memory_vendor",
+          "ref": "v1.3.1",
+          "path": "foonathan_memory_vendor",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/foonathan_memory_vendor\" JLEVEL=$(nproc) make -C build-files/ports/foonathan_memory_vendor clean install"
+      ]
+    },
+    {
+      "name": "freetype",
+      "workflow": "freetype.yml",
+      "port_dir": "freetype",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "freetype/freetype",
+          "ref": "VER-2-13-3",
+          "path": "freetype",
+          "submodules": false
+        },
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "path": "meson",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nchmod +x build-files/ports/freetype/install_all.sh\nJLEVEL=$(nproc) ./build-files/ports/freetype/install_all.sh \nJLEVEL=$(nproc) QNX_PROJECT_ROOT=\"$(pwd)/freetype\" make -C build-files/ports/freetype install"
+      ]
+    },
+    {
+      "name": "fribidi",
+      "workflow": "fribidi.yml",
+      "port_dir": "fribidi",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "mesonbuild/meson",
+          "ref": null,
+          "path": "meson",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/fribidi",
+          "ref": null,
+          "path": "fribidi",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nQNX_PROJECT_ROOT=\"$(pwd)/fribidi\" make -C build-files/ports/fribidi/ JLEVEL=$(nproc) install"
+      ]
+    },
+    {
+      "name": "gdk-pixbuf",
+      "workflow": "gdk-pixbuf.yml",
+      "port_dir": "gdk-pixbuf",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "GNOME/gdk-pixbuf",
+          "ref": "2.42.12",
+          "path": "gdk-pixbuf",
+          "submodules": false
+        },
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "path": "meson",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nchmod +x build-files/ports/gdk-pixbuf/install_all.sh\nJLEVEL=$(nproc) ./build-files/ports/gdk-pixbuf/install_all.sh \nJLEVEL=$(nproc) QNX_PROJECT_ROOT=\"$(pwd)/gdk-pixbuf\" make -C build-files/ports/gdk-pixbuf install"
+      ]
+    },
+    {
+      "name": "gettext-runtime",
+      "workflow": "gettext-runtime.yml",
+      "port_dir": "gettext-runtime",
+      "kind": "no-source",
+      "sources": [],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nwget https://ftp.gnu.org/pub/gnu/gettext/gettext-0.23.1.tar.gz && tar -xf gettext-0.23.1.tar.gz\nQNX_PROJECT_ROOT=\"$(pwd)/gettext-0.23.1/gettext-runtime\" JLEVEL=$(nproc) make -C build-files/ports/gettext-runtime clean install"
+      ]
+    },
+    {
+      "name": "gflags",
+      "workflow": "gflags.yml",
+      "port_dir": "gflags",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "gflags/gflags",
+          "ref": "v2.2.2",
+          "path": "gflags",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nmake -C build-files/ports/gflags install"
+      ]
+    },
+    {
+      "name": "glib",
+      "workflow": "glib.yml",
+      "port_dir": "glib",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/glib",
+          "ref": "qnx-2.82.2",
+          "path": "glib",
+          "submodules": false
+        },
+        {
+          "repository": "GNOME/glib",
+          "ref": "2.84.3",
+          "path": "glib",
+          "submodules": false
+        },
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "path": "meson",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nchmod +x ./build-files/ports/glib/install_all.sh \nJLEVEL=$(nproc) ./build-files/ports/glib/install_all.sh\nJLEVEL=$(nproc) QNX_PROJECT_ROOT=\"$(pwd)/glib\" make -C build-files/ports/glib install"
+      ]
+    },
+    {
+      "name": "glog",
+      "workflow": "glog.yml",
+      "port_dir": "googletest",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/glog",
+          "ref": null,
+          "path": "glog",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/gflags",
+          "ref": null,
+          "path": "gflags",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": null,
+          "path": "googletest",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nmake -C build-files/ports/googletest install\nmake -C build-files/ports/gflags install\nmake -C build-files/ports/glog install"
+      ]
+    },
+    {
+      "name": "gmp",
+      "workflow": "gmp.yml",
+      "port_dir": "gmp",
+      "kind": "no-source",
+      "sources": [],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nJLEVEL=$(nproc) QNX_PROJECT_ROOT=\"$(pwd)/gmp\" make -C build-files/ports/gmp install"
+      ]
+    },
+    {
+      "name": "gnutls",
+      "workflow": "gnutls.yml",
+      "port_dir": "gmp",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "gnutls/nettle",
+          "ref": null,
+          "path": "nettle",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/gnutls",
+          "ref": "qnx-3.6.15",
+          "path": "gnutls",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/gmp\" make -C build-files/ports/gmp install",
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/nettle\" make -C build-files/ports/nettle install",
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\ncd gnutls\ngit submodule update --init --recursive\n./bootstrap\ncd ..\nQNX_PROJECT_ROOT=\"$(pwd)/gnutls\" make -C build-files/ports/gnutls install"
+      ]
+    },
+    {
+      "name": "googletest",
+      "workflow": "googletest.yml",
+      "port_dir": "googletest",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": null,
+          "path": "googletest",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/check-tools",
+          "ref": "v0.1.4",
+          "path": "check-tools",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/test-tools",
+          "ref": null,
+          "path": "test-tools",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 800 ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\n  touch build-files/ports/googletest/nto-arm-le-v7/Makefile.dnm\n  BUILD_TESTING=\"ON\"\nelse\n  source ~/qnx/710/qnxsdp-env.sh\n  BUILD_TESTING=\"OFF\"\nfi\nBUILD_TESTING=${BUILD_TESTING} make -C build-files/ports/googletest INSTALL_ROOT_nto=$PWD/stage USE_INSTALL_ROOT=true install"
+      ]
+    },
+    {
+      "name": "graphene",
+      "workflow": "graphene.yml",
+      "port_dir": "graphene",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "mesonbuild/meson",
+          "ref": null,
+          "path": "meson",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/graphene",
+          "ref": null,
+          "path": "graphene",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nQNX_PROJECT_ROOT=\"$(pwd)/graphene\" make -C build-files/ports/graphene/ JLEVEL=$(nproc) install"
+      ]
+    },
+    {
+      "name": "graphite",
+      "workflow": "graphite.yml",
+      "port_dir": "graphite",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "silnrsi/graphite",
+          "ref": "1.3.14",
+          "path": "graphite",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/graphite\" JLEVEL=$(nproc) make -C build-files/ports/graphite install"
+      ]
+    },
+    {
+      "name": "grpc",
+      "workflow": "grpc.yml",
+      "port_dir": "muslflt",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": null,
+          "path": "muslflt",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": null,
+          "path": "googletest",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/abseil-cpp",
+          "ref": null,
+          "path": "abseil-cpp",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/benchmark",
+          "ref": null,
+          "path": "benchmark",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/grpc",
+          "ref": null,
+          "path": "grpc",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": null,
+          "path": "muslflt",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": null,
+          "path": "googletest",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/abseil-cpp",
+          "ref": null,
+          "path": "abseil-cpp",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/grpc",
+          "ref": null,
+          "path": "grpc",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": null,
+          "path": "muslflt",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": null,
+          "path": "googletest",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/abseil-cpp",
+          "ref": null,
+          "path": "abseil-cpp",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/grpc",
+          "ref": null,
+          "path": "grpc",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 800 ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse \n  source ~/qnx/710/qnxsdp-env.sh\nfi\nWORKSPACE=$PWD\nCPULIST=aarch64 QNX_PROJECT_ROOT=\"$(pwd)/muslflt\" make -C build-files/ports/muslflt/ install\nCPULIST=aarch64 BUILD_TESTING=\"OFF\" QNX_PROJECT_ROOT=\"$(pwd)/googletest\" make -C build-files/ports/googletest/ install\nCPULIST=aarch64 QNX_SEVEN_COMPAT=\"true\" QNX_PROJECT_ROOT=\"$(pwd)/abseil-cpp\" make -C build-files/ports/abseil-cpp/ install\ncd grpc\ngit submodule update --init\ncd third_party/googletest\ngit remote add qnx https://github.com/qnx-ports/googletest.git\ngit fetch --all\ngit switch qnx_v1.13.0 \ngit pull\ncd $WORKSPACE/grpc/third_party/protobuf\ngit remote add qnx https://github.com/qnx-ports/protobuf.git\ngit fetch --all\ngit switch qnx-v27.2\ngit pull\ngit submodule update --init\ncd $WORKSPACE\nCONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/host install\nCPULIST=aarch64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/default install\nCPULIST=aarch64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/io_sock install\nCPULIST=aarch64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" make -C build-files/ports/grpc/examples-default install\nCPULIST=aarch64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" make -C build-files/ports/grpc/examples-io_sock install",
+        "if [[ ${{ matrix.qnx_env }} == 800 ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse \n  source ~/qnx/710/qnxsdp-env.sh\nfi\nWORKSPACE=$PWD\nCPULIST=x86_64 QNX_PROJECT_ROOT=\"$(pwd)/muslflt\" make -C build-files/ports/muslflt/ install\nCPULIST=x86_64 BUILD_TESTING=\"OFF\" QNX_PROJECT_ROOT=\"$(pwd)/googletest\" make -C build-files/ports/googletest/ install\nCPULIST=x86_64 QNX_SEVEN_COMPAT=\"true\" QNX_PROJECT_ROOT=\"$(pwd)/abseil-cpp\" make -C build-files/ports/abseil-cpp/ install\ncd grpc\ngit submodule update --init\ncd third_party/googletest\ngit remote add qnx https://github.com/qnx-ports/googletest.git\ngit fetch --all\ngit switch qnx_v1.13.0 \ngit pull\ncd $WORKSPACE/grpc/third_party/protobuf\ngit remote add qnx https://github.com/qnx-ports/protobuf.git\ngit fetch --all\ngit switch qnx-v27.2\ngit pull\ngit submodule update --init\ncd $WORKSPACE\nCONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/host install\nCPULIST=x86_64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/default install\nCPULIST=x86_64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/io_sock install\nCPULIST=x86_64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" make -C build-files/ports/grpc/examples-default install\nCPULIST=x86_64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" make -C build-files/ports/grpc/examples-io_sock install",
+        "source ~/qnx/710/qnxsdp-env.sh\nWORKSPACE=$PWD\nCPULIST=arm QNX_PROJECT_ROOT=\"$(pwd)/muslflt\" make -C build-files/ports/muslflt/ install\nCPULIST=arm BUILD_TESTING=\"OFF\" QNX_PROJECT_ROOT=\"$(pwd)/googletest\" make -C build-files/ports/googletest/ install\nCPULIST=arm QNX_SEVEN_COMPAT=\"true\" QNX_PROJECT_ROOT=\"$(pwd)/abseil-cpp\" make -C build-files/ports/abseil-cpp/ install\ncd grpc\ngit submodule update --init\ncd third_party/googletest\ngit remote add qnx https://github.com/qnx-ports/googletest.git\ngit fetch --all\ngit switch qnx_v1.13.0 \ngit pull\ncd $WORKSPACE/grpc/third_party/protobuf\ngit remote add qnx https://github.com/qnx-ports/protobuf.git\ngit fetch --all\ngit switch qnx-v27.2\ngit pull\ngit submodule update --init\ncd $WORKSPACE\nCONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/host install\nCPULIST=arm CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/default install\nCPULIST=arm CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/io_sock install\nCPULIST=arm CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" make -C build-files/ports/grpc/examples-default install\nCPULIST=arm CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" make -C build-files/ports/grpc/examples-io_sock install"
+      ]
+    },
+    {
+      "name": "gtk",
+      "workflow": "gtk.yml",
+      "port_dir": "gtk",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/gtk",
+          "ref": null,
+          "path": "gtk",
+          "submodules": false
+        },
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.3.1",
+          "path": "meson",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nQNX_PROJECT_ROOT=\"$(pwd)/gtk\" make INSTALL_ROOT_nto=/tmp/staging USE_INSTALL_ROOT=true -C build-files/ports/gtk JLEVEL=$(nproc) install"
+      ]
+    },
+    {
+      "name": "gtsam",
+      "workflow": "gtsam.yml",
+      "port_dir": "boost",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "boostorg/boost",
+          "ref": "boost-1.82.0",
+          "path": "boost",
+          "submodules": true
+        },
+        {
+          "repository": "qnx-ports/gtsam",
+          "ref": null,
+          "path": "gtsam",
+          "submodules": false
+        },
+        {
+          "repository": "boostorg/boost",
+          "ref": "boost-1.82.0",
+          "path": "boost",
+          "submodules": true
+        },
+        {
+          "repository": "qnx-ports/gtsam",
+          "ref": "qnx_4.3a0",
+          "path": "gtsam",
+          "submodules": false
+        },
+        {
+          "repository": "boostorg/boost",
+          "ref": "boost-1.82.0",
+          "path": "boost",
+          "submodules": true
+        },
+        {
+          "repository": "borglab/gtsam",
+          "ref": "develop",
+          "path": "gtsam",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nWORKSPACE=$PWD\ncd boost/tools/build\ngit apply $WORKSPACE/build-files/ports/boost/tools_qnx.patch\ncd $WORKSPACE\nPREFIX=\"/usr/local\" QNX_PROJECT_ROOT=\"$(pwd)/boost\" make -C build-files/ports/boost install -j$(nproc)\nPREFIX=\"/usr/local\" QNX_PROJECT_ROOT=\"$(pwd)/gtsam\" INSTALL_TESTS=\"false\" make -C build-files/ports/gtsam install -j$(nproc)",
+        "source ~/qnx/800/qnxsdp-env.sh\nWORKSPACE=$PWD\ncd boost/tools/build\ngit apply $WORKSPACE/build-files/ports/boost/tools_qnx.patch\ncd $WORKSPACE\nPREFIX=\"/usr/local\" QNX_PROJECT_ROOT=\"$(pwd)/boost\" make -C build-files/ports/boost install -j$(nproc)\nPREFIX=\"/usr/local\" QNX_PROJECT_ROOT=\"$(pwd)/gtsam\" INSTALL_TESTS=\"false\" make -C build-files/ports/gtsam install -j$(nproc)",
+        "source ~/qnx/800/qnxsdp-env.sh\nWORKSPACE=$PWD\ncd boost/tools/build\ngit apply $WORKSPACE/build-files/ports/boost/tools_qnx.patch\ncd $WORKSPACE\nQNX_PROJECT_ROOT=\"$(pwd)/boost\" make -C build-files/ports/boost install\nQNX_PROJECT_ROOT=\"$(pwd)/gtsam\" INSTALL_TESTS=\"false\" make -C build-files/ports/gtsam install"
+      ]
+    },
+    {
+      "name": "harfbuzz",
+      "workflow": "harfbuzz.yml",
+      "port_dir": "harfbuzz",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "harfbuzz/harfbuzz",
+          "ref": "10.2.0",
+          "path": "harfbuzz",
+          "submodules": false
+        },
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "path": "meson",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nchmod +x build-files/ports/harfbuzz/install_all.sh\nJLEVEL=$(nproc) ./build-files/ports/harfbuzz/install_all.sh \nJLEVEL=$(nproc) QNX_PROJECT_ROOT=\"$(pwd)/harfbuzz\" make -C build-files/ports/harfbuzz install"
+      ]
+    },
+    {
+      "name": "icu",
+      "workflow": "icu.yml",
+      "port_dir": "icu",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/icu",
+          "ref": null,
+          "path": "icu",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/icu\" MAKE_BUILD_TEST=true JLEVEL=$(nproc) make -C build-files/ports/icu clean install"
+      ]
+    },
+    {
+      "name": "jansson",
+      "workflow": "jansson.yml",
+      "port_dir": "muslflt",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": null,
+          "path": "muslflt",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/jansson",
+          "ref": null,
+          "path": "jansson",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nQNX_PROJECT_ROOT=\"$(pwd)/muslflt\" make -C build-files/ports/muslflt/ install JLEVEL=$(nproc)\nmake -C build-files/ports/jansson install -j$(nproc)"
+      ]
+    },
+    {
+      "name": "kineto",
+      "workflow": "kineto.yml",
+      "port_dir": "kineto",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/kineto",
+          "ref": "qnx_main",
+          "path": "kineto",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "WORKSPACE=$PWD\nif [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nsource /usr/local/qnx/env/bin/activate\ncd kineto && git submodule update --init --recursive\ncd $WORKSPACE\nQNX_PROJECT_ROOT=\"$(pwd)/kineto/libkineto\" make -C build-files/ports/kineto install"
+      ]
+    },
+    {
+      "name": "lely-core",
+      "workflow": "lely-core.yml",
+      "port_dir": "lely-core",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/lely-core",
+          "ref": null,
+          "path": "lely-core",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\ncd lely-core\nautoreconf -i\ncd -\nmake -C build-files/ports/lely-core install"
+      ]
+    },
+    {
+      "name": "libcamera",
+      "workflow": "libcamera.yml",
+      "port_dir": "libyaml",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libyaml",
+          "ref": null,
+          "path": "libyaml",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/libcamera",
+          "ref": null,
+          "path": "libcamera",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nPREFIX=\"/usr\" QNX_PROJECT_ROOT=\"$(pwd)/libyaml\" make -C build-files/ports/libyaml install\nPREFIX=\"/usr\" QNX_PROJECT_ROOT=\"$(pwd)/libcamera\" make -C build-files/ports/libcamera install"
+      ]
+    },
+    {
+      "name": "libdatrie",
+      "workflow": "libdatrie.yml",
+      "port_dir": "libdatrie",
+      "kind": "no-source",
+      "sources": [],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nwget https://github.com/tlwg/libdatrie/releases/download/v0.2.13/libdatrie-0.2.13.tar.xz && tar -xf libdatrie-0.2.13.tar.xz\nQNX_PROJECT_ROOT=\"$(pwd)/libdatrie-0.2.13\" JLEVEL=$(nproc) make -C build-files/ports/libdatrie clean install"
+      ]
+    },
+    {
+      "name": "libev",
+      "workflow": "libev.yml",
+      "port_dir": "libev",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libev",
+          "ref": null,
+          "path": "libev",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nmake -C build-files/ports/libev install"
+      ]
+    },
+    {
+      "name": "libevent",
+      "workflow": "libevent.yml",
+      "port_dir": "libevent",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libevent",
+          "ref": "${{ matrix.version.ref }}",
+          "path": "libevent",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nmake -C build-files/ports/libevent install VERSION=${{ matrix.version.dir }}"
+      ]
+    },
+    {
+      "name": "libexpat",
+      "workflow": "libexpat.yml",
+      "port_dir": "libexpat",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libexpat/libexpat",
+          "ref": "R_2_6_4",
+          "path": "libexpat",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/libexpat/expat\" JLEVEL=$(nproc) make -C build-files/ports/libexpat install"
+      ]
+    },
+    {
+      "name": "libffi",
+      "workflow": "libffi.yml",
+      "port_dir": "libffi",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libffi/libffi",
+          "ref": "v3.2.1",
+          "path": "libffi",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nJLEVEL=$(nproc) QNX_PROJECT_ROOT=\"$(pwd)/libffi\" make -C build-files/ports/libffi clean install"
+      ]
+    },
+    {
+      "name": "libiconv",
+      "workflow": "libiconv.yml",
+      "port_dir": "libiconv",
+      "kind": "no-source",
+      "sources": [],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nwget https://ftpmirror.gnu.org/gnu/libiconv/libiconv-1.18.tar.gz && tar -xf libiconv-1.18.tar.gz\nQNX_PROJECT_ROOT=\"$(pwd)/libiconv-1.18\" JLEVEL=$(nproc) make -C build-files/ports/libiconv/ clean install"
+      ]
+    },
+    {
+      "name": "libjson",
+      "workflow": "libjson.yml",
+      "port_dir": "libjson",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "vincenthz/libjson",
+          "ref": null,
+          "path": "libjson",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nQNX_PROJECT_ROOT=\"$(pwd)/libjson\" make -C build-files/ports/libjson install"
+      ]
+    },
+    {
+      "name": "libmetal",
+      "workflow": "libmetal.yml",
+      "port_dir": "libmetal",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libmetal",
+          "ref": null,
+          "path": "libmetal",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nmake -C build-files/ports/libmetal"
+      ]
+    },
+    {
+      "name": "libpng",
+      "workflow": "libpng.yml",
+      "port_dir": "libpng",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "pnggroup/libpng",
+          "ref": "v1.6.46",
+          "path": "libpng",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nchmod +x build-files/ports/libpng/install_all.sh\nJLEVEL=$(nproc) ./build-files/ports/libpng/install_all.sh \nJLEVEL=$(nproc) QNX_PROJECT_ROOT=\"$(pwd)/libpng\" make -C build-files/ports/libpng install"
+      ]
+    },
+    {
+      "name": "libretro-cores",
+      "workflow": "libretro-cores.yml",
+      "port_dir": "RetroPie",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libretro/libretro-2048",
+          "ref": null,
+          "path": "libretro-2048",
+          "submodules": false
+        },
+        {
+          "repository": "Javanaise/mrboom-libretro",
+          "ref": null,
+          "path": "mrboom-libretro",
+          "submodules": true
+        },
+        {
+          "repository": "libretro/libretro-samples",
+          "ref": null,
+          "path": "libretro-samples",
+          "submodules": false
+        },
+        {
+          "repository": "Jakz/retro8",
+          "ref": null,
+          "path": "retro8",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nPREFIX=\"/usr/local\" make -C build-files/ports/RetroPie/libretro-cores/2048 JLEVEL=$(nproc)",
+        "source ~/qnx/800/qnxsdp-env.sh\nPREFIX=\"/usr/local\" make -C build-files/ports/RetroPie/libretro-cores/mrboom JLEVEL=$(nproc)",
+        "source ~/qnx/800/qnxsdp-env.sh\nPREFIX=\"/usr/local\" make -C build-files/ports/RetroPie/libretro-cores/test JLEVEL=$(nproc)",
+        "source ~/qnx/800/qnxsdp-env.sh\nPREFIX=\"/usr/local\" make -C build-files/ports/RetroPie/libretro-cores/retro8 JLEVEL=$(nproc)"
+      ]
+    },
+    {
+      "name": "libsndfile",
+      "workflow": "libsndfile.yml",
+      "port_dir": "libsndfile",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libsndfile/libsndfile",
+          "ref": "1.2.2",
+          "path": "libsndfile",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nmake -C build-files/ports/libsndfile install"
+      ]
+    },
+    {
+      "name": "libssh2",
+      "workflow": "libssh2.yml",
+      "port_dir": "libssh2",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libssh2",
+          "ref": "qnx-libssh2-1.11.1",
+          "path": "libssh2",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/libssh2\" make -C build-files/ports/libssh2/ install"
+      ]
+    },
+    {
+      "name": "libthai",
+      "workflow": "libthai.yml",
+      "port_dir": "libthai",
+      "kind": "no-source",
+      "sources": [],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nwget https://linux.thai.net/pub/thailinux/software/libthai/libthai-0.1.29.tar.xz && tar -xf libthai-0.1.29.tar.xz\nchmod +x build-files/ports/libthai/install_all.sh\nJLEVEL=$(nproc) ./build-files/ports/libthai/install_all.sh \nJLEVEL=$(nproc) QNX_PROJECT_ROOT=\"$(pwd)/libthai-0.1.29\" make -C build-files/ports/libthai install"
+      ]
+    },
+    {
+      "name": "libturbo-jpeg",
+      "workflow": "libturbo-jpeg.yml",
+      "port_dir": "libjpeg-turbo",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libjpeg-turbo/libjpeg-turbo",
+          "ref": "3.1.0",
+          "path": "libjpeg-turbo",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env}}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse \n  source ~/qnx/710/qnxsdp-env.sh\nfi\nJLEVEL=$(nproc) QNX_PROJECT_ROOT=\"$(pwd)/libjpeg-turbo\" make -C build-files/ports/libjpeg-turbo install"
+      ]
+    },
+    {
+      "name": "libusb",
+      "workflow": "libusb.yml",
+      "port_dir": "libusb",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libusb",
+          "ref": null,
+          "path": "libusb",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/libusb\" make -C build-files/ports/libusb/ install"
+      ]
+    },
+    {
+      "name": "libuv",
+      "workflow": "libuv.yml",
+      "port_dir": "libuv",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libuv",
+          "ref": null,
+          "path": "libuv",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nmake -C build-files/ports/libuv install"
+      ]
+    },
+    {
+      "name": "libwebsockets",
+      "workflow": "libwebsockets.yml",
+      "port_dir": "libuv",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libuv",
+          "ref": null,
+          "path": "libuv",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/libwebsockets",
+          "ref": null,
+          "path": "libwebsockets",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nmake -C build-files/ports/libuv install",
+        "source ~/qnx/800/qnxsdp-env.sh\nmake -C build-files/ports/libwebsockets install"
+      ]
+    },
+    {
+      "name": "libxkbcommon",
+      "workflow": "libxkbcommon.yml",
+      "port_dir": "libxkbcommon",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libxkbcommon",
+          "ref": null,
+          "path": "libxkbcommon",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/xkeyboard-config",
+          "ref": "qnx-xkeyboard-config-2.43.99",
+          "path": "xkeyboard-config",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "WORKSPACE=$PWD\nsource ~/qnx/800/qnxsdp-env.sh\nexport PATH=$PATH:/usr/local/qnx/env/bin\npip3 install strenum\ncd xkeyboard-config\nmeson setup build --prefix=/usr\nmeson compile -C build/\nDESTDIR=$QNX_TARGET meson install -C build/\ncd $WORKSPACE\nQNX_PROJECT_ROOT=\"$(pwd)/libxkbcommon\" JLEVEL=4 make -C build-files/ports/libxkbcommon install"
+      ]
+    },
+    {
+      "name": "libxml2",
+      "workflow": "libxml2.yml",
+      "port_dir": "libxml2",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libxml2",
+          "ref": null,
+          "path": "libxml2",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nsed -i 's/1.16.3/1.16.1/g' libxml2/configure.ac\nQNX_PROJECT_ROOT=\"$(pwd)/libxml2\" make -C build-files/ports/libxml2 install"
+      ]
+    },
+    {
+      "name": "libyaml",
+      "workflow": "libyaml.yml",
+      "port_dir": "libyaml",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libyaml",
+          "ref": null,
+          "path": "libyaml",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nQNX_PROJECT_ROOT=\"$(pwd)/libyaml\" make -C build-files/ports/libyaml install"
+      ]
+    },
+    {
+      "name": "lighttpd1.4",
+      "workflow": "lighttpd1.4.yml",
+      "port_dir": "lighttpd1.4",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/lighttpd1.4",
+          "ref": null,
+          "path": "lighttpd1.4",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\ncd lighttpd1.4\n./autogen.sh\ncd -\nQNX_PROJECT_ROOT=\"$(pwd)/lighttpd1.4\" make -C build-files/ports/lighttpd1.4 install"
+      ]
+    },
+    {
+      "name": "lldpd",
+      "workflow": "lldpd.yml",
+      "port_dir": "lldpd",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/lldpd",
+          "ref": "${{ matrix.version.ref }}",
+          "path": "lldpd",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "export PATH=/usr/local/qnx/env/bin:$PATH\n(cd lldpd && ./autogen.sh)\nsource ~/qnx/${{ matrix.qnx_env }}/qnxsdp-env.sh\nmake -C build-files/ports/lldpd install"
+      ]
+    },
+    {
+      "name": "lmbench",
+      "workflow": "lmbench.yml",
+      "port_dir": "lmbench",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/lmbench",
+          "ref": null,
+          "path": "lmbench",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nmake -C build-files/ports/lmbench install"
+      ]
+    },
+    {
+      "name": "lua",
+      "workflow": "lua.yml",
+      "port_dir": "muslflt",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/lua",
+          "ref": null,
+          "path": "lua",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": null,
+          "path": "muslflt",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/lua",
+          "ref": null,
+          "path": "lua",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env}}\" == 800 ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse \n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/muslflt\" make -C build-files/ports/muslflt/ install\nBUILD_TESTING=\"ON\" QNX_PROJECT_ROOT=\"$(pwd)/lua\" make -C build-files/ports/lua install",
+        "if [[ \"${{ matrix.qnx_env}}\" == 800 ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse \n  source ~/qnx/710/qnxsdp-env.sh\nfi\nrm build-files/ports/lua/LuaMakefile.qnx \nmv build-files/ports/lua/LuaMakefileNoMuslflt.qnx build-files/ports/lua/LuaMakefile.qnx \nBUILD_TESTING=\"ON\" QNX_PROJECT_ROOT=\"$(pwd)/lua\" make -C build-files/ports/lua install"
+      ]
+    },
+    {
+      "name": "lz4",
+      "workflow": "lz4.yml",
+      "port_dir": "lz4",
+      "kind": "no-source",
+      "sources": [],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nmake -C build-files/ports/lz4 install"
+      ]
+    },
+    {
+      "name": "mame",
+      "workflow": "mame.yml",
+      "port_dir": "SDL",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/SDL_ttf",
+          "ref": "qnx-release-2.0.18",
+          "path": "SDL_ttf",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/SDL",
+          "ref": "qnx-release-2.0.14",
+          "path": "SDL",
+          "submodules": false
+        },
+        {
+          "repository": "freetype/freetype",
+          "ref": "VER-2-13-3",
+          "path": "freetype",
+          "submodules": false
+        },
+        {
+          "repository": "fontconfig/fontconfig",
+          "ref": "2.16.0",
+          "path": "fontconfig",
+          "submodules": false
+        },
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "path": "meson",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/mame",
+          "ref": "qnx-mame0281",
+          "path": "mame",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nENABLE_AUDIO=\"no\" PREFIX=\"usr/local\" QNX_PROJECT_ROOT=\"$(pwd)/SDL\" make -C build-files/ports/SDL install -j$(nproc)\n\nchmod +x build-files/ports/freetype/install_all.sh\nJLEVEL=$(nproc) ./build-files/ports/freetype/install_all.sh\nJLEVEL=$(nproc) QNX_PROJECT_ROOT=\"$(pwd)/freetype\" make -C build-files/ports/freetype install\n\nchmod +x ./build-files/ports/fontconfig/install_all.sh \nJLEVEL=$(nproc) ./build-files/ports/fontconfig/install_all.sh\nJLEVEL=$(nproc) QNX_PROJECT_ROOT=\"$(pwd)/fontconfig\" make -C build-files/ports/fontconfig install\n\nPREFIX=\"usr/local\" QNX_PROJECT_ROOT=\"$(pwd)/SDL_ttf\" make -C build-files/ports/SDL_ttf install -j$(nproc)\n\nPREFIX=\"usr/local\" QNX_PROJECT_ROOT=\"$(pwd)/mame\" make -C build-files/ports/mame JLEVEL=$(nproc) install"
+      ]
+    },
+    {
+      "name": "memory",
+      "workflow": "memory.yml",
+      "port_dir": "memory",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "foonathan/memory",
+          "ref": null,
+          "path": "memory",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nWORKSPACE=$PWD\ncd memory\ngit checkout 0f07757\ncd $WORKSPACE\npatch memory/test/CMakeLists.txt < build-files/ports/memory/memory_0.7-3_patch.patch\nQNX_PROJECT_ROOT=\"$(pwd)/memory\" make -C build-files/ports/memory install"
+      ]
+    },
+    {
+      "name": "minicom",
+      "workflow": "minicom.yml",
+      "port_dir": "minicom",
+      "kind": "no-source",
+      "sources": [],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\n\nQNX_PROJECT_ROOT=\"$(pwd)/minicom\" \\\nmake -C build-files/ports/minicom clean\n\nQNX_PROJECT_ROOT=\"$(pwd)/minicom\" \\\nmake -C build-files/ports/minicom install"
+      ]
+    },
+    {
+      "name": "mosquitto",
+      "workflow": "mosquitto.yml",
+      "port_dir": "mosquitto",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/mosquitto",
+          "ref": null,
+          "path": "mosquitto",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nBUILD_TESTING=\"ON\" QNX_PROJECT_ROOT=\"$(pwd)/mosquitto\" make -C build-files/ports/mosquitto install"
+      ]
+    },
+    {
+      "name": "mpfr",
+      "workflow": "mpfr.yml",
+      "port_dir": "gmp",
+      "kind": "no-source",
+      "sources": [],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/gmp\" make -C build-files/ports/gmp install",
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/mpfr\" make -C build-files/ports/mpfr install"
+      ]
+    },
+    {
+      "name": "muslflt",
+      "workflow": "muslflt.yml",
+      "port_dir": "muslflt",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": null,
+          "path": "muslflt",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nQNX_PROJECT_ROOT=\"$(pwd)/muslflt\" make -C build-files/ports/muslflt install"
+      ]
+    },
+    {
+      "name": "nanosvg",
+      "workflow": "nanosvg.yml",
+      "port_dir": "nanosvg",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "memononen/nanosvg",
+          "ref": null,
+          "path": "nanosvg",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/nanosvg\" make -C build-files/ports/nanosvg install"
+      ]
+    },
+    {
+      "name": "nettle",
+      "workflow": "nettle.yml",
+      "port_dir": "nettle",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "gnutls/nettle",
+          "ref": "nettle_3.8.1_release_20220727",
+          "path": "nettle",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/nettle\" make -C build-files/ports/nettle install"
+      ]
+    },
+    {
+      "name": "nghttp2",
+      "workflow": "nghttp2.yml",
+      "port_dir": "libev",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/libev",
+          "ref": null,
+          "path": "libev",
+          "submodules": false
+        },
+        {
+          "repository": "google/brotli",
+          "ref": "ed738e842d2fbdf2d6459e39267a633c4a9b2f5d",
+          "path": "brotli",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/jansson",
+          "ref": null,
+          "path": "jansson",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env.sdp }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nmake -C build-files/ports/libev install\nQNX_PROJECT_ROOT=\"$(pwd)/brotli\" make -C build-files/ports/brotli/ install -j4\nmake -C build-files/ports/jansson/ install -j4\nmake -C build-files/ports/nghttp2/ install -j4"
+      ]
+    },
+    {
+      "name": "ntpsec",
+      "workflow": "ntpsec.yml",
+      "port_dir": "NTPsec",
+      "kind": "no-source",
+      "sources": [],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\n\nQNX_PROJECT_ROOT=\"${{ github.workspace }}/ntpsec\" \\\nmake -C build-files/ports/NTPsec clean\n\nQNX_PROJECT_ROOT=\"${{ github.workspace }}/ntpsec\" \\\nmake -C build-files/ports/NTPsec install"
+      ]
+    },
+    {
+      "name": "numpy",
+      "workflow": "numpy.yml",
+      "port_dir": "numpy",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/numpy",
+          "ref": null,
+          "path": "numpy",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 800 ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nsource /usr/local/qnx/env/bin/activate\nQNX_PROJECT_ROOT=\"$(pwd)/numpy\" make -C build-files/ports/numpy install"
+      ]
+    },
+    {
+      "name": "numpy2",
+      "workflow": "numpy2.yml",
+      "port_dir": "numpy2",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/numpy",
+          "ref": "qnx_v2.3.4",
+          "path": "numpy",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 800 ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nsource /usr/local/qnx/env/bin/activate\nQNX_PROJECT_ROOT=\"$(pwd)/numpy\" make -C build-files/ports/numpy2 install"
+      ]
+    },
+    {
+      "name": "oneTBB",
+      "workflow": "oneTBB.yml",
+      "port_dir": "oneTBB",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/oneTBB",
+          "ref": "qnx-v2022.3.0-rc1",
+          "path": "oneTBB",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nmake -C build-files/ports/oneTBB install"
+      ]
+    },
+    {
+      "name": "onnx",
+      "workflow": "onnx.yml",
+      "port_dir": "protobuf",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/onnx",
+          "ref": "qnx-v1.13.1",
+          "path": "onnx",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/protobuf",
+          "ref": "qnx-v27.2",
+          "path": "protobuf",
+          "submodules": true
+        },
+        {
+          "repository": "qnx-ports/check-tools",
+          "ref": "v0.1.4",
+          "path": "check-tools",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/test-tools",
+          "ref": null,
+          "path": "test-tools",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 800 ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/protobuf\" make -C build-files/ports/protobuf INSTALL_ROOT_nto=$PWD/stage USE_INSTALL_ROOT=true install\nBUILD_TESTING=\"ON\" QNX_PROJECT_ROOT=\"$(pwd)/onnx\" make -C build-files/ports/onnx INSTALL_ROOT_nto=$PWD/stage USE_INSTALL_ROOT=true install"
+      ]
+    },
+    {
+      "name": "onnxruntime",
+      "workflow": "onnxruntime.yml",
+      "port_dir": "onnxruntime",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/onnxruntime",
+          "ref": null,
+          "path": "onnxruntime",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 800 ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\n./build-files/ports/onnxruntime/install_all.sh\nmake -C build-files/ports/onnxruntime JLEVEL=8 install"
+      ]
+    },
+    {
+      "name": "openal-soft",
+      "workflow": "openal-soft.yml",
+      "port_dir": "libsndfile",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libsndfile/libsndfile",
+          "ref": "1.2.2",
+          "path": "libsndfile",
+          "submodules": false
+        },
+        {
+          "repository": "kcat/openal-soft",
+          "ref": "1.23.1",
+          "path": "openal-soft",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nmake -C build-files/ports/libsndfile install",
+        "source ~/qnx/800/qnxsdp-env.sh\nmake -C build-files/ports/openal-soft install"
+      ]
+    },
+    {
+      "name": "opencv",
+      "workflow": "opencv.yml",
+      "port_dir": "muslflt",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": null,
+          "path": "muslflt",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/numpy",
+          "ref": null,
+          "path": "numpy",
+          "submodules": true
+        },
+        {
+          "repository": "qnx-ports/opencv",
+          "ref": null,
+          "path": "opencv",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nsource /usr/local/qnx/env/bin/activate\nQNX_PROJECT_ROOT=\"$(pwd)/muslflt\" make -C build-files/ports/muslflt/ \nQNX_PROJECT_ROOT=\"$(pwd)/numpy\" make -C build-files/ports/numpy install \nBUILD_TESTING=\"ON\" QNX_PROJECT_ROOT=\"$(pwd)/opencv\" make -C build-files/ports/opencv USE_INSTALL_ROOT=true install"
+      ]
+    },
+    {
+      "name": "pandas",
+      "workflow": "pandas.yml",
+      "port_dir": "numpy",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/numpy",
+          "ref": null,
+          "path": "numpy",
+          "submodules": true
+        },
+        {
+          "repository": "qnx-ports/pandas",
+          "ref": null,
+          "path": "pandas",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 800 ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nsource /usr/local/qnx/env/bin/activate\nQNX_PROJECT_ROOT=\"$(pwd)/numpy\" make -C build-files/ports/numpy install\npip3 install Cython==3.0.5\npip3 install versioneer\nQNX_PROJECT_ROOT=\"$(pwd)/pandas\" make -C build-files/ports/pandas install"
+      ]
+    },
+    {
+      "name": "pcre2",
+      "workflow": "pcre2.yml",
+      "port_dir": "pcre2",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "PCRE2Project/pcre2",
+          "ref": "pcre2-10.45",
+          "path": "pcre2",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env}}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse \n  source ~/qnx/710/qnxsdp-env.sh\nfi\nJLEVEL=$(nproc) QNX_PROJECT_ROOT=\"$(pwd)/pcre2\" make -C build-files/ports/pcre2 install"
+      ]
+    },
+    {
+      "name": "perl5",
+      "workflow": "perl5.yml",
+      "port_dir": "perl5",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/perl5",
+          "ref": null,
+          "path": "perl5",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/perl-cross",
+          "ref": null,
+          "path": "perl-cross",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nrsync -a --force --exclude='.git*' ./perl-cross/ ./perl5/\nmake -C build-files/ports/perl5 JLEVEL=4\nmake -C build-files/ports/perl5 install"
+      ]
+    },
+    {
+      "name": "pistache",
+      "workflow": "pistache.yml",
+      "port_dir": "libevent",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libevent",
+          "ref": "${{ matrix.version.libevent_ref }}",
+          "path": "libevent",
+          "submodules": true
+        },
+        {
+          "repository": "qnx-ports/pistache",
+          "ref": "${{ matrix.version.ref }}",
+          "path": "pistache",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nmake -C build-files/ports/libevent install",
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nexport PATH=/usr/local/qnx/env/bin:$PATH\nmake -C build-files/ports/pistache install"
+      ]
+    },
+    {
+      "name": "pixman",
+      "workflow": "pixman.yml",
+      "port_dir": "pixman",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "path": "meson",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\ngit clone -b pixman-0.44.2 https://gitlab.freedesktop.org/pixman/pixman.git\nJLEVEL=$(nproc) QNX_PROJECT_ROOT=\"$(pwd)/pixman\" make -C build-files/ports/pixman install"
+      ]
+    },
+    {
+      "name": "protobuf",
+      "workflow": "protobuf.yml",
+      "port_dir": "protobuf",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/protobuf",
+          "ref": null,
+          "path": "protobuf",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nQNX_PROJECT_ROOT=\"$(pwd)/protobuf\" make -C build-files/ports/protobuf install"
+      ]
+    },
+    {
+      "name": "pugixml",
+      "workflow": "pugixml.yml",
+      "port_dir": "pugixml",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "zeux/pugixml",
+          "ref": null,
+          "path": "pugixml",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nPUGIXML_BUILD_TESTS=ON QNX_PROJECT_ROOT=\"$(pwd)/pugixml\" make -C build-files/ports/pugixml install"
+      ]
+    },
+    {
+      "name": "pytorch",
+      "workflow": "pytorch.yml",
+      "port_dir": "pytorch",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/pytorch",
+          "ref": "qnx_v2.3.1",
+          "path": "pytorch",
+          "submodules": true
+        },
+        {
+          "repository": "qnx-ports/pytorch",
+          "ref": "qnx_v1.13.0",
+          "path": "pytorch",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "WORKSPACE=$PWD\nsource ~/qnx/800/qnxsdp-env.sh\nsource /usr/local/qnx/env/bin/activate\ncd pytorch\npip install -r requirements.txt\ncd $WORKSPACE/build-files/ports/pytorch\n./scripts/v2.3.1/patch.sh $(pwd)/patches/v2.3.1 $WORKSPACE/pytorch\ncd $WORKSPACE\nexport BUILD_PYTORCH_MOBILE_WITH_HOST_TOOLCHAIN=1\nQNX_PROJECT_ROOT=\"$(pwd)/pytorch\" make -C build-files/ports/pytorch clean\nBUILD_TESTING=ON BUILD_LITE_INTERPRETER=ON QNX_PROJECT_ROOT=\"$(pwd)/pytorch\" make -C build-files/ports/pytorch install",
+        "WORKSPACE=$PWD\nsource ~/qnx/710/qnxsdp-env.sh\nsource /usr/local/qnx/env/bin/activate\ncd pytorch\npip install -r requirements.txt\ncd $WORKSPACE/build-files/ports/pytorch\n./scripts/v1.13.0/patch.sh $(pwd)/patches/v1.13.0 $WORKSPACE/pytorch\ncd $WORKSPACE\nexport BUILD_PYTORCH_MOBILE_WITH_HOST_TOOLCHAIN=1\nQNX_PROJECT_ROOT=\"$(pwd)/pytorch\" make -C build-files/ports/pytorch clean\nBUILD_TESTING=ON BUILD_LITE_INTERPRETER=ON BUILD_CAFFE2=OFF BUILD_PYTHON=OFF QNX_PROJECT_ROOT=\"$(pwd)/pytorch\" make -C build-files/ports/pytorch install"
+      ]
+    },
+    {
+      "name": "qt",
+      "workflow": "qt.yml",
+      "port_dir": "qt",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "qt/qt5",
+          "ref": "6.8.1",
+          "path": "build-files/ports/qt/nto-aarch64-le/qt5",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "WORKSPACE=$PWD\nif [[ \"${{ matrix.qnx_env}}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse \n  source ~/qnx/710/qnxsdp-env.sh\nfi\ncd build-files/ports/qt/nto-aarch64-le\ncp -r qt5 ../nto-x86_64-o\ncd ../\nmkdir qthostbuild qthost\ncd qthostbuild\ncmake -GNinja \\\n  -DCMAKE_BUILD_TYPE=Release \\\n  -DQT_BUILD_EXAMPLES=OFF \\\n  -DQT_BUILD_TESTS=OFF \\\n  -DCMAKE_INSTALL_PREFIX=../qthost \\\n  -DQT_FEATURE_opengles2=ON \\\n  -DBUILD_qtopcua=OFF \\\n  -Wno-dev \\\n  ../nto-aarch64-le/qt5\ncmake --build . --parallel\ncmake --install .\ncd $WORKSPACE\nBUILD_TESTING=OFF make -C build-files/ports/qt install -j$(nproc)"
+      ]
+    },
+    {
+      "name": "rapidjson",
+      "workflow": "rapidjson.yml",
+      "port_dir": "rapidjson",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/rapidjson",
+          "ref": "qnx-master",
+          "path": "rapidjson",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/rapidjson",
+          "ref": "qnx-v1.1.0",
+          "path": "rapidjson",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nOSLIST=\"nto\" QNX_PROJECT_ROOT=\"$(pwd)/rapidjson\" make -C build-files/ports/rapidjson install",
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nOSLIST=\"nto\" QNX_PROJECT_ROOT=\"$(pwd)/rapidjson\" make -C build-files/ports/rapidjson install"
+      ]
+    },
+    {
+      "name": "re2",
+      "workflow": "re2.yml",
+      "port_dir": "googletest",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": null,
+          "path": "googletest",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/benchmark",
+          "ref": null,
+          "path": "benchmark",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/abseil-cpp",
+          "ref": null,
+          "path": "abseil-cpp",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": null,
+          "path": "muslflt",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/re2",
+          "ref": null,
+          "path": "re2",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nBUILD_TESTING=\"OFF\" QNX_PROJECT_ROOT=\"$(pwd)/googletest\" make -C build-files/ports/googletest install \nQNX_PROJECT_ROOT=\"$(pwd)/benchmark\" make -C build-files/ports/benchmark install \nQNX_PROJECT_ROOT=\"$(pwd)/muslflt\" make -C build-files/ports/muslflt/ install \nBUILD_TESTING=\"OFF\" QNX_PROJECT_ROOT=\"$(pwd)/abseil-cpp\" make -C build-files/ports/abseil-cpp install \nOSLIST=nto QNX_PROJECT_ROOT=\"$(pwd)/re2\" make -C build-files/ports/re2 install"
+      ]
+    },
+    {
+      "name": "restbed",
+      "workflow": "restbed.yml",
+      "port_dir": "restbed",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/restbed",
+          "ref": null,
+          "path": "restbed",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\ncd restbed\ngit submodule update --init --recursive\ncd -\nmake -C build-files/ports/restbed install JLEVEL=4"
+      ]
+    },
+    {
+      "name": "ros2-humble",
+      "workflow": "ros2-humble.yml",
+      "port_dir": "googletest",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": null,
+          "path": "googletest",
+          "submodules": false
+        },
+        {
+          "repository": "boostorg/boost",
+          "ref": "boost-1.82.0",
+          "path": "boost",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env}}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\n  export QNX_SDP_VERSION=qnx800\nelse \n  source ~/qnx/710/qnxsdp-env.sh\n  export QNX_SDP_VERSION=qnx710\nfi\nsource /usr/local/qnx/env/bin/activate\nWORKSPACE=$PWD\nmake -C build-files/ports/googletest install\ncd boost/tools/build\ngit apply ../../../build-files/ports/boost/tools_qnx.patch\ncd WORKSPACE\ncd boost/libs/asio && git apply ../../../build-files/ports/boost/asio_1.82.0_qnx.patch\ncd WORKSPACE\nQNX_PROJECT_ROOT=\"$(pwd)/boost\" make -C build-files/ports/boost install\ncd build-files/ports/ros2/ros2-humble\nexport LD_PRELOAD=$LD_PRELOAD:/usr/lib/x86_64-linux-gnu/libzstd.so\nexport QNX_PYTHON3_PATH=/system/bin/python3\nmkdir -p src\nvcs import src < ros2.repos\nvcs import src < ros2-extra.repos\n./scripts/colcon-ignore.sh\n./scripts/patch.sh\n./scripts/build-ros2.sh"
+      ]
+    },
+    {
+      "name": "ros2-jazzy",
+      "workflow": "ros2-jazzy.yml",
+      "port_dir": "googletest",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": null,
+          "path": "googletest",
+          "submodules": false
+        },
+        {
+          "repository": "boostorg/boost",
+          "ref": "boost-1.82.0",
+          "path": "boost",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env}}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\n  export QNX_SDP_VERSION=qnx800\nelse \n  source ~/qnx/710/qnxsdp-env.sh\n  export QNX_SDP_VERSION=qnx710\nfi\nsource /usr/local/qnx/env/bin/activate\nWORKSPACE=$PWD\nmake -C build-files/ports/googletest install\ncd boost/tools/build\ngit apply ../../../build-files/ports/boost/tools_qnx.patch\ncd WORKSPACE\ncd boost/libs/asio && git apply ../../../build-files/ports/boost/asio_1.82.0_qnx.patch\ncd WORKSPACE\nQNX_PROJECT_ROOT=\"$(pwd)/boost\" make -C build-files/ports/boost install\ncd build-files/ports/ros2/ros2-jazzy\nexport LD_PRELOAD=$LD_PRELOAD:/usr/lib/x86_64-linux-gnu/libzstd.so\nexport QNX_TESTING=ON\nexport QNX_PYTHON3_PATH=/system/bin/python3\nmkdir -p src\nvcs import src < ros2.repos\nvcs import src < ros2-extra.repos \n./scripts/colcon-ignore.sh\n./scripts/patch.sh\n./scripts/build-ros2.sh"
+      ]
+    },
+    {
+      "name": "rtl-sdr",
+      "workflow": "rtl-sdr.yml",
+      "port_dir": "libusb",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/rtl-sdr",
+          "ref": null,
+          "path": "rtl-sdr",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/libusb",
+          "ref": null,
+          "path": "libusb",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/libusb\" make -C build-files/ports/libusb/ install\nQNX_PROJECT_ROOT=\"$(pwd)/rtl-sdr\" make -C build-files/ports/rtl-sdr/ install"
+      ]
+    },
+    {
+      "name": "ruy",
+      "workflow": "ruy.yml",
+      "port_dir": "ruy",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/ruy",
+          "ref": null,
+          "path": "ruy",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nQNX_PROJECT_ROOT=\"$(pwd)/ruy\" make -C build-files/ports/ruy install"
+      ]
+    },
+    {
+      "name": "s2n-tls",
+      "workflow": "s2n-tls.yml",
+      "port_dir": "s2n-tls",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/s2n-tls",
+          "ref": null,
+          "path": "s2n-tls",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nmake -C build-files/ports/s2n-tls install"
+      ]
+    },
+    {
+      "name": "sleef",
+      "workflow": "sleef.yml",
+      "port_dir": "sleef",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "shibatch/sleef",
+          "ref": "90ae01e5c71e378229ce0b2960a8e95dc89b9f17",
+          "path": "sleef",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "WORKSPACE=$PWD\nsource ~/qnx/800/qnxsdp-env.sh\nsource /usr/local/qnx/env/bin/activate\ncd $WORKSPACE\nQNX_PROJECT_ROOT=\"$(pwd)/sleef\" make -C build-files/ports/sleef install"
+      ]
+    },
+    {
+      "name": "sqlite",
+      "workflow": "sqlite.yml",
+      "port_dir": "sqlite",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "sqlite/sqlite",
+          "ref": "version-3.50.0",
+          "path": "sqlite",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env}}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse \n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/sqlite\" JLEVEL=$(nproc) make -C build-files/ports/sqlite clean install"
+      ]
+    },
+    {
+      "name": "sqlite_orm",
+      "workflow": "sqlite_orm.yml",
+      "port_dir": "sqlite_orm",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "fnc12/sqlite_orm",
+          "ref": "v1.9",
+          "path": "sqlite_orm",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env}}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse \n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/sqlite_orm\" make -C build-files/ports/sqlite_orm JLEVEL=${nproc} install"
+      ]
+    },
+    {
+      "name": "sscep",
+      "workflow": "sscep.yml",
+      "port_dir": "sscep",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/sscep",
+          "ref": null,
+          "path": "sscep",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nmake -C build-files/ports/sscep install"
+      ]
+    },
+    {
+      "name": "strongswan",
+      "workflow": "strongswan.yml",
+      "port_dir": "strongswan",
+      "kind": "no-source",
+      "sources": [],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/strongswan\" make -C build-files/ports/strongswan clean\nQNX_PROJECT_ROOT=\"$(pwd)/strongswan\" make -C build-files/ports/strongswan install"
+      ]
+    },
+    {
+      "name": "sysbench",
+      "workflow": "sysbench.yml",
+      "port_dir": "sysbench",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/sysbench",
+          "ref": "qnx-1.0.20",
+          "path": "sysbench",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/sysbench\" make -C build-files/ports/sysbench install"
+      ]
+    },
+    {
+      "name": "tensorflow",
+      "workflow": "tensorflow.yml",
+      "port_dir": "numpy",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/numpy",
+          "ref": null,
+          "path": "numpy",
+          "submodules": true
+        },
+        {
+          "repository": "qnx-ports/tensorflow",
+          "ref": null,
+          "path": "tensorflow",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nWORKSPACE=$PWD\nsource /usr/local/qnx/env/bin/activate\nmkdir -p flatc-native-build && cd flatc-native-build\ncmake ../tensorflow/tensorflow/lite/tools/cmake/native_tools/flatbuffers\ncmake --build .\ncd $WORKSPACE\nQNX_PROJECT_ROOT=\"$(pwd)/numpy\" make -C build-files/ports/numpy install \nQNX_PROJECT_ROOT=\"$(pwd)/tensorflow\" QNX_PATCH_DIR=\"$(pwd)/build-files/ports/tensorflow/patches\" TFLITE_HOST_TOOLS_DIR=\"$(pwd)/flatc-native-build/flatbuffers-flatc/bin/\" make -C build-files/ports/tensorflow install"
+      ]
+    },
+    {
+      "name": "tinyxml2",
+      "workflow": "tinyxml2.yml",
+      "port_dir": "tinyxml2",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/tinyxml2",
+          "ref": null,
+          "path": "tinyxml2",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nBUILD_TESTING=\"ON\" QNX_PROJECT_ROOT=\"$(pwd)/tinyxml2\" make -C build-files/ports/tinyxml2 install"
+      ]
+    },
+    {
+      "name": "tree",
+      "workflow": "tree.yml",
+      "port_dir": "tree",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "Old-Man-Programmer/tree",
+          "ref": "2.3.2",
+          "path": "tree",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nmake -C build-files/ports/tree/ install"
+      ]
+    },
+    {
+      "name": "trompeloeil",
+      "workflow": "trompeloeil.yml",
+      "port_dir": "trompeloeil",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "rollbear/trompeloeil",
+          "ref": "v49",
+          "path": "trompeloeil",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/trompeloeil\" make -C build-files/ports/trompeloeil/ install"
+      ]
+    },
+    {
+      "name": "unbound",
+      "workflow": "unbound.yml",
+      "port_dir": "unbound",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/unbound",
+          "ref": "qnx-release-1.24.1",
+          "path": "unbound",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env }}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse\n  source ~/qnx/710/qnxsdp-env.sh\nfi\nJLEVEL=$(nproc) QNX_PROJECT_ROOT=\"$(pwd)/unbound\" make -C build-files/ports/unbound/ install"
+      ]
+    },
+    {
+      "name": "vim",
+      "workflow": "vim.yml",
+      "port_dir": "vim",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "vim/vim",
+          "ref": "v9.1.1198",
+          "path": "vim",
+          "submodules": true
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env}}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse \n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/vim\" make -C build-files/ports/vim install"
+      ]
+    },
+    {
+      "name": "vsomeip",
+      "workflow": "vsomeip.yml",
+      "port_dir": "boost",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "boostorg/boost",
+          "ref": "boost-1.78.0",
+          "path": "boost",
+          "submodules": true
+        },
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": "qnx_v1.13.0",
+          "path": "googletest",
+          "submodules": false
+        },
+        {
+          "repository": "qnx-ports/vsomeip",
+          "ref": null,
+          "path": "vsomeip",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nWORKSPACE=$PWD\nexport GTEST_ROOT=/home/runner/workspace/googletest\ncd $WORKSPACE/boost/libs/interprocess && git apply $WORKSPACE/build-files/ports/boost/interprocess_1.78.0_qnx_7.1.patch\ncd $WORKSPACE/boost/tools/build && git apply $WORKSPACE/build-files/ports/boost/tools_qnx.patch\ncd $WORKSPACE\nBOOST_CPP_VERSION_FLAG=\"-std=c++17\" QNX_PROJECT_ROOT=\"$(pwd)/boost\" make -C build-files/ports/boost install -j$(nproc)\nGTEST_ROOT=$GTEST_ROOT QNX_PROJECT_ROOT=\"$(pwd)/vsomeip\" make -C build-files/ports/vsomeip install -j$(nproc)"
+      ]
+    },
+    {
+      "name": "zlib",
+      "workflow": "zlib.yml",
+      "port_dir": "zlib",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "madler/zlib",
+          "ref": "v1.3.1",
+          "path": "zlib",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env}}\" == \"800\" ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse \n  source ~/qnx/710/qnxsdp-env.sh\nfi\nJLEVEL=$(nproc) QNX_PROJECT_ROOT=\"$(pwd)/zlib\" make -C build-files/ports/zlib install"
+      ]
+    },
+    {
+      "name": "zstd",
+      "workflow": "zstd.yml",
+      "port_dir": "zstd",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "facebook/zstd",
+          "ref": "794ea1b0afca0f020f4e57b6732332231fb23c70",
+          "path": "zstd",
+          "submodules": false
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 710 ]]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nmake -C build-files/ports/zstd install"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "workflow": "conan-asio.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "conan-catch2.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "conan-cmake.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "conan-gtest.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "conan-iperf2.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "conan-iperf3.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "conan-lighttpd1.4.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "conan-perl5.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "conan-protobuf.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "conan-restbed.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "conan-up-core-api.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "conan-up-cpp.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "conan-up-transport-zenoh-cpp.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "conan-zenoh-cpp.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "conan-zenoh-pico.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "g3log.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "libyuv.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "libzmq.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "open-amp.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "pdfium.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "rust.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "tftp-hpa.yml",
+      "reason": "no build command"
+    },
+    {
+      "workflow": "webrtc.yml",
+      "reason": "no build command"
+    }
+  ]
+}

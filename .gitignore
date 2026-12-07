@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+# Never commit anything that comes from the QNX SDP.
+qnx800/
+.qnx/
+*.vmdk
+ifs.bin
+*.enc
+output/

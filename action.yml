@@ -1,0 +1,233 @@
+name: setup-qnx
+description: >
+  Build for QNX 8.0 and run your tests on a QNX target in QEMU, on a GitHub-hosted
+  runner, using your own free QNX Everywhere licence.
+author: Godswill Idolor
+branding:
+  icon: cpu
+  color: red
+
+inputs:
+  myqnx-user:
+    description: myQNX account email. Pass a secret.
+    required: false
+  myqnx-password:
+    description: myQNX account password. Pass a secret.
+    required: false
+  license-key:
+    description: QNX Everywhere licence key from your myQNX profile. Pass a secret.
+    required: false
+  cache-passphrase:
+    description: Any long random string. The installed SDP is cached encrypted with it. Pass a secret.
+    required: false
+  accept-qnx-license:
+    description: Set to true to accept the QNX licence terms for the account above during install.
+    required: false
+    default: "false"
+  build:
+    description: Commands that build your project on the runner. They run with the SDP environment (qcc, q++, QNX_HOST, QNX_TARGET).
+    required: false
+    default: ""
+  files:
+    description: Files and folders to copy to the QNX target before the tests, one or more per line. Globs are expanded.
+    required: false
+    default: ""
+  test:
+    description: Commands that run on the QNX target, from the folder the files were copied into. Leave empty to build only.
+    required: false
+    default: ""
+  arch:
+    description: Target architecture. Only x86_64 is supported in this version.
+    required: false
+    default: x86_64
+  target-cpus:
+    description: Number of CPUs for the QNX target.
+    required: false
+    default: "2"
+  target-memory:
+    description: Memory for the QNX target, in QEMU notation.
+    required: false
+    default: 1G
+  image-options:
+    description: Extra options passed to mkqnximage, for example a larger data partition.
+    required: false
+    default: ""
+  test-timeout-minutes:
+    description: Time limit for the test commands.
+    required: false
+    default: "30"
+  cache:
+    description: Keep an encrypted copy of the SDP in the Actions cache so later runs skip the install.
+    required: false
+    default: "true"
+  cleanup:
+    description: Remove the SDP and the licence from the runner when the action ends. Use on self-hosted runners.
+    required: false
+    default: "false"
+
+outputs:
+  skipped:
+    description: true when the secrets were not available (a pull request from a fork) and nothing ran.
+    value: ${{ steps.check.outputs.skipped }}
+  sdp-version:
+    description: Version of the installed SDP.
+    value: ${{ steps.env.outputs.sdp-version }}
+  target:
+    description: uname -a from the QNX target.
+    value: ${{ steps.up.outputs.target-uname }}
+  result:
+    description: pass or fail, when tests ran.
+    value: ${{ steps.report.outputs.result }}
+  total:
+    description: Number of tests counted.
+    value: ${{ steps.report.outputs.total }}
+  passed:
+    description: Number of tests that passed.
+    value: ${{ steps.report.outputs.passed }}
+  failed:
+    description: Number of tests that failed.
+    value: ${{ steps.report.outputs.failed }}
+
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        MYQNX_USER: ${{ inputs.myqnx-user }}
+        MYQNX_PASSWORD: ${{ inputs.myqnx-password }}
+        QNX_LICENSE_KEY: ${{ inputs.license-key }}
+        QNX_CACHE_PASSPHRASE: ${{ inputs.cache-passphrase }}
+        ACCEPT_QNX_LICENSE: ${{ inputs.accept-qnx-license }}
+      run: |
+        if [ "$RUNNER_OS" != "Linux" ] || [ "$RUNNER_ARCH" != "X64" ]; then
+          echo "::error title=setup-qnx::QNX SDP 8.0 needs an x86-64 Linux runner (ubuntu-22.04 or ubuntu-24.04)."
+          exit 1
+        fi
+        "$GITHUB_ACTION_PATH/scripts/sdp.sh" check
+
+    - name: Host tools
+      if: steps.check.outputs.skipped != 'true'
+      shell: bash
+      env:
+        WANT_TARGET: ${{ inputs.test != '' }}
+      run: |
+        packages="zstd openssl curl"
+        if [ "$WANT_TARGET" = "true" ]; then
+          packages="$packages sshpass qemu-system-x86 qemu-utils"
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm || true
+        fi
+        sudo apt-get update -qq
+        # shellcheck disable=SC2086
+        sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends $packages > /dev/null
+
+    - name: Restore the encrypted SDP cache
+      id: cache
+      if: steps.check.outputs.skipped != 'true' && inputs.cache == 'true'
+      uses: actions/cache/restore@v4
+      with:
+        path: |
+          ${{ runner.temp }}/setup-qnx/sdp.tar.zst.enc
+          ${{ runner.temp }}/setup-qnx/sdp.tar.zst.enc.mac
+        key: setup-qnx-sdp-800-${{ inputs.arch }}-v1
+
+    - id: unpack
+      if: steps.check.outputs.skipped != 'true'
+      shell: bash
+      env:
+        QNX_CACHE_PASSPHRASE: ${{ inputs.cache-passphrase }}
+      run: '"$GITHUB_ACTION_PATH/scripts/sdp.sh" unpack'
+
+    - name: Install the QNX SDP
+      if: steps.check.outputs.skipped != 'true' && steps.unpack.outputs.restored != 'true'
+      shell: bash
+      env:
+        MYQNX_USER: ${{ inputs.myqnx-user }}
+        MYQNX_PASSWORD: ${{ inputs.myqnx-password }}
+        QNX_LICENSE_KEY: ${{ inputs.license-key }}
+        QNX_CACHE_PASSPHRASE: ${{ inputs.cache-passphrase }}
+        WANT_CACHE: ${{ inputs.cache }}
+      run: |
+        "$GITHUB_ACTION_PATH/scripts/sdp.sh" install
+        if [ "$WANT_CACHE" = "true" ]; then "$GITHUB_ACTION_PATH/scripts/sdp.sh" pack; fi
+
+    - name: Save the encrypted SDP cache
+      if: steps.check.outputs.skipped != 'true' && steps.unpack.outputs.restored != 'true' && inputs.cache == 'true'
+      uses: actions/cache/save@v4
+      with:
+        path: |
+          ${{ runner.temp }}/setup-qnx/sdp.tar.zst.enc
+          ${{ runner.temp }}/setup-qnx/sdp.tar.zst.enc.mac
+        key: setup-qnx-sdp-800-${{ inputs.arch }}-v1
+
+    - id: env
+      if: steps.check.outputs.skipped != 'true'
+      shell: bash
+      env:
+        SETUP_QNX_ARCH: ${{ inputs.arch }}
+        SETUP_QNX_TOOLCHAIN: ${{ github.action_path }}/toolchain/qnx800.cmake
+      run: |
+        rm -f "$RUNNER_TEMP/setup-qnx/sdp.tar.zst.enc" "$RUNNER_TEMP/setup-qnx/sdp.tar.zst.enc.mac"
+        "$GITHUB_ACTION_PATH/scripts/sdp.sh" env
+
+    - name: Build for QNX
+      if: steps.check.outputs.skipped != 'true' && inputs.build != ''
+      shell: bash
+      env:
+        SETUP_QNX_BUILD: ${{ inputs.build }}
+      run: |
+        script="$RUNNER_TEMP/setup-qnx/build.sh"
+        printf '%s\n' "$SETUP_QNX_BUILD" > "$script"
+        set +u
+        source "$SETUP_QNX_SDP/qnxsdp-env.sh" > /dev/null
+        bash -eo pipefail "$script"
+
+    - id: up
+      name: Boot QNX
+      if: steps.check.outputs.skipped != 'true' && inputs.test != ''
+      shell: bash
+      env:
+        SETUP_QNX_TARGET_CPUS: ${{ inputs.target-cpus }}
+        SETUP_QNX_TARGET_MEMORY: ${{ inputs.target-memory }}
+        SETUP_QNX_IMAGE_OPTIONS: ${{ inputs.image-options }}
+      run: '"$GITHUB_ACTION_PATH/scripts/target.sh" up'
+
+    - id: run
+      name: Test on QNX
+      if: steps.check.outputs.skipped != 'true' && inputs.test != ''
+      shell: bash
+      env:
+        SETUP_QNX_FILES: ${{ inputs.files }}
+        SETUP_QNX_TEST: ${{ inputs.test }}
+        SETUP_QNX_TEST_MINUTES: ${{ inputs.test-timeout-minutes }}
+      run: |
+        script="$RUNNER_TEMP/setup-qnx/test.sh"
+        printf '%s\n' "$SETUP_QNX_TEST" > "$script"
+        export SETUP_QNX_TEST_TIMEOUT=$((SETUP_QNX_TEST_MINUTES * 60))
+        "$GITHUB_ACTION_PATH/scripts/target.sh" run "$script"
+
+    - name: Stop QNX
+      if: always() && steps.check.outputs.skipped != 'true' && inputs.test != ''
+      shell: bash
+      run: '"$GITHUB_ACTION_PATH/scripts/target.sh" down'
+
+    - id: report
+      name: Report
+      if: always() && steps.run.outputs.test-exit-code != ''
+      shell: bash
+      env:
+        TEST_LOG: ${{ steps.run.outputs.test-log }}
+        TEST_EXIT: ${{ steps.run.outputs.test-exit-code }}
+        TARGET_UNAME: ${{ steps.up.outputs.target-uname }}
+        ACCEL: ${{ steps.up.outputs.acceleration }}
+      run: |
+        python3 "$GITHUB_ACTION_PATH/scripts/summary.py" --log "$TEST_LOG" --exit-code "$TEST_EXIT" \
+          --target "$TARGET_UNAME" --accel "$ACCEL" --summary "$GITHUB_STEP_SUMMARY" --outputs "$GITHUB_OUTPUT"
+
+    - name: Remove the SDP from the runner
+      if: always() && inputs.cleanup == 'true'
+      shell: bash
+      run: '"$GITHUB_ACTION_PATH/scripts/sdp.sh" cleanup'
