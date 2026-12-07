@@ -51,7 +51,10 @@ cmd_check() {
 }
 
 cmd_unpack() {
-  [ -f "$CACHE_FILE" ] && [ -f "$CACHE_MAC" ] || { output restored false; return 0; }
+  if [ ! -f "$CACHE_FILE" ] || [ ! -f "$CACHE_MAC" ]; then
+    output restored false
+    return 0
+  fi
   if [ "$(mac_of "$CACHE_FILE")" != "$(cat "$CACHE_MAC")" ]; then
     notice "The cached SDP did not match its checksum (changed passphrase or damaged cache). Installing again."
     rm -f "$CACHE_FILE" "$CACHE_MAC"

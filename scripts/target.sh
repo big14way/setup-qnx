@@ -41,7 +41,9 @@ cmd_up() {
   ( set +u; source "$SETUP_QNX_SDP/qnxsdp-env.sh" > /dev/null
     mkqnximage --type=qemu --arch="$ARCH" --build ${SETUP_QNX_IMAGE_OPTIONS:-} > "$STATE_DIR/mkqnximage.log" 2>&1 ) \
     || { tail -n 30 "$STATE_DIR/mkqnximage.log"; fail "mkqnximage could not build the image."; }
-  [ -f output/ifs.bin ] && [ -f output/disk-qemu.vmdk ] || fail "mkqnximage did not produce a bootable image."
+  if [ ! -f output/ifs.bin ] || [ ! -f output/disk-qemu.vmdk ]; then
+    fail "mkqnximage did not produce a bootable image."
+  fi
 
   local accel=(-cpu max)
   if [ -w /dev/kvm ]; then
@@ -94,6 +96,8 @@ cmd_run() {
 
   say "Running the tests on QNX."
   set +e
+  # The variables in the remote command are expanded on the target, not here.
+  # shellcheck disable=SC2016
   timeout "$TEST_TIMEOUT" sshpass -p "$TARGET_PASS" ssh -p "$PORT" "${SSH_OPTS[@]}" "$TARGET_USER@localhost" \
     'cd work && export LD_LIBRARY_PATH="$PWD:$PWD/lib:$LD_LIBRARY_PATH" PATH="$PWD:$PWD/bin:$PATH" && sh ./.setup-qnx-test.sh' \
     2>&1 | tee "$log"
