@@ -87,16 +87,25 @@ cmd_install() {
   local clt="$QSC_DIR/qnxsoftwarecenter/qnxsoftwarecenter_clt"
   mkdir -p "$LICENSE_DIR" "$STATE_DIR"
 
+  # QNX's download host sometimes does not answer a runner's first connection, so both requests retry.
+  local retry=(--retry 5 --retry-delay 15 --retry-all-errors --connect-timeout 30)
+  local status=0
+
   say "Signing in to myQNX."
-  curl --silent --show-error --fail --location --cookie-jar "$cookies" \
+  curl --silent --show-error --fail --location "${retry[@]}" --cookie-jar "$cookies" \
     --form-string "userlogin=$MYQNX_USER" --form-string "password=$MYQNX_PASSWORD" \
     --output /dev/null https://www.qnx.com/account/login.html \
     || fail "Could not sign in to myQNX. Check MYQNX_USER and MYQNX_PASSWORD."
 
   say "Downloading QNX Software Center."
-  curl --silent --show-error --fail --location --cookie "$cookies" --output "$installer" "$QSC_URL" \
-    || fail "Could not download QNX Software Center. The account needs a QNX licence deployed to it."
+  curl --silent --show-error --fail --location "${retry[@]}" --cookie "$cookies" --output "$installer" "$QSC_URL" \
+    || status=$?
   rm -f "$cookies"
+  case "$status" in
+    0) ;;
+    6|7|28|35|56) fail "Could not reach QNX's download server from this runner (curl error $status) after several tries. Run the job again." ;;
+    *) fail "Could not download QNX Software Center (curl error $status). The account needs a QNX licence deployed to it." ;;
+  esac
   head -c 4 "$installer" | grep -q . || fail "The QNX Software Center download was empty."
   if head -c 512 "$installer" | grep -qi '<html'; then
     fail "myQNX returned a web page instead of the installer. The sign-in failed or the account has no licence yet."
