@@ -46,6 +46,9 @@ check "unpack: no cache file means not restored" 'grep -q "^restored=false$" "$G
 
 # --- install ---
 outputs install
+out="$(STUB_LOGIN=bad bash "$root/scripts/sdp.sh" install 2>&1)"; status=$?
+check "install: a rejected email or password is reported as such" '[ $status -ne 0 ] && [[ "$out" == *"rejected the email or password"* ]] && [ ! -e "$state/login.html" ]'
+
 out="$(STUB_DOWNLOAD=html bash "$root/scripts/sdp.sh" install 2>&1)"; status=$?
 check "install: a web page instead of the installer is reported" '[ $status -ne 0 ] && [[ "$out" == *"web page"* ]]'
 

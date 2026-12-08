@@ -9,6 +9,14 @@ while [ $# -gt 0 ]; do
   shift
 done
 [ -z "$jar" ] || echo "cookie" > "$jar"
+if [ -n "$jar" ] && [ -n "$out" ] && [ "$out" != /dev/null ]; then
+  if [ "${STUB_LOGIN:-ok}" = "bad" ]; then
+    echo '<html><body>Invalid email address or password</body></html>' > "$out"
+  else
+    echo '<html><body>Welcome</body></html>' > "$out"
+  fi
+  exit 0
+fi
 if [ -n "$out" ] && [ "$out" != /dev/null ]; then
   if [ "${STUB_DOWNLOAD:-installer}" = "html" ]; then
     echo '<!DOCTYPE html><html><body>Please log in</body></html>' > "$out"

@@ -94,8 +94,14 @@ cmd_install() {
   say "Signing in to myQNX."
   curl --silent --show-error --fail --location "${retry[@]}" --cookie-jar "$cookies" \
     --form-string "userlogin=$MYQNX_USER" --form-string "password=$MYQNX_PASSWORD" \
-    --output /dev/null https://www.qnx.com/account/login.html \
-    || fail "Could not sign in to myQNX. Check MYQNX_USER and MYQNX_PASSWORD."
+    --output "$STATE_DIR/login.html" https://www.qnx.com/account/login.html \
+    || fail "Could not reach the myQNX sign-in page from this runner. Run the job again."
+  # myQNX answers a wrong email or password with a normal page, so the page text has to be checked.
+  if grep -qi "invalid email address or password" "$STATE_DIR/login.html"; then
+    rm -f "$STATE_DIR/login.html" "$cookies"
+    fail "myQNX rejected the email or password. Check the MYQNX_USER and MYQNX_PASSWORD secrets."
+  fi
+  rm -f "$STATE_DIR/login.html"
 
   say "Downloading QNX Software Center."
   curl --silent --show-error --fail --location "${retry[@]}" --cookie "$cookies" --output "$installer" "$QSC_URL" \
@@ -108,7 +114,10 @@ cmd_install() {
   esac
   head -c 4 "$installer" | grep -q . || fail "The QNX Software Center download was empty."
   if head -c 512 "$installer" | grep -qi '<html'; then
-    fail "myQNX returned a web page instead of the installer. The sign-in failed or the account has no licence yet."
+    local title
+    title="$(tr -d '\r\n' < "$installer" | sed -n 's/.*<title>\([^<]*\)<\/title>.*/\1/p' | cut -c1-80)"
+    rm -f "$installer"
+    fail "myQNX returned a web page (\"${title:-no title}\") instead of the installer. The account may have no licence deployed to it yet."
   fi
   chmod +x "$installer"
 
