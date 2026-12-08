@@ -1,0 +1,101 @@
+name: sweep
+
+# Builds the libraries in sweep/ports.json with QNX's own build files (qnx-ports/build-files):
+# once at the ref QNX pins, and once at the upstream default branch where upstream is not a fork.
+# Started by hand until the first full sweep has been read; no schedule yet.
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Comma-separated port names (empty = every port)
+        default: ""
+      shards:
+        description: Number of parallel jobs
+        default: "20"
+      timeout:
+        description: Minutes allowed per build
+        default: "30"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - id: plan
+        env:
+          ONLY: ${{ inputs.only }}
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          if [ -n "$ONLY" ]; then count=1; else count="$SHARDS"; fi
+          python3 -c "import json,sys; print('shards=' + json.dumps(list(range(int(sys.argv[1])))))" "$count" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: qnx
+        uses: ./
+        with:
+          myqnx-user: ${{ secrets.MYQNX_USER }}
+          myqnx-password: ${{ secrets.MYQNX_PASSWORD }}
+          license-key: ${{ secrets.QNX_LICENSE_KEY }}
+          cache-passphrase: ${{ secrets.QNX_CACHE_PASSPHRASE }}
+          accept-qnx-license: ${{ vars.ACCEPT_QNX_LICENSE }}
+      - name: Host build tools
+        if: steps.qnx.outputs.skipped != 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ninja-build meson autoconf automake libtool pkg-config gperf bison flex texinfo
+      - name: Build the ports of this shard
+        if: steps.qnx.outputs.skipped != 'true'
+        env:
+          ONLY: ${{ inputs.only }}
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ inputs.shards }}
+          MINUTES: ${{ inputs.timeout }}
+        run: |
+          mkdir -p results
+          python3 sweep/select_ports.py "$SHARD" "$SHARDS" --only "$ONLY" > pairs.txt
+          while read -r port mode; do
+            work="$RUNNER_TEMP/sweep-work"
+            python3 sweep/run_port.py "$port" "$mode" --work "$work" \
+              --out "results/result-$port-$mode.json" --timeout "$MINUTES" || true
+            sudo rm -rf "$work"
+          done < pairs.txt
+      - name: Keep the result files
+        if: steps.qnx.outputs.skipped != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.shard }}
+          path: results/
+          if-no-files-found: ignore
+
+  report:
+    needs: build
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: results
+          pattern: results-*
+      - name: Report
+        run: |
+          mkdir -p results
+          python3 sweep/report.py results --json sweep-results.json --markdown "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sweep-results
+          path: sweep-results.json

@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Merge the sweep's result files into one JSON file and a Markdown report.
+
+The headline counts only ports whose pinned build passed in the same sweep: if QNX's own pinned
+recipe does not build here, a failure at upstream head says nothing about upstream.
+
+Usage: report.py <results dir> [--json merged.json] [--markdown report.md]
+"""
+import argparse
+import json
+from collections import Counter
+from pathlib import Path
+
+
+def load(directory):
+    results = []
+    for path in sorted(Path(directory).rglob("*.json")):
+        try:
+            data = json.loads(path.read_text())
+        except ValueError:
+            continue
+        if isinstance(data, dict) and {"port", "mode", "status"} <= data.keys():
+            results.append(data)
+    return results
+
+
+def summarise(results):
+    by_port = {}
+    for result in results:
+        by_port.setdefault(result["port"], {})[result["mode"]] = result
+    comparable = {name: modes for name, modes in by_port.items()
+                  if modes.get("pinned", {}).get("status") == "built" and "head" in modes}
+    drifted = {name: modes["head"] for name, modes in comparable.items() if modes["head"]["status"] != "built"}
+    return {
+        "ports": len(by_port),
+        "pinned": dict(Counter(m["pinned"]["status"] for m in by_port.values() if "pinned" in m)),
+        "head": dict(Counter(m["head"]["status"] for m in by_port.values() if "head" in m)),
+        "comparable": len(comparable),
+        "drifted": sorted(drifted),
+    }, by_port
+
+
+def short(commit):
+    return (commit or "")[:10]
+
+
+def markdown(summary, by_port):
+    lines = ["## Upstream sweep", ""]
+    if summary["comparable"]:
+        lines.append(f"**{len(summary['drifted'])} of {summary['comparable']}** ports that build at the ref QNX pins "
+                     "no longer build from their upstream default branch.")
+    else:
+        lines.append("No port has both a passing pinned build and an upstream-head build in this sweep yet.")
+    lines += ["", f"Ports in this sweep: {summary['ports']}.", "",
+              "| Build | " + " | ".join(sorted(set(summary["pinned"]) | set(summary["head"]))) + " |",
+              "|---|" + "---|" * len(set(summary["pinned"]) | set(summary["head"]))]
+    statuses = sorted(set(summary["pinned"]) | set(summary["head"]))
+    for mode in ("pinned", "head"):
+        lines.append(f"| {mode} | " + " | ".join(str(summary[mode].get(s, 0)) for s in statuses) + " |")
+    if summary["drifted"]:
+        lines += ["", "### Builds at QNX's pinned ref, fails at upstream head", "",
+                  "| Port | Upstream commit | First error |", "|---|---|---|"]
+        for name in summary["drifted"]:
+            head = by_port[name]["head"]
+            moved = [s for s in head["sources"] if not s["repository"].startswith("qnx-ports/")]
+            where = ", ".join(f"{s['repository']}@{short(s['commit'])}" for s in moved) or "-"
+            error = (head["errors"][0] if head["errors"] else head["status"]).replace("|", "\\|")
+            lines.append(f"| {name} | {where} | `{error}` |")
+    other = sorted(name for name, modes in by_port.items()
+                   if modes.get("pinned", {}).get("status") not in (None, "built"))
+    if other:
+        lines += ["", "### Did not build at QNX's pinned ref on this runner", "",
+                  "These say nothing about upstream; the recipe or this runner's host tools need a look.", "",
+                  "| Port | Status | First error |", "|---|---|---|"]
+        for name in other:
+            pinned = by_port[name]["pinned"]
+            error = (pinned["errors"][0] if pinned["errors"] else "").replace("|", "\\|")
+            lines.append(f"| {name} | {pinned['status']} | `{error}` |")
+    return "\n".join(lines) + "\n"
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("directory")
+    parser.add_argument("--json")
+    parser.add_argument("--markdown")
+    args = parser.parse_args(argv)
+    results = load(args.directory)
+    summary, by_port = summarise(results)
+    text = markdown(summary, by_port)
+    if args.json:
+        Path(args.json).write_text(json.dumps({"summary": summary, "results": results}, indent=2) + "\n")
+    if args.markdown:
+        with open(args.markdown, "a") as handle:
+            handle.write(text)
+    else:
+        print(text)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
