@@ -28,7 +28,11 @@ fail()   { printf '::error title=setup-qnx::%s\n' "$*"; exit 1; }
 output() { [ -n "${GITHUB_OUTPUT:-}" ] && printf '%s=%s\n' "$1" "$2" >> "$GITHUB_OUTPUT"; return 0; }
 
 on_target() { sshpass -p "$TARGET_PASS" ssh -p "$PORT" "${SSH_OPTS[@]}" "$TARGET_USER@localhost" "$@"; }
-to_target() { sshpass -p "$TARGET_PASS" scp -P "$PORT" "${SSH_OPTS[@]}" -r "$@"; }
+# Newer scp speaks SFTP by default; fall back to the older protocol if the target has no SFTP server.
+to_target() {
+  sshpass -p "$TARGET_PASS" scp -P "$PORT" "${SSH_OPTS[@]}" -r "$@" 2> /dev/null \
+    || sshpass -p "$TARGET_PASS" scp -O -P "$PORT" "${SSH_OPTS[@]}" -r "$@"
+}
 
 cmd_up() {
   [ "$ARCH" = "x86_64" ] || fail "Only x86_64 targets are supported in this version."

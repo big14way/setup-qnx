@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Stand-in for sshpass+ssh/scp in tests: the "target" is the directory $STUB_TARGET_HOME.
+shift 2
+tool="$1"; shift
+rest=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -p|-P|-o) shift ;;
+    -r|-O) ;;
+    *) rest+=("$1") ;;
+  esac
+  shift
+done
+mkdir -p "$STUB_TARGET_HOME"
+case "$tool" in
+  ssh)
+    [ -f "$STUB_TARGET_HOME/.booted" ] || exit 255
+    cd "$STUB_TARGET_HOME" && sh -c "${rest[*]:1}" ;;
+  scp)
+    count=${#rest[@]}
+    dest="${rest[$((count - 1))]#*:}"
+    for ((i = 0; i < count - 1; i++)); do
+      cp -R "${rest[$i]}" "$STUB_TARGET_HOME/$dest"
+    done ;;
+esac

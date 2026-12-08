@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Stand-in for curl in tests: writes a fake QNX Software Center installer.
+out=""; jar=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --output) out="$2"; shift ;;
+    --cookie-jar) jar="$2"; shift ;;
+  esac
+  shift
+done
+[ -z "$jar" ] || echo "cookie" > "$jar"
+if [ -n "$out" ] && [ "$out" != /dev/null ]; then
+  if [ "${STUB_DOWNLOAD:-installer}" = "html" ]; then
+    echo '<!DOCTYPE html><html><body>Please log in</body></html>' > "$out"
+  else
+    cat > "$out" <<'INSTALLER'
+#!/usr/bin/env bash
+# Fake installer: <flags...> <destination>
+dest="${*: -1}"
+mkdir -p "$dest/qnxsoftwarecenter"
+cat > "$dest/qnxsoftwarecenter/qnxsoftwarecenter_clt" <<'CLT'
+#!/usr/bin/env bash
+printf '%s\n' "$*" >> "$STUB_LOG"
+destination=""
+args=("$@")
+for ((i = 0; i < ${#args[@]}; i++)); do
+  case "${args[$i]}" in
+    -addLicenseKey) mkdir -p "$HOME/.qnx/license"; echo "licence" > "$HOME/.qnx/license/licenses"
+                    echo "auth" > "$HOME/.qnx/myqnxcookies.auth" ;;
+    -destination) destination="${args[$((i + 1))]}" ;;
+  esac
+done
+if [ -n "$destination" ]; then
+  mkdir -p "$destination/host/usr/bin" "$destination/target/qnx"
+  cat > "$destination/qnxsdp-env.sh" <<ENV
+export QNX_HOST="$destination/host"
+export QNX_TARGET="$destination/target/qnx"
+export PATH="$destination/host/usr/bin:\$PATH"
+ENV
+  echo "sdp file" > "$destination/target/qnx/marker"
+fi
+CLT
+chmod +x "$dest/qnxsoftwarecenter/qnxsoftwarecenter_clt"
+INSTALLER
+  fi
+fi
+exit 0

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+printf '%s\n' "$*" >> "$STUB_LOG"
+mkdir -p output && echo ifs > output/ifs.bin && echo disk > output/disk-qemu.vmdk

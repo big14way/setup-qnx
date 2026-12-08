@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Stand-in for QEMU: records its arguments, "boots" the fake target and leaves a process to stop.
+printf '%s\n' "$*" >> "$STUB_LOG"
+pidfile=""
+while [ $# -gt 0 ]; do
+  [ "$1" != "-pidfile" ] || pidfile="$2"
+  shift
+done
+mkdir -p "$STUB_TARGET_HOME" && touch "$STUB_TARGET_HOME/.booted"
+sleep 300 > /dev/null 2>&1 &
+echo $! > "$pidfile"
