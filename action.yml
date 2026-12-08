@@ -15,7 +15,7 @@ inputs:
     description: myQNX account password. Pass a secret.
     required: false
   license-key:
-    description: QNX Everywhere licence key from your myQNX profile. Pass a secret.
+    description: Optional. QNX licence key. Leave it out when one licence is deployed to the account; it is then fetched from the account.
     required: false
   cache-passphrase:
     description: Any long random string. The installed SDP is cached encrypted with it. Pass a secret.

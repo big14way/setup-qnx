@@ -3,7 +3,7 @@
 #
 #   sdp.sh check     decide whether this run has what it needs (secrets, licence consent)
 #   sdp.sh unpack    decrypt a restored cache file into $HOME
-#   sdp.sh install   headless install from the maintainer's own myQNX account and licence key
+#   sdp.sh install   headless install from the maintainer's own myQNX account and licence
 #   sdp.sh pack      encrypt the installed SDP into the cache file
 #   sdp.sh env       export the SDP environment to later workflow steps
 #   sdp.sh cleanup   remove the SDP, the licence and the cache file from the runner
@@ -33,13 +33,26 @@ need() {
   done
 }
 
+# Print the end of an installer log when a step fails, with the account's secrets and anything
+# shaped like a licence key removed. Installer messages are not QNX software.
+show_log() {
+  [ -f "$1" ] || return 0
+  say "Last lines of the installer output:"
+  tail -n 25 "$1" | awk -v a="${MYQNX_PASSWORD:-}" -v b="${QNX_LICENSE_KEY:-}" '
+    { line = $0
+      if (a != "") { while ((i = index(line, a)) > 0) line = substr(line, 1, i - 1) "<hidden>" substr(line, i + length(a)) }
+      if (b != "") { while ((i = index(line, b)) > 0) line = substr(line, 1, i - 1) "<hidden>" substr(line, i + length(b)) }
+      gsub(/[A-Za-z0-9]{4,}(-[A-Za-z0-9]{4,}){2,}/, "<hidden>", line)
+      print "  " line }'
+}
+
 mac_of() {
   openssl dgst -sha256 -hmac "$QNX_CACHE_PASSPHRASE" -r "$1" | cut -d' ' -f1
 }
 
 cmd_check() {
   mkdir -p "$STATE_DIR"
-  if ! need MYQNX_USER MYQNX_PASSWORD QNX_LICENSE_KEY QNX_CACHE_PASSPHRASE; then
+  if ! need MYQNX_USER MYQNX_PASSWORD QNX_CACHE_PASSPHRASE; then
     notice "Skipped: the QNX secrets are not available to this run. Pull requests from forks never receive secrets, so QNX tests run after merge or from a branch in this repository."
     output skipped true
     return 0
@@ -92,21 +105,33 @@ cmd_install() {
 
   say "Installing QNX Software Center."
   "$installer" force-override disable-auto-start agree-to-license-terms "$QSC_DIR" > "$STATE_DIR/qsc-install.log" 2>&1 \
-    || fail "QNX Software Center did not install. See the step log on the runner."
+    || { show_log "$STATE_DIR/qsc-install.log"; fail "QNX Software Center did not install."; }
   rm -f "$installer"
 
-  say "Adding the licence key."
-  "$clt" -myqnx.user "$MYQNX_USER" -myqnx.password "$MYQNX_PASSWORD" -addLicenseKey "$QNX_LICENSE_KEY" \
-    > "$STATE_DIR/qsc-license.log" 2>&1 \
-    || fail "The licence key was not accepted for this myQNX account."
+  # QNX documents both ways: -addLicenseKey with a key, or -syncLicenseKeys with -activateAll when the
+  # account has one licence deployed to it. The second needs no key on the runner.
+  if [ -n "${QNX_LICENSE_KEY:-}" ]; then
+    say "Adding the licence key."
+    "$clt" -syncLicenseKeys -myqnx.user "$MYQNX_USER" -myqnx.password "$MYQNX_PASSWORD" \
+      -addLicenseKey "$QNX_LICENSE_KEY" > "$STATE_DIR/qsc-license.log" 2>&1 \
+      || { show_log "$STATE_DIR/qsc-license.log"; fail "The licence key was not accepted for this myQNX account."; }
+  else
+    say "Fetching the licence deployed to this myQNX account."
+    "$clt" -syncLicenseKeys -myqnx.user "$MYQNX_USER" -myqnx.password "$MYQNX_PASSWORD" \
+      -activateAll > "$STATE_DIR/qsc-license.log" 2>&1 \
+      || { show_log "$STATE_DIR/qsc-license.log"; fail "No licence could be activated for this myQNX account. Deploy the licence to the account in the myQNX License Manager, or pass license-key."; }
+  fi
 
   say "Installing QNX SDP 8.0. This takes a while on the first run."
   "$clt" -myqnx.user "$MYQNX_USER" -myqnx.password "$MYQNX_PASSWORD" \
     -cleanInstall -mirrorBaseline "$BASELINE" -installBaseline "$PACKAGE" -destination "$SDP_DIR" \
     > "$STATE_DIR/qsc-sdp.log" 2>&1 \
-    || fail "The SDP did not install. See the step log on the runner."
+    || { show_log "$STATE_DIR/qsc-sdp.log"; fail "The SDP did not install."; }
 
-  [ -f "$SDP_DIR/qnxsdp-env.sh" ] || fail "The SDP installed without qnxsdp-env.sh. Nothing to build with."
+  if [ ! -f "$SDP_DIR/qnxsdp-env.sh" ]; then
+    show_log "$STATE_DIR/qsc-sdp.log"
+    fail "The installer finished but there is no SDP at the destination. The account may have no active QNX SDP 8.0 licence."
+  fi
   rm -rf "$QSC_DIR"
   say "SDP installed."
 }

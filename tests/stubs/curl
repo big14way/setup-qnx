@@ -25,8 +25,9 @@ destination=""
 args=("$@")
 for ((i = 0; i < ${#args[@]}; i++)); do
   case "${args[$i]}" in
-    -addLicenseKey) mkdir -p "$HOME/.qnx/license"; echo "licence" > "$HOME/.qnx/license/licenses"
+    -addLicenseKey|-activateAll) mkdir -p "$HOME/.qnx/license"; echo "licence" > "$HOME/.qnx/license/licenses"
                     echo "auth" > "$HOME/.qnx/myqnxcookies.auth" ;;
+    -failWith) echo "Activation failed for key ABCD-EF12-3456-7890 password ${args[$((i + 1))]}"; exit 1 ;;
     -destination) destination="${args[$((i + 1))]}" ;;
   esac
 done

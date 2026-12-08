@@ -27,7 +27,7 @@ outputs() { export GITHUB_OUTPUT="$tmp/out.$1" GITHUB_ENV="$tmp/env.$1" GITHUB_P
 
 # --- check ---
 outputs check1
-out="$(env -u MYQNX_PASSWORD MYQNX_USER=a QNX_LICENSE_KEY=k QNX_CACHE_PASSPHRASE=p bash "$root/scripts/sdp.sh" check 2>&1)"; status=$?
+out="$(env -u MYQNX_PASSWORD MYQNX_USER=a QNX_CACHE_PASSPHRASE=p bash "$root/scripts/sdp.sh" check 2>&1)"; status=$?
 check "check: missing secret skips without failing" '[ $status -eq 0 ] && grep -q "^skipped=true$" "$GITHUB_OUTPUT" && [[ "$out" == *"::notice"* ]]'
 
 outputs check2
@@ -51,7 +51,13 @@ check "install: a web page instead of the installer is reported" '[ $status -ne 
 
 log="$(bash "$root/scripts/sdp.sh" install 2>&1)"; status=$?
 check "install: succeeds with the stand-in installer" '[ $status -eq 0 ] && [ -f "$HOME/qnx800/qnxsdp-env.sh" ]'
-check "install: licence key and baseline were passed to the installer" 'grep -q -- "-addLicenseKey $key" "$STUB_LOG" && grep -q -- "-installBaseline com.qnx.qnx800 -destination $HOME/qnx800" "$STUB_LOG"'
+check "install: licence key and baseline were passed to the installer" 'grep -q -- "-syncLicenseKeys .* -addLicenseKey $key" "$STUB_LOG" && grep -q -- "-installBaseline com.qnx.qnx800 -destination $HOME/qnx800" "$STUB_LOG"'
+
+rm -rf "$HOME/qnx800" "$HOME/.qnx"; : > "$STUB_LOG"
+outputs nokey
+env -u QNX_LICENSE_KEY bash "$root/scripts/sdp.sh" check > /dev/null 2>&1
+nokey="$(env -u QNX_LICENSE_KEY bash "$root/scripts/sdp.sh" install 2>&1)"; status=$?
+check "install: without a licence key the licence is fetched from the account" '[ $status -eq 0 ] && grep -q "^skipped=false$" "$GITHUB_OUTPUT" && grep -q -- "-syncLicenseKeys .* -activateAll" "$STUB_LOG" && ! grep -q -- "-addLicenseKey" "$STUB_LOG" && [ -f "$HOME/.qnx/license/licenses" ]'
 check "install: Software Center and the cookie jar are removed" '[ ! -e "$HOME/qnx" ] && [ ! -e "$state/myqnx.cookies" ] && [ ! -e "$state/qnx-setup.run" ]'
 
 # --- pack / unpack ---
@@ -86,6 +92,11 @@ bash "$root/scripts/sdp.sh" unpack > /dev/null 2>&1
 outputs env
 log="$log$(SETUP_QNX_ARCH=x86_64 SETUP_QNX_TOOLCHAIN=/t/qnx800.cmake bash "$root/scripts/sdp.sh" env 2>&1)"; status=$?
 check "env: exports the SDP location and tool path" '[ $status -eq 0 ] && grep -q "^SETUP_QNX_SDP=$HOME/qnx800$" "$GITHUB_ENV" && grep -q "^QNX_TARGET=$HOME/qnx800/target/qnx$" "$GITHUB_ENV" && grep -q "^$HOME/qnx800/host/usr/bin$" "$GITHUB_PATH"'
+
+printf 'line one\nActivation failed for key ABCD-EF12-3456-7890 password %s key %s\n' "$password" "$key" > "$tmp/fail.log"
+sed -n '/^say()/p; /^show_log()/,/^}/p' "$root/scripts/sdp.sh" > "$tmp/show_log.sh"
+shown="$(bash -c 'source "$1"; show_log "$2"' _ "$tmp/show_log.sh" "$tmp/fail.log")"
+check "a failed step shows the installer output with secrets and keys hidden" '[[ "$shown" == *"Activation failed"* ]] && [[ "$shown" != *"$password"* ]] && [[ "$shown" != *"$key"* ]] && [[ "$shown" != *"ABCD-EF12"* ]]'
 
 check "no secret is printed by any step" '[[ "$log" != *"$password"* ]] && [[ "$log" != *"$key"* ]] && [[ "$log" != *"$passphrase"* ]]'
 check "no secret is left in the state directory" '! grep -rqa -e "$password" -e "$key" -e "$passphrase" "$state" 2> /dev/null'
