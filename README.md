@@ -6,8 +6,9 @@ tests on it and reports each result.
 
 **It runs.** Every line below links to the run it comes from.
 
-- [First run](https://github.com/big14way/setup-qnx/actions/runs/48284177783): SDP 8.0 installed on a
-  GitHub-hosted runner without a GUI, QNX 8.0.0 booted, the demo library's 11 tests passed on it.
+- [A fresh-install run](https://github.com/big14way/setup-qnx/actions/runs/48303755706): SDP 8.0
+  installed on a GitHub-hosted runner without a GUI, QNX 8.0.0 booted, the demo library's 11 tests
+  passed on it.
 - [Later runs](https://github.com/big14way/setup-qnx/actions/runs/48301405364) restore the SDP from an
   encrypted cache instead of installing it.
 - [Pull request #1](https://github.com/big14way/setup-qnx/pull/1) passes its Linux check and
@@ -159,7 +160,7 @@ Whether your licence allows use on hosted CI runners is between you and QNX; rea
 
 | Claim | Where it ran | Proof |
 |---|---|---|
-| SDP 8.0 installs without a GUI from a QNX Everywhere licence, with no licence key | GitHub-hosted `ubuntu-24.04` | [run 48284177783](https://github.com/big14way/setup-qnx/actions/runs/48284177783) |
+| SDP 8.0 installs without a GUI from a QNX Everywhere licence, with no licence key | GitHub-hosted `ubuntu-24.04` | [run 48303755706](https://github.com/big14way/setup-qnx/actions/runs/48303755706) |
 | QNX 8.0.0 boots under KVM and the tests run on it over SSH | same | same run: `uname` line and 11 TAP results in the log |
 | The encrypted cache is restored on later runs | same | [run 48301405364](https://github.com/big14way/setup-qnx/actions/runs/48301405364), step "Restore the encrypted SDP cache" |
 | A failing test on QNX fails the job and is named | same | [run 48298281298](https://github.com/big14way/setup-qnx/actions/runs/48298281298) on [pull request #1](https://github.com/big14way/setup-qnx/pull/1) |
