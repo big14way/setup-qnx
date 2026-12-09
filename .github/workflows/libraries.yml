@@ -1,0 +1,99 @@
+name: libraries
+
+# Builds open-source libraries from their own repositories, at the current head of the default
+# branch, and runs each library's own test suite on QNX 8.0 with this action.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qnx:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: cJSON
+            repository: DaveGamble/cJSON
+            configure: -DENABLE_CJSON_TEST=ON -DENABLE_CJSON_UTILS=ON -DENABLE_CUSTOM_COMPILER_FLAGS=OFF
+            ctest: lib/build
+          - name: jansson
+            repository: akheron/jansson
+            configure: -DJANSSON_BUILD_DOCS=OFF -DJANSSON_EXAMPLES=OFF
+            ctest: lib/build
+            files: lib/test/suites
+          - name: pugixml
+            repository: zeux/pugixml
+            configure: -DPUGIXML_BUILD_TESTS=ON
+            ctest: lib/build
+            files: lib/tests/data
+          - name: zlib
+            repository: madler/zlib
+            configure: -DZLIB_BUILD_TESTING=ON
+            ctest: lib/build
+          - name: libyaml
+            repository: yaml/libyaml
+            configure: -DBUILD_TESTING=ON
+            ctest: lib/build
+          - name: tinyxml2
+            repository: leethomason/tinyxml2
+            configure: -Dtinyxml2_BUILD_TESTING=ON
+            ctest: lib/build
+            files: lib/resources
+          - name: googletest
+            repository: google/googletest
+            configure: -Dgtest_build_tests=ON -Dgmock_build_tests=ON
+            ctest: lib/build
+          - name: aws-c-common
+            repository: awslabs/aws-c-common
+            configure: -DBUILD_TESTING=ON
+            ctest: lib/build
+          - name: libexpat
+            repository: libexpat/libexpat
+            source: expat
+            configure: -DEXPAT_BUILD_TESTS=ON -DEXPAT_BUILD_TOOLS=OFF -DEXPAT_BUILD_EXAMPLES=OFF -DEXPAT_BUILD_DOCS=OFF
+            files: lib/build/tests/runtests
+            test: ./runtests
+          - name: libuv
+            repository: libuv/libuv
+            configure: -DLIBUV_BUILD_TESTS=ON
+            files: |
+              lib/build/uv_run_tests_a
+              lib/test/fixtures
+            test: |
+              mkdir -p test && mv fixtures test/
+              UV_TAP_OUTPUT=1 ./uv_run_tests_a
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: setup-qnx
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repository }}
+          path: lib
+          submodules: recursive
+      - name: Which commit
+        env:
+          REPOSITORY: ${{ matrix.repository }}
+        run: |
+          sha="$(git -C lib rev-parse HEAD)"
+          echo "Library: [$REPOSITORY@${sha:0:10}](https://github.com/$REPOSITORY/commit/$sha), $(git -C lib log -1 --format=%cs)" >> "$GITHUB_STEP_SUMMARY"
+          echo >> "$GITHUB_STEP_SUMMARY"
+      - uses: ./setup-qnx
+        with:
+          myqnx-user: ${{ secrets.MYQNX_USER }}
+          myqnx-password: ${{ secrets.MYQNX_PASSWORD }}
+          cache-passphrase: ${{ secrets.QNX_CACHE_PASSPHRASE }}
+          accept-qnx-license: ${{ vars.ACCEPT_QNX_LICENSE }}
+          build: |
+            cmake -S "lib/${{ matrix.source }}" -B lib/build -DCMAKE_TOOLCHAIN_FILE="$SETUP_QNX_TOOLCHAIN" \
+              -DCMAKE_BUILD_TYPE=Release ${{ matrix.configure }}
+            cmake --build lib/build -j 4
+          ctest: ${{ matrix.ctest }}
+          files: ${{ matrix.files }}
+          test: ${{ matrix.test }}

@@ -81,6 +81,15 @@ class ParseTests(unittest.TestCase):
         self.assertEqual((result["format"], result["total"], result["passed"], result["failed"]), ("Unity", 2, 1, 1))
         self.assertEqual(result["failures"], ["file_test2_should_be_parsed_and_printed"])
 
+    def test_check_and_expat_summary_lines(self):
+        result = summary.parse("Running suite(s): basic\n100%: Checks: 12, Failures: 0, Errors: 0\n")
+        self.assertEqual((result["format"], result["total"], result["failed"]), ("Check", 12, 0))
+        result = summary.parse("Expat version: expat_2.7.3\n100%: Checks: 345, Failed: 0\n")
+        self.assertEqual((result["total"], result["passed"]), (345, 345))
+        result = summary.parse("83%: Checks: 6, Failures: 1, Errors: 0\n"
+                               "check_x.c:20:F:Core:test_wrap:0: Assertion 'a == b' failed\n")
+        self.assertEqual((result["failed"], result["failures"]), (1, ["test_wrap"]))
+
     def test_unknown_output(self):
         self.assertIsNone(summary.parse("hello\nworld\n"))
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn the output of a test run on a QNX target into a job summary.
 
-Understands GoogleTest, CTest, TAP and Unity output. Anything else is reported from
+Understands GoogleTest, CTest, TAP, Unity and Check output. Anything else is reported from
 the exit code alone. Writes Markdown to stdout (or --summary FILE) and `key=value`
 lines for GitHub outputs to --outputs FILE.
 
@@ -75,8 +75,20 @@ def parse_unity(text):
             "skipped": skipped, "failures": names}
 
 
+def parse_check(text):
+    """The summary line of the Check framework, and of runners that print the same line (Expat)."""
+    found = re.findall(r"^\d+%: Checks: (\d+), (?:Failures|Failed): (\d+)(?:, Errors: (\d+))?", text, re.M)
+    if not found:
+        return None
+    total = sum(int(t) for t, _, _ in found)
+    failed = sum(int(f) + int(e or 0) for _, f, e in found)
+    names = re.findall(r"^[^\n:]+:\d+:[FE]:[^:\n]*:([A-Za-z0-9_]+):\d+:", text, re.M)
+    return {"format": "Check", "total": total, "passed": total - failed, "failed": failed,
+            "skipped": 0, "failures": list(dict.fromkeys(names))}
+
+
 def parse(text):
-    for parser in (parse_gtest, parse_ctest, parse_unity, parse_tap):
+    for parser in (parse_gtest, parse_ctest, parse_unity, parse_check, parse_tap):
         result = parser(text)
         if result:
             return result
