@@ -7,7 +7,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 state="${SETUP_QNX_STATE_DIR:-${RUNNER_TEMP:-/tmp}/setup-qnx}"
 mkdir -p "$state"
 
-kvm_cpus="${PROBE_KVM_CPUS:-host,host-phys-bits-limit=39 host,host-phys-bits-limit=40 host max Icelake-Server-noTSX Cascadelake-Server-noTSX Skylake-Server-noTSX-IBRS Haswell-noTSX SandyBridge Nehalem EPYC qemu64}"
+kvm_cpus="${PROBE_KVM_CPUS:-host max Icelake-Server-noTSX Cascadelake-Server-noTSX Skylake-Server-noTSX-IBRS Haswell-noTSX SandyBridge Nehalem EPYC qemu64}"
 tcg_cpus="${PROBE_TCG_CPUS:-max max,la57=off max,avx512f=off Haswell-noTSX Skylake-Client-noTSX-IBRS Nehalem EPYC qemu64}"
 
 echo "Host CPU: $(awk -F': ' '/^model name/ { print $2; exit }' /proc/cpuinfo)"

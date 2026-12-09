@@ -50,21 +50,27 @@ cmd_up() {
     fail "mkqnximage did not produce a bootable image."
   fi
 
-  local modes=() mode booted=""
-  case "${SETUP_QNX_ACCEL:-auto}" in
-    kvm) modes=(kvm) ;;
-    tcg) modes=(tcg) ;;
-    *) if [ -w "$KVM_DEVICE" ]; then modes=(kvm tcg); else modes=(tcg); fi ;;
-  esac
-  [ "${modes[0]}" = "kvm" ] \
-    || warn "KVM is not in use on this runner. QNX runs under software emulation, which is much slower."
+  # Each attempt is "<acceleration> <QEMU CPU model>".
+  local attempts=() attempt mode cpu booted=""
+  if [ "${SETUP_QNX_ACCEL:-auto}" != "tcg" ] && [ -w "$KVM_DEVICE" ]; then
+    if [ -n "${SETUP_QNX_QEMU_CPU:-}" ]; then
+      attempts=("kvm $SETUP_QNX_QEMU_CPU")
+    else
+      # A fixed CPU model: QNX then sees the same CPU on every runner. Passing the host CPU through
+      # stops the kernel at boot on some hosted runners (seen on Intel Xeon 6975P-C), so it is only
+      # the second try.
+      attempts=("kvm Haswell-noTSX" "kvm host")
+    fi
+  else
+    warn "KVM is not in use on this runner. QNX runs under software emulation, which is much slower and may not get as far as SSH."
+    attempts=("tcg ${SETUP_QNX_QEMU_CPU:-max}")
+  fi
 
-  for mode in "${modes[@]}"; do
-    say "Booting QNX ($mode, host CPU $(host_cpu_vendor))."
-    if boot "$mode"; then booted="$mode"; break; fi
+  for attempt in "${attempts[@]}"; do
+    mode="${attempt%% *}" cpu="${attempt#* }"
+    say "Booting QNX ($mode, CPU model $cpu, host CPU $(host_cpu_vendor))."
+    if boot "$mode" "$cpu"; then booted="$mode"; break; fi
     stop_qemu
-    [ "$mode" = "${modes[${#modes[@]}-1]}" ] \
-      || warn "QNX did not boot with KVM on this runner ($(host_cpu_vendor)). Trying software emulation, which is much slower."
   done
   if [ -z "$booted" ]; then
     tail -n 30 "$STATE_DIR/serial.log" 2> /dev/null || true
@@ -87,17 +93,10 @@ stop_qemu() {
   fi
 }
 
-# boot <kvm|tcg>: start QEMU and wait for SSH. Returns 1 if the target does not come up.
+# boot <kvm|tcg> <cpu model>: start QEMU and wait for SSH. Returns 1 if the target does not come up.
 boot() {
-  local cpu=(-cpu max)
-  if [ "$1" = "kvm" ]; then
-    # QNX's QEMU notes limit the guest's physical address bits: 40 on AMD hosts, 39 on Intel hosts.
-    local limit=39
-    [ "$(host_cpu_vendor)" != "AuthenticAMD" ] || limit=40
-    cpu=(-enable-kvm -cpu "host,host-phys-bits-limit=$limit")
-  fi
-  # SETUP_QNX_QEMU_CPU replaces the CPU model, for runners where the default does not boot.
-  [ -z "${SETUP_QNX_QEMU_CPU:-}" ] || cpu[${#cpu[@]}-1]="$SETUP_QNX_QEMU_CPU"
+  local cpu=(-cpu "$2")
+  [ "$1" != "kvm" ] || cpu=(-enable-kvm -cpu "$2")
   : > "$STATE_DIR/serial.log"
   qemu-system-x86_64 -smp "$CPUS" "${cpu[@]}" -m "$MEMORY" \
     -drive file=output/disk-qemu.vmdk,if=ide,id=drv0 \

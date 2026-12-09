@@ -52,6 +52,10 @@ inputs:
     description: Memory for the QNX target, in QEMU notation.
     required: false
     default: 1G
+  qemu-cpu:
+    description: QEMU CPU model for the target. Leave empty for the default, which is the same on every runner.
+    required: false
+    default: ""
   image-options:
     description: Extra options passed to mkqnximage, for example a larger data partition.
     required: false
@@ -199,6 +203,7 @@ runs:
         SETUP_QNX_TARGET_CPUS: ${{ inputs.target-cpus }}
         SETUP_QNX_TARGET_MEMORY: ${{ inputs.target-memory }}
         SETUP_QNX_IMAGE_OPTIONS: ${{ inputs.image-options }}
+        SETUP_QNX_QEMU_CPU: ${{ inputs.qemu-cpu }}
       run: '"$GITHUB_ACTION_PATH/scripts/target.sh" up'
 
     - id: run
