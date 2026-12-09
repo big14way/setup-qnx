@@ -111,6 +111,18 @@ out="$(SETUP_QNX_BOOT_TIMEOUT=20 bash "$root/scripts/target.sh" up 2>&1)"; statu
 check "up: builds the image and boots" '[ $status -eq 0 ] && grep -q "^target-uname=" "$GITHUB_OUTPUT" && grep -q -- "--type=qemu --arch=x86_64 --build" "$STUB_LOG"'
 check "up: SSH is forwarded on localhost only" 'grep -q "hostfwd=tcp:127.0.0.1:5500-:22" "$STUB_LOG"'
 
+bash "$root/scripts/target.sh" down
+: > "$STUB_LOG"; touch "$tmp/kvm"; rm -f "$STUB_TARGET_HOME/.booted"
+outputs up-kvm
+out="$(SETUP_QNX_KVM_DEVICE="$tmp/kvm" SETUP_QNX_BOOT_TIMEOUT=20 bash "$root/scripts/target.sh" up 2>&1)"; status=$?
+check "up: with KVM the guest's address bits are limited as QNX's notes say" '[ $status -eq 0 ] && grep -q -- "-enable-kvm -cpu host,host-phys-bits-limit=" "$STUB_LOG" && grep -q "^acceleration=kvm$" "$GITHUB_OUTPUT"'
+
+bash "$root/scripts/target.sh" down
+: > "$STUB_LOG"; rm -f "$STUB_TARGET_HOME/.booted"
+outputs up-fallback
+out="$(STUB_KVM_KERNEL_STOPS=1 SETUP_QNX_KVM_DEVICE="$tmp/kvm" SETUP_QNX_BOOT_TIMEOUT=20 bash "$root/scripts/target.sh" up 2>&1)"; status=$?
+check "up: when the kernel stops under KVM, the boot is retried under software emulation" '[ $status -eq 0 ] && [[ "$out" == *"Trying software emulation"* ]] && grep -q "^acceleration=tcg$" "$GITHUB_OUTPUT" && [ "$(grep -c -- "-kernel" "$STUB_LOG")" -eq 2 ]'
+
 work="$tmp/project"; mkdir -p "$work/build/lib"
 printf '#!/bin/sh\necho "1..2"; echo "ok 1 - a"; echo "ok 2 - b"\n' > "$work/build/test_a"; chmod +x "$work/build/test_a"
 echo lib > "$work/build/lib/libdemo.so"

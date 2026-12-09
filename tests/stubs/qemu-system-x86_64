@@ -1,11 +1,18 @@
 #!/usr/bin/env bash
 # Stand-in for QEMU: records its arguments, "boots" the fake target and leaves a process to stop.
 printf '%s\n' "$*" >> "$STUB_LOG"
-pidfile=""
+pidfile="" serial="" kvm=""
 while [ $# -gt 0 ]; do
   [ "$1" != "-pidfile" ] || pidfile="$2"
+  [ "$1" != "-enable-kvm" ] || kvm=1
+  case "$1" in file:*) serial="${1#file:}" ;; esac
   shift
 done
-mkdir -p "$STUB_TARGET_HOME" && touch "$STUB_TARGET_HOME/.booted"
+if [ -n "$kvm" ] && [ -n "${STUB_KVM_KERNEL_STOPS:-}" ]; then
+  # The guest kernel stops during boot, as it does on a host CPU it does not accept.
+  printf 'Shutdown[0] S/C/F=8/1/8\n' > "$serial"
+else
+  mkdir -p "$STUB_TARGET_HOME" && touch "$STUB_TARGET_HOME/.booted"
+fi
 sleep 300 > /dev/null 2>&1 &
 echo $! > "$pidfile"

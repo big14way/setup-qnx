@@ -18,6 +18,7 @@ ARCH="${SETUP_QNX_ARCH:-x86_64}"
 CPUS="${SETUP_QNX_TARGET_CPUS:-2}"
 MEMORY="${SETUP_QNX_TARGET_MEMORY:-1G}"
 BOOT_TIMEOUT="${SETUP_QNX_BOOT_TIMEOUT:-300}"
+KVM_DEVICE="${SETUP_QNX_KVM_DEVICE:-/dev/kvm}"
 TEST_TIMEOUT="${SETUP_QNX_TEST_TIMEOUT:-1800}"
 SSH_OPTS=(-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5)
 
@@ -49,37 +50,69 @@ cmd_up() {
     fail "mkqnximage did not produce a bootable image."
   fi
 
-  local accel=(-cpu max)
-  if [ -w /dev/kvm ]; then
-    accel=(-enable-kvm -cpu max)
-    output acceleration kvm
-  else
-    warn "KVM is not available on this runner. QNX runs under software emulation, which is much slower."
-    output acceleration tcg
-  fi
+  local modes=() mode booted=""
+  case "${SETUP_QNX_ACCEL:-auto}" in
+    kvm) modes=(kvm) ;;
+    tcg) modes=(tcg) ;;
+    *) if [ -w "$KVM_DEVICE" ]; then modes=(kvm tcg); else modes=(tcg); fi ;;
+  esac
+  [ "${modes[0]}" = "kvm" ] \
+    || warn "KVM is not in use on this runner. QNX runs under software emulation, which is much slower."
 
-  say "Booting QNX."
-  qemu-system-x86_64 -smp "$CPUS" "${accel[@]}" -m "$MEMORY" \
+  for mode in "${modes[@]}"; do
+    say "Booting QNX ($mode, host CPU $(host_cpu_vendor))."
+    if boot "$mode"; then booted="$mode"; break; fi
+    stop_qemu
+    [ "$mode" = "${modes[${#modes[@]}-1]}" ] \
+      || warn "QNX did not boot with KVM on this runner ($(host_cpu_vendor)). Trying software emulation, which is much slower."
+  done
+  if [ -z "$booted" ]; then
+    tail -n 30 "$STATE_DIR/serial.log" 2> /dev/null || true
+    fail "QNX did not answer on SSH within ${BOOT_TIMEOUT}s."
+  fi
+  output acceleration "$booted"
+
+  local uname
+  uname="$(on_target uname -a)"
+  say "Target is up: $uname"
+  output target-uname "$uname"
+}
+
+host_cpu_vendor() { awk -F': ' '/^vendor_id/ { print $2; exit }' /proc/cpuinfo 2> /dev/null || true; }
+
+stop_qemu() {
+  if [ -f "$STATE_DIR/qemu.pid" ]; then
+    kill "$(cat "$STATE_DIR/qemu.pid")" 2> /dev/null || true
+    rm -f "$STATE_DIR/qemu.pid"
+  fi
+}
+
+# boot <kvm|tcg>: start QEMU and wait for SSH. Returns 1 if the target does not come up.
+boot() {
+  local cpu=(-cpu max)
+  if [ "$1" = "kvm" ]; then
+    # QNX's QEMU notes limit the guest's physical address bits: 40 on AMD hosts, 39 on Intel hosts.
+    local limit=39
+    [ "$(host_cpu_vendor)" != "AuthenticAMD" ] || limit=40
+    cpu=(-enable-kvm -cpu "host,host-phys-bits-limit=$limit")
+  fi
+  : > "$STATE_DIR/serial.log"
+  qemu-system-x86_64 -smp "$CPUS" "${cpu[@]}" -m "$MEMORY" \
     -drive file=output/disk-qemu.vmdk,if=ide,id=drv0 \
     -netdev "user,id=net0,hostfwd=tcp:127.0.0.1:$PORT-:22" -device virtio-net-pci,netdev=net0 \
     -kernel output/ifs.bin \
     -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0 \
     -monitor none -display none -serial "file:$STATE_DIR/serial.log" \
-    -pidfile "$STATE_DIR/qemu.pid" -daemonize
+    -pidfile "$STATE_DIR/qemu.pid" -daemonize || return 1
 
   local started=$SECONDS
   until on_target true 2> /dev/null; do
-    if [ $((SECONDS - started)) -ge "$BOOT_TIMEOUT" ]; then
-      tail -n 30 "$STATE_DIR/serial.log" 2> /dev/null || true
-      fail "QNX did not answer on SSH within ${BOOT_TIMEOUT}s."
-    fi
-    kill -0 "$(cat "$STATE_DIR/qemu.pid" 2> /dev/null)" 2> /dev/null || fail "QEMU exited during boot."
+    [ $((SECONDS - started)) -lt "$BOOT_TIMEOUT" ] || return 1
+    kill -0 "$(cat "$STATE_DIR/qemu.pid" 2> /dev/null)" 2> /dev/null || return 1
+    # The kernel prints a "Shutdown[...]" line when it stops during boot.
+    ! grep -q '^Shutdown\[' "$STATE_DIR/serial.log" 2> /dev/null || return 1
     sleep 2
   done
-  local uname
-  uname="$(on_target uname -a)"
-  say "Target is up: $uname"
-  output target-uname "$uname"
 }
 
 cmd_run() {
@@ -114,10 +147,7 @@ cmd_run() {
 }
 
 cmd_down() {
-  if [ -f "$STATE_DIR/qemu.pid" ]; then
-    kill "$(cat "$STATE_DIR/qemu.pid")" 2> /dev/null || true
-    rm -f "$STATE_DIR/qemu.pid"
-  fi
+  stop_qemu
   rm -rf "$TARGET_DIR"
 }
 
