@@ -129,6 +129,18 @@ outputs up-chosen
 out="$(SETUP_QNX_QEMU_CPU=EPYC SETUP_QNX_KVM_DEVICE="$tmp/kvm" SETUP_QNX_BOOT_TIMEOUT=20 bash "$root/scripts/target.sh" up 2>&1)"; status=$?
 check "up: a chosen CPU model is the only one tried" '[ $status -eq 0 ] && [ "$(grep -c -- "-kernel" "$STUB_LOG")" -eq 1 ] && grep -q -- "-enable-kvm -cpu EPYC" "$STUB_LOG"'
 
+bash "$root/scripts/target.sh" down
+: > "$STUB_LOG"; rm -f "$STUB_TARGET_HOME/.booted"
+mkdir -p "$tmp/big" && dd if=/dev/zero of="$tmp/big/tests.bin" bs=1048576 count=70 2> /dev/null
+outputs up-big
+out="$(SETUP_QNX_FILES="$tmp/big" SETUP_QNX_BOOT_TIMEOUT=20 bash "$root/scripts/target.sh" up 2>&1)"; status=$?
+check "up: the data partition is sized for large test files" '[ $status -eq 0 ] && grep -q -- "--build --data-size=[0-9]* --data-inodes=" "$STUB_LOG"'
+bash "$root/scripts/target.sh" down
+: > "$STUB_LOG"; rm -f "$STUB_TARGET_HOME/.booted"
+out="$(SETUP_QNX_FILES="$tmp/big" SETUP_QNX_IMAGE_OPTIONS="--data-size=900" SETUP_QNX_BOOT_TIMEOUT=20 bash "$root/scripts/target.sh" up 2>&1)"; status=$?
+check "up: a data size chosen by the caller is kept" '[ $status -eq 0 ] && grep -q -- "--build --data-size=900$" "$STUB_LOG"'
+rm -rf "$tmp/big"
+
 work="$tmp/project"; mkdir -p "$work/build/lib"
 printf '#!/bin/sh\necho "1..2"; echo "ok 1 - a"; echo "ok 2 - b"\n' > "$work/build/test_a"; chmod +x "$work/build/test_a"
 echo lib > "$work/build/lib/libdemo.so"

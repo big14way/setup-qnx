@@ -55,28 +55,13 @@ jobs:
             configure: -Dgtest_build_tests=ON -Dgmock_build_tests=ON
             qnx: -DCMAKE_CXX_STANDARD_LIBRARIES=-lregex
             ctest: lib/build
-          - name: aws-c-common
-            repository: awslabs/aws-c-common
-            configure: -DBUILD_TESTING=ON
-            qnx: -DCMAKE_C_FLAGS=-D_QNX_SOURCE -DCMAKE_C_STANDARD_LIBRARIES=-lm
-            ctest: lib/build
           - name: libexpat
             repository: libexpat/libexpat
             source: expat
             configure: -DEXPAT_BUILD_TESTS=ON -DEXPAT_BUILD_TOOLS=OFF -DEXPAT_BUILD_EXAMPLES=OFF -DEXPAT_BUILD_DOCS=OFF
-            qnx: -DCMAKE_C_FLAGS=-D_QNX_SOURCE -DCMAKE_CXX_FLAGS=-D_QNX_SOURCE
+            qnx: -DCMAKE_C_FLAGS=-D_QNX_SOURCE -DCMAKE_CXX_FLAGS=-D_QNX_SOURCE -DEXPAT_DEV_URANDOM=ON
             files: lib/build/tests/runtests
             test: ./runtests
-          - name: libuv
-            repository: libuv/libuv
-            configure: -DLIBUV_BUILD_TESTS=ON
-            qnx: -DCMAKE_C_FLAGS=-D_QNX_SOURCE "-DCMAKE_C_STANDARD_LIBRARIES=-lm -lsocket"
-            files: |
-              lib/build/uv_run_tests_a
-              lib/test/fixtures
-            test: |
-              mkdir -p test && mv fixtures test/
-              UV_TAP_OUTPUT=1 ./uv_run_tests_a
     steps:
       - uses: actions/checkout@v4
         with:

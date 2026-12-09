@@ -25,18 +25,22 @@ fails=0
 libs="$(find "$W" -name '*.so*' 2> /dev/null | sed 's|/[^/]*$||' | sort -u | tr '\n' ':')"
 export LD_LIBRARY_PATH="$libs$LD_LIBRARY_PATH"
 
-# run_test <seconds> <directory> <command...>: run one test with a time limit, output to $out.
+if command -v timeout > /dev/null 2>&1; then
+  limited=1
+else
+  limited=0
+  echo "# the target has no timeout command, so no test has a time limit of its own"
+fi
+
+# run_test <seconds> <directory> <command...>: run one test, output to $out.
 run_test() {
   limit="$1"; dir="$2"; shift 2
   mkdir -p "$dir"
-  ( cd "$dir" && exec "$@" ) > "$out" 2>&1 < /dev/null &
-  pid=$!
-  ( sleep "$limit"; kill -9 "$pid" ) > /dev/null 2>&1 < /dev/null &
-  watch=$!
-  wait "$pid"; status=$?
-  kill "$watch" 2> /dev/null
-  wait "$watch" 2> /dev/null
-  return "$status"
+  if [ "$limited" -eq 1 ]; then
+    ( cd "$dir" && exec timeout -s KILL "$limit" "$@" ) > "$out" 2>&1 < /dev/null
+  else
+    ( cd "$dir" && exec "$@" ) > "$out" 2>&1 < /dev/null
+  fi
 }
 
 # report <number> <name> <0 if the test passed>
@@ -125,7 +129,8 @@ def plan(tests, workspace, default_timeout=DEFAULT_TIMEOUT):
             lines.append(f"if grep -E -q {patterns} \"$out\"; then verdict=1; fi")
         if props.get("WILL_FAIL"):
             lines.append("if [ \"$verdict\" -eq 0 ]; then verdict=1; else verdict=0; fi")
-        lines.append(f'[ "$status" -ne 137 ] || {{ verdict=1; echo "stopped after {limit} seconds" >> "$out"; }}')
+        lines.append(f'if [ "$status" -eq 137 ] || [ "$status" -eq 124 ]; then verdict=1; '
+                     f'echo "stopped after {limit} seconds" >> "$out"; fi')
         if skip_code is not None:
             skip_line = shlex.quote(f"ok {number} - {name} # SKIP the test reported that it does not apply")
             lines.append(f'if [ "$status" -eq {int(skip_code)} ]; then echo {skip_line}; else report {number} {label} "$verdict"; fi')

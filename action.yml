@@ -204,6 +204,7 @@ runs:
         SETUP_QNX_TARGET_MEMORY: ${{ inputs.target-memory }}
         SETUP_QNX_IMAGE_OPTIONS: ${{ inputs.image-options }}
         SETUP_QNX_QEMU_CPU: ${{ inputs.qemu-cpu }}
+        SETUP_QNX_FILES: "${{ inputs.ctest }}\n${{ inputs.files }}"
       run: '"$GITHUB_ACTION_PATH/scripts/target.sh" up'
 
     - id: run

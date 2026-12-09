@@ -35,16 +35,40 @@ to_target() {
     || sshpass -p "$TARGET_PASS" scp -O -P "$PORT" "${SSH_OPTS[@]}" -r "$@"
 }
 
+# Size in MB of the paths listed in $SETUP_QNX_FILES, as they are on the runner.
+files_megabytes() {
+  local total=0 item path size
+  while IFS= read -r item; do
+    [ -n "$item" ] || continue
+    # shellcheck disable=SC2086
+    for path in $item; do
+      [ -e "$path" ] || continue
+      size="$(du -sm "$path" 2> /dev/null | cut -f1)"
+      total=$((total + ${size:-0}))
+    done
+  done <<< "${SETUP_QNX_FILES:-}"
+  printf '%s\n' "$total"
+}
+
 cmd_up() {
   [ "$ARCH" = "x86_64" ] || fail "Only x86_64 targets are supported in this version."
   [ -n "${SETUP_QNX_SDP:-}" ] || fail "The SDP environment is not set. Run the setup step first."
   mkdir -p "$TARGET_DIR"
   cd "$TARGET_DIR"
 
+  # Give the target's data partition room for the files that will be copied to it, unless the
+  # caller already chose a size.
+  local options="${SETUP_QNX_IMAGE_OPTIONS:-}" megabytes
+  megabytes="$(files_megabytes)"
+  if [ "$megabytes" -gt 64 ] && [[ "$options" != *--data-size* ]]; then
+    options="$options --data-size=$((megabytes * 2 + 256))"
+    [[ "$options" == *--data-inodes* ]] || options="$options --data-inodes=100000"
+  fi
+
   say "Building the QNX image."
   # shellcheck disable=SC1091,SC2086
   ( set +u; source "$SETUP_QNX_SDP/qnxsdp-env.sh" > /dev/null
-    mkqnximage --type=qemu --arch="$ARCH" --build ${SETUP_QNX_IMAGE_OPTIONS:-} > "$STATE_DIR/mkqnximage.log" 2>&1 ) \
+    mkqnximage --type=qemu --arch="$ARCH" --build $options > "$STATE_DIR/mkqnximage.log" 2>&1 ) \
     || { tail -n 30 "$STATE_DIR/mkqnximage.log"; fail "mkqnximage could not build the image."; }
   if [ ! -f output/ifs.bin ] || [ ! -f output/disk-qemu.vmdk ]; then
     fail "mkqnximage did not produce a bootable image."

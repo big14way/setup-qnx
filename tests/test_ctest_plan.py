@@ -1,5 +1,6 @@
 """Tests for scripts/ctest_plan.py: the generated script is run here with sh against a small tree."""
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -29,7 +30,7 @@ class Quote(unittest.TestCase):
 class Run(unittest.TestCase):
     """Write the plan, copy a tiny 'workspace' to ./ws and run the script the way the target would."""
 
-    def run_plan(self, tests, programs):
+    def run_plan(self, tests, programs, with_timeout=True):
         with tempfile.TemporaryDirectory() as tmp:
             for relative, body in programs.items():
                 path = os.path.join(tmp, "ws", relative)
@@ -37,10 +38,27 @@ class Run(unittest.TestCase):
                 with open(path, "w") as handle:
                     handle.write("#!/bin/sh\n" + body + "\n")
                 os.chmod(path, 0o755)
+            # A stand-in for the target's timeout command: timeout -s KILL <seconds> <command...>
+            os.makedirs(os.path.join(tmp, "bin"))
+            stub = os.path.join(tmp, "bin", "timeout")
+            with open(stub, "w") as handle:
+                handle.write("#!/bin/sh\nshift 2\nexec perl -e '$p = fork; if (!$p) { exec @ARGV[1..$#ARGV] } "
+                             "$SIG{ALRM} = sub { kill 9, $p; waitpid $p, 0; exit 137 }; alarm $ARGV[0]; "
+                             "waitpid $p, 0; exit($? >> 8)' \"$@\"\n")
+            os.chmod(stub, 0o755)
+            path = os.path.join(tmp, "bin") + ":/usr/bin:/bin"
+            if not with_timeout:
+                # Only the tools the script needs, so that no timeout command is found.
+                os.remove(stub)
+                for tool in ("find", "sed", "sort", "tr", "tail", "mkdir", "rm", "grep", "env", "sleep", "basename"):
+                    os.symlink(shutil.which(tool), os.path.join(tmp, "bin", tool))
+                path = os.path.join(tmp, "bin")
+            environment = dict(os.environ, PATH=path)
             script, notes = ctest_plan.plan(tests, WS)
             with open(os.path.join(tmp, "test.sh"), "w") as handle:
                 handle.write(script)
-            done = subprocess.run(["sh", "./test.sh"], cwd=tmp, capture_output=True, text=True, timeout=60)
+            done = subprocess.run(["/bin/sh", "./test.sh"], cwd=tmp, capture_output=True, text=True, timeout=60,
+                                  env=environment)
             return done.returncode, done.stdout, notes
 
     def test_pass_fail_and_exit_status(self):
@@ -95,6 +113,13 @@ class Run(unittest.TestCase):
         code, out, _ = self.run_plan([test("hangs", [WS + "/b/hang"], TIMEOUT=1)], {"b/hang": "sleep 30"})
         self.assertIn("not ok 1 - hangs", out)
         self.assertIn("stopped after 1 seconds", out)
+
+    def test_without_a_timeout_command_tests_still_run(self):
+        code, out, _ = self.run_plan([test("good", [WS + "/b/good"]), test("bad", [WS + "/b/bad"])],
+                                     {"b/good": "exit 0", "b/bad": "exit 1"}, with_timeout=False)
+        self.assertIn("# the target has no timeout command", out)
+        self.assertIn("ok 1 - good", out)
+        self.assertIn("not ok 2 - bad", out)
 
     def test_shared_libraries_in_the_tree_are_found(self):
         code, out, _ = self.run_plan(
