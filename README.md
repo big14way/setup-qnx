@@ -85,7 +85,7 @@ repositories on 9 Dec 2026, built each for QNX 8.0 and ran its own test suite on
 | [libyaml](https://github.com/yaml/libyaml) | `1ebd83d` | 3 CTest tests | [3 passed](https://github.com/big14way/setup-qnx/actions/runs/48300224731/job/148290237986) |
 | [zlib](https://github.com/madler/zlib) | `358aaf6` | 16 CTest tests | [4 passed, 12 skipped](https://github.com/big14way/setup-qnx/actions/runs/48300224731/job/148290238282) (the 12 run `cmake` on the build machine) |
 | [tinyxml2](https://github.com/leethomason/tinyxml2) | `8224e42` | 1 CTest test | [1 passed](https://github.com/big14way/setup-qnx/actions/runs/48300224731/job/148290238417) |
-| [libexpat](https://github.com/libexpat/libexpat) | EXPAT_COMMIT | its own runner | EXPAT_RESULT |
+| [libexpat](https://github.com/libexpat/libexpat) | `05ebec8` | its own runner, 5688 checks | [5688 passed](https://github.com/big14way/setup-qnx/actions/runs/48300224731/job/148290238276) |
 | [cJSON](https://github.com/DaveGamble/cJSON) | `6d9f244` | 22 CTest tests | [21 passed, 1 failed](https://github.com/big14way/setup-qnx/actions/runs/48300224731/job/148290238422): `misc_tests` ends with a segmentation fault |
 | [jansson](https://github.com/akheron/jansson) | `02f54e2` | 218 CTest tests | [214 passed, 4 failed](https://github.com/big14way/setup-qnx/actions/runs/48300224731/job/148290238465): `valid__real-exponent`, `valid__real-subnormal-number` and their `__strip` variants print floating-point numbers with different digits |
 | [pugixml](https://github.com/zeux/pugixml) | `b6fecd9` | 1 CTest test (989 cases inside) | [failed](https://github.com/big14way/setup-qnx/actions/runs/48300224731/job/148290238520): 7 of the 989 cases fail, all on converting floating-point numbers to and from text |
@@ -113,7 +113,11 @@ The [sweep workflow](.github/workflows/sweep.yml) builds every port with QNX's o
 at the version QNX pins, and at the upstream default branch where the source is not a fork. A port
 counts as drifted when the pinned build passes and the head build does not.
 
-SWEEP_SECTION
+A [five-port trial](https://github.com/big14way/setup-qnx/actions/runs/48300253252) on 9 Dec 2026
+built all five ports (bzip2, cunit, libexpat, pugixml, zlib) at the pinned version; bzip2 and libexpat
+no longer build from their upstream default branch. The first sweep of all 141 ports is
+[running](https://github.com/big14way/setup-qnx/actions/runs/48301256640); its counts go here when it
+finishes.
 
 ## What it does, step by step
 
