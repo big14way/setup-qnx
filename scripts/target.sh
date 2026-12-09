@@ -53,19 +53,18 @@ files_megabytes() {
 cmd_up() {
   [ "$ARCH" = "x86_64" ] || fail "Only x86_64 targets are supported in this version."
   [ -n "${SETUP_QNX_SDP:-}" ] || fail "The SDP environment is not set. Run the setup step first."
-  mkdir -p "$TARGET_DIR"
-  cd "$TARGET_DIR"
-
   # Give the target's data partition room for the files that will be copied to it, unless the
-  # caller already chose a size.
+  # caller already chose a size. Measured here, while the paths still resolve from the workspace.
   local options="${SETUP_QNX_IMAGE_OPTIONS:-}" megabytes
   megabytes="$(files_megabytes)"
   if [ "$megabytes" -gt 64 ] && [[ "$options" != *--data-size* ]]; then
     options="$options --data-size=$((megabytes * 2 + 256))"
     [[ "$options" == *--data-inodes* ]] || options="$options --data-inodes=100000"
   fi
+  mkdir -p "$TARGET_DIR"
+  cd "$TARGET_DIR"
 
-  say "Building the QNX image."
+  say "Building the QNX image${megabytes:+ (test files: ${megabytes} MB)}."
   # shellcheck disable=SC1091,SC2086
   ( set +u; source "$SETUP_QNX_SDP/qnxsdp-env.sh" > /dev/null
     mkqnximage --type=qemu --arch="$ARCH" --build $options > "$STATE_DIR/mkqnximage.log" 2>&1 ) \
@@ -160,8 +159,12 @@ copy_tree() {
       [ "$status" -eq 0 ] || [ "$status" -eq 23 ] || fail "Could not prepare '$path' for the target."
     done
   done <<< "${SETUP_QNX_FILES:-}"
-  to_target "$stage/ws" "$TARGET_USER@localhost:work/" \
-    || fail "Could not copy the test files to the target. If they are large, give the target more room with image-options."
+  if ! to_target "$stage/ws" "$TARGET_USER@localhost:work/" > "$STATE_DIR/copy.log" 2>&1; then
+    tail -n 5 "$STATE_DIR/copy.log"
+    say "Test files: $(du -sm "$stage/ws" | cut -f1) MB. Space on the target:"
+    on_target "df -k work" || true
+    fail "Could not copy the test files to the target. If it is out of space, give it more with image-options, for example --data-size=2000 (MB)."
+  fi
   rm -rf "$stage"
 }
 

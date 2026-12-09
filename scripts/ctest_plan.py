@@ -43,12 +43,13 @@ run_test() {
   fi
 }
 
-# report <number> <name> <0 if the test passed>
+# report <number> <name> <0 if the test passed> <exit status of the test>
 report() {
   if [ "$3" -eq 0 ]; then
     echo "ok $1 - $2"
   else
     echo "not ok $1 - $2"
+    echo "#   exit status $4"
     tail -n 40 "$out" | sed 's/^/#   /'
     fails=$((fails + 1))
   fi
@@ -133,9 +134,9 @@ def plan(tests, workspace, default_timeout=DEFAULT_TIMEOUT):
                      f'echo "stopped after {limit} seconds" >> "$out"; fi')
         if skip_code is not None:
             skip_line = shlex.quote(f"ok {number} - {name} # SKIP the test reported that it does not apply")
-            lines.append(f'if [ "$status" -eq {int(skip_code)} ]; then echo {skip_line}; else report {number} {label} "$verdict"; fi')
+            lines.append(f'if [ "$status" -eq {int(skip_code)} ]; then echo {skip_line}; else report {number} {label} "$verdict" "$status"; fi')
         else:
-            lines.append(f'report {number} {label} "$verdict"')
+            lines.append(f'report {number} {label} "$verdict" "$status"')
         lines.append("")
     lines += ['rm -f "$out"', '[ "$fails" -eq 0 ]', ""]
     return "\n".join(lines), notes
