@@ -2,6 +2,10 @@ name: libraries
 
 # Builds open-source libraries from their own repositories, at the current head of the default
 # branch, and runs each library's own test suite on QNX 8.0 with this action.
+#
+# configure: the library's own options that turn its tests on.
+# qnx: flags the library needs to build for QNX at all. QNX's port files (qnx-ports/build-files)
+#      pass the same ones; the upstream build does not set them yet.
 
 on:
   workflow_dispatch:
@@ -25,6 +29,7 @@ jobs:
           - name: jansson
             repository: akheron/jansson
             configure: -DJANSSON_BUILD_DOCS=OFF -DJANSSON_EXAMPLES=OFF
+            qnx: -DCMAKE_C_STANDARD_LIBRARIES=-lm
             ctest: lib/build
             files: lib/test/suites
           - name: pugixml
@@ -48,20 +53,24 @@ jobs:
           - name: googletest
             repository: google/googletest
             configure: -Dgtest_build_tests=ON -Dgmock_build_tests=ON
+            qnx: -DCMAKE_CXX_STANDARD_LIBRARIES=-lregex
             ctest: lib/build
           - name: aws-c-common
             repository: awslabs/aws-c-common
             configure: -DBUILD_TESTING=ON
+            qnx: -DCMAKE_C_FLAGS=-D_QNX_SOURCE -DCMAKE_C_STANDARD_LIBRARIES=-lm
             ctest: lib/build
           - name: libexpat
             repository: libexpat/libexpat
             source: expat
             configure: -DEXPAT_BUILD_TESTS=ON -DEXPAT_BUILD_TOOLS=OFF -DEXPAT_BUILD_EXAMPLES=OFF -DEXPAT_BUILD_DOCS=OFF
+            qnx: -DCMAKE_C_FLAGS=-D_QNX_SOURCE -DCMAKE_CXX_FLAGS=-D_QNX_SOURCE
             files: lib/build/tests/runtests
             test: ./runtests
           - name: libuv
             repository: libuv/libuv
             configure: -DLIBUV_BUILD_TESTS=ON
+            qnx: -DCMAKE_C_FLAGS=-D_QNX_SOURCE "-DCMAKE_C_STANDARD_LIBRARIES=-lm -lsocket"
             files: |
               lib/build/uv_run_tests_a
               lib/test/fixtures
@@ -92,7 +101,7 @@ jobs:
           accept-qnx-license: ${{ vars.ACCEPT_QNX_LICENSE }}
           build: |
             cmake -S "lib/${{ matrix.source }}" -B lib/build -DCMAKE_TOOLCHAIN_FILE="$SETUP_QNX_TOOLCHAIN" \
-              -DCMAKE_BUILD_TYPE=Release ${{ matrix.configure }}
+              -DCMAKE_BUILD_TYPE=Release ${{ matrix.configure }} ${{ matrix.qnx }}
             cmake --build lib/build -j 4
           ctest: ${{ matrix.ctest }}
           files: ${{ matrix.files }}

@@ -187,7 +187,9 @@ runs:
         printf '%s\n' "$SETUP_QNX_BUILD" > "$script"
         set +u
         source "$SETUP_QNX_SDP/qnxsdp-env.sh" > /dev/null
-        bash -eo pipefail "$script"
+        # Messages about lines inside the SDP are printed without the text they quote.
+        bash -eo pipefail "$script" 2>&1 \
+          | python3 "$GITHUB_ACTION_PATH/scripts/filter_build.py" "$QNX_TARGET" "$QNX_HOST" "$SETUP_QNX_SDP"
 
     - id: up
       name: Boot QNX
