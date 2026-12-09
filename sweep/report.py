@@ -19,8 +19,11 @@ def load(directory):
             data = json.loads(path.read_text())
         except ValueError:
             continue
-        if isinstance(data, dict) and {"port", "mode", "status"} <= data.keys():
-            results.append(data)
+        if isinstance(data, dict) and isinstance(data.get("results"), list):
+            data = data["results"]  # a merged file written by an earlier report
+        for item in data if isinstance(data, list) else [data]:
+            if isinstance(item, dict) and {"port", "mode", "status"} <= item.keys():
+                results.append(item)
     return results
 
 
@@ -76,6 +79,12 @@ def markdown(summary, by_port):
             pinned = by_port[name]["pinned"]
             error = (pinned["errors"][0] if pinned["errors"] else "").replace("|", "\\|")
             lines.append(f"| {name} | {pinned['status']} | `{error}` |")
+    lines += ["", "### Every port", "", "| Port | Source | Pinned ref | Upstream head |", "|---|---|---|---|"]
+    for name in sorted(by_port, key=str.lower):
+        modes = by_port[name]
+        kind = next(iter(modes.values())).get("kind", "")
+        lines.append(f"| {name} | {kind} | {modes.get('pinned', {}).get('status', '-')} "
+                     f"| {modes.get('head', {}).get('status', '-')} |")
     return "\n".join(lines) + "\n"
 
 
