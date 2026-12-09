@@ -44,7 +44,7 @@ class Run(unittest.TestCase):
             with open(stub, "w") as handle:
                 handle.write("#!/bin/sh\nshift 2\nexec perl -e '$p = fork; if (!$p) { exec @ARGV[1..$#ARGV] } "
                              "$SIG{ALRM} = sub { kill 9, $p; waitpid $p, 0; exit 137 }; alarm $ARGV[0]; "
-                             "waitpid $p, 0; exit($? >> 8)' \"$@\"\n")
+                             "waitpid $p, 0; exit(($? & 127) ? 128 + ($? & 127) : $? >> 8)' \"$@\"\n")
             os.chmod(stub, 0o755)
             path = os.path.join(tmp, "bin") + ":/usr/bin:/bin"
             if not with_timeout:
@@ -69,6 +69,12 @@ class Run(unittest.TestCase):
         self.assertIn("ok 1 - good", out)
         self.assertIn("not ok 2 - bad", out)
         self.assertIn("#   boom", out)
+        self.assertIn("#   exit status 3", out)
+
+    def test_a_crash_is_reported_with_its_signal(self):
+        code, out, _ = self.run_plan([test("crash", [WS + "/b/crash"])], {"b/crash": "kill -SEGV $$"})
+        self.assertIn("not ok 1 - crash", out)
+        self.assertIn("#   exit status 139 (ended by signal 11)", out)
         self.assertNotEqual(code, 0)
 
     def test_all_passing_exits_zero(self):

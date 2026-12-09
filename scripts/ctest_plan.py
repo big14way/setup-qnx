@@ -49,7 +49,11 @@ report() {
     echo "ok $1 - $2"
   else
     echo "not ok $1 - $2"
-    echo "#   exit status $4"
+    if [ "$4" -gt 128 ]; then
+      echo "#   exit status $4 (ended by signal $(($4 - 128)))"
+    else
+      echo "#   exit status $4"
+    fi
     tail -n 40 "$out" | sed 's/^/#   /'
     fails=$((fails + 1))
   fi
