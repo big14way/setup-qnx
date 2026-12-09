@@ -140,6 +140,17 @@ outputs run3
 out="$(cd "$work" && SETUP_QNX_FILES='build/missing' bash "$root/scripts/target.sh" run "$tmp/test.sh" 2>&1)"; status=$?
 check "run: a missing file is an error" '[ $status -ne 0 ] && [[ "$out" == *"does not exist"* ]]'
 
+mkdir -p "$work/build/CMakeFiles" "$work/tests/data"
+echo obj > "$work/build/main.o"; echo cache > "$work/build/CMakeFiles/x"; echo in > "$work/tests/data/in.txt"
+printf 'ls ws/build ws/tests/data\n' > "$tmp/test.sh"
+outputs run4
+(cd "$work" && SETUP_QNX_TREE="$work" SETUP_QNX_FILES=$'build\ntests/data' bash "$root/scripts/target.sh" run "$tmp/test.sh" > /dev/null 2>&1)
+check "run (ctest mode): paths keep their place under the workspace, build leftovers stay behind" 'grep -q "^test-exit-code=0$" "$GITHUB_OUTPUT" && grep -q "test_a" "$state/test.log" && grep -q "in.txt" "$state/test.log" && ! grep -q -e "main.o" -e "CMakeFiles" "$state/test.log"'
+
+outputs run5
+out="$(cd "$work" && SETUP_QNX_TREE="$work" SETUP_QNX_FILES="$tmp" bash "$root/scripts/target.sh" run "$tmp/test.sh" 2>&1)"; status=$?
+check "run (ctest mode): a path outside the workspace is an error" '[ $status -ne 0 ] && [[ "$out" == *"outside the workspace"* ]]'
+
 pid="$(cat "$state/qemu.pid")"
 bash "$root/scripts/target.sh" down
 check "down: stops the target and removes the image" '! kill -0 "$pid" 2> /dev/null && [ ! -e "$state/target" ]'

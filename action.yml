@@ -36,6 +36,10 @@ inputs:
     description: Commands that run on the QNX target, from the folder the files were copied into. Leave empty to build only.
     required: false
     default: ""
+  ctest:
+    description: A CMake build directory. Its CTest tests are run on the QNX target, one result per test. Use this or test, not both.
+    required: false
+    default: ""
   arch:
     description: Target architecture. Only x86_64 is supported in this version.
     required: false
@@ -110,7 +114,7 @@ runs:
       if: steps.check.outputs.skipped != 'true'
       shell: bash
       env:
-        WANT_TARGET: ${{ inputs.test != '' }}
+        WANT_TARGET: ${{ inputs.test != '' || inputs.ctest != '' }}
       run: |
         packages="zstd openssl curl"
         if [ "$WANT_TARGET" = "true" ]; then
@@ -187,7 +191,7 @@ runs:
 
     - id: up
       name: Boot QNX
-      if: steps.check.outputs.skipped != 'true' && inputs.test != ''
+      if: steps.check.outputs.skipped != 'true' && (inputs.test != '' || inputs.ctest != '')
       shell: bash
       env:
         SETUP_QNX_TARGET_CPUS: ${{ inputs.target-cpus }}
@@ -197,20 +201,33 @@ runs:
 
     - id: run
       name: Test on QNX
-      if: steps.check.outputs.skipped != 'true' && inputs.test != ''
+      if: steps.check.outputs.skipped != 'true' && (inputs.test != '' || inputs.ctest != '')
       shell: bash
       env:
         SETUP_QNX_FILES: ${{ inputs.files }}
         SETUP_QNX_TEST: ${{ inputs.test }}
         SETUP_QNX_TEST_MINUTES: ${{ inputs.test-timeout-minutes }}
+        SETUP_QNX_CTEST: ${{ inputs.ctest }}
       run: |
         script="$RUNNER_TEMP/setup-qnx/test.sh"
-        printf '%s\n' "$SETUP_QNX_TEST" > "$script"
+        if [ -n "$SETUP_QNX_CTEST" ]; then
+          if [ -n "$SETUP_QNX_TEST" ]; then
+            echo "::error title=setup-qnx::Set either test or ctest, not both."
+            exit 1
+          fi
+          ( cd "$SETUP_QNX_CTEST" && ctest --show-only=json-v1 ) > "$RUNNER_TEMP/setup-qnx/ctest.json"
+          python3 "$GITHUB_ACTION_PATH/scripts/ctest_plan.py" --json "$RUNNER_TEMP/setup-qnx/ctest.json" \
+            --workspace "$GITHUB_WORKSPACE" --out "$script"
+          export SETUP_QNX_TREE="$GITHUB_WORKSPACE"
+          export SETUP_QNX_FILES="$SETUP_QNX_CTEST"$'\n'"$SETUP_QNX_FILES"
+        else
+          printf '%s\n' "$SETUP_QNX_TEST" > "$script"
+        fi
         export SETUP_QNX_TEST_TIMEOUT=$((SETUP_QNX_TEST_MINUTES * 60))
         "$GITHUB_ACTION_PATH/scripts/target.sh" run "$script"
 
     - name: Stop QNX
-      if: always() && steps.check.outputs.skipped != 'true' && inputs.test != ''
+      if: always() && steps.check.outputs.skipped != 'true' && (inputs.test != '' || inputs.ctest != '')
       shell: bash
       run: '"$GITHUB_ACTION_PATH/scripts/target.sh" down'
 

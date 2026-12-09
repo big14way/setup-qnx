@@ -117,10 +117,37 @@ boot() {
   done
 }
 
+# CTest mode: copy the listed paths to work/ws on the target, each at its place under the workspace
+# ($SETUP_QNX_TREE), so the paths CTest recorded still fit. Build leftovers are left out.
+copy_tree() {
+  local stage="$STATE_DIR/stage" root item path rel status
+  root="$(cd "$SETUP_QNX_TREE" && pwd -P)"
+  rm -rf "$stage"
+  mkdir -p "$stage/ws"
+  while IFS= read -r item; do
+    [ -n "$item" ] || continue
+    # shellcheck disable=SC2086
+    for path in $item; do
+      [ -e "$path" ] || fail "files: '$path' does not exist on the runner."
+      rel="$(python3 -c 'import os, sys; print(os.path.relpath(os.path.realpath(sys.argv[1]), sys.argv[2]))' "$path" "$root")"
+      case "$rel" in ..*) fail "files: '$path' is outside the workspace." ;; esac
+      status=0
+      ( cd "$root" && rsync -a --copy-links --relative --exclude CMakeFiles --exclude '*.o' --exclude '*.obj' \
+          --exclude '*.a' --exclude .git "./$rel" "$stage/ws/" ) > /dev/null 2>&1 || status=$?
+      [ "$status" -eq 0 ] || [ "$status" -eq 23 ] || fail "Could not prepare '$path' for the target."
+    done
+  done <<< "${SETUP_QNX_FILES:-}"
+  to_target "$stage/ws" "$TARGET_USER@localhost:work/" \
+    || fail "Could not copy the test files to the target. If they are large, give the target more room with image-options."
+  rm -rf "$stage"
+}
+
 cmd_run() {
   local script="$1" log="$STATE_DIR/test.log" status=0
   on_target "mkdir -p work/lib work/bin"
-  if [ -n "${SETUP_QNX_FILES:-}" ]; then
+  if [ -n "${SETUP_QNX_TREE:-}" ]; then
+    copy_tree
+  elif [ -n "${SETUP_QNX_FILES:-}" ]; then
     local item
     while IFS= read -r item; do
       [ -n "$item" ] || continue
