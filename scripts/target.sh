@@ -78,7 +78,7 @@ cmd_up() {
   done
   local uname
   uname="$(on_target uname -a)"
-  say "Target is up after $((SECONDS - started))s: $uname"
+  say "Target is up: $uname"
   output target-uname "$uname"
 }
 

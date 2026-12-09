@@ -22,9 +22,25 @@ jobs:
         with:
           myqnx-user: ${{ secrets.MYQNX_USER }}
           myqnx-password: ${{ secrets.MYQNX_PASSWORD }}
-          license-key: ${{ secrets.QNX_LICENSE_KEY }}
           cache-passphrase: ${{ secrets.QNX_CACHE_PASSPHRASE }}
           accept-qnx-license: ${{ vars.ACCEPT_QNX_LICENSE }}
           build: make -C examples/ringbuf CC="qcc -Vgcc_ntox86_64" test_ringbuf
           files: examples/ringbuf/test_ringbuf
           test: ./test_ringbuf
+
+  # What a pull request from a fork gets: no secrets. The action has to skip, not fail.
+  no-secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - id: qnx
+        uses: ./
+        with:
+          accept-qnx-license: true
+          build: exit 1
+          test: exit 1
+      - name: The action skipped and ran nothing
+        env:
+          SKIPPED: ${{ steps.qnx.outputs.skipped }}
+        run: test "$SKIPPED" = "true"
