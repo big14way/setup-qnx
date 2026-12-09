@@ -96,6 +96,8 @@ boot() {
     [ "$(host_cpu_vendor)" != "AuthenticAMD" ] || limit=40
     cpu=(-enable-kvm -cpu "host,host-phys-bits-limit=$limit")
   fi
+  # SETUP_QNX_QEMU_CPU replaces the CPU model, for runners where the default does not boot.
+  [ -z "${SETUP_QNX_QEMU_CPU:-}" ] || cpu[${#cpu[@]}-1]="$SETUP_QNX_QEMU_CPU"
   : > "$STATE_DIR/serial.log"
   qemu-system-x86_64 -smp "$CPUS" "${cpu[@]}" -m "$MEMORY" \
     -drive file=output/disk-qemu.vmdk,if=ide,id=drv0 \

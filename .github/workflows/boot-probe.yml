@@ -1,0 +1,52 @@
+name: boot-probe
+
+# Tries QEMU CPU settings on the runner's CPU and reports which ones boot QNX far enough to answer
+# on SSH. GitHub-hosted runners come with different CPUs, so several copies run at once.
+
+on:
+  workflow_dispatch:
+    inputs:
+      copies:
+        description: Number of runners to try
+        default: "6"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      copies: ${{ steps.plan.outputs.copies }}
+    steps:
+      - id: plan
+        env:
+          COPIES: ${{ inputs.copies }}
+        run: python3 -c "import json,sys; print('copies=' + json.dumps(list(range(int(sys.argv[1])))))" "$COPIES" >> "$GITHUB_OUTPUT"
+
+  probe:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        copy: ${{ fromJSON(needs.plan.outputs.copies) }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: qnx
+        uses: ./
+        with:
+          myqnx-user: ${{ secrets.MYQNX_USER }}
+          myqnx-password: ${{ secrets.MYQNX_PASSWORD }}
+          cache-passphrase: ${{ secrets.QNX_CACHE_PASSPHRASE }}
+          accept-qnx-license: ${{ vars.ACCEPT_QNX_LICENSE }}
+      - name: Try each CPU setting
+        if: steps.qnx.outputs.skipped != 'true'
+        run: |
+          sudo apt-get install -y -qq --no-install-recommends sshpass qemu-system-x86 qemu-utils > /dev/null
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm || true
+          bash scripts/probe_boot.sh | tee -a "$GITHUB_STEP_SUMMARY"
