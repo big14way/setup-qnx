@@ -1,14 +1,26 @@
 #!/usr/bin/env python3
 """Print the "port mode" pairs one shard of the sweep builds, one pair per line.
 
-Every build is run as QNX's pipeline runs it, at the refs it pins. Builds with at least one source
-that is not a qnx-ports fork are also run with that source at its current default branch.
+Every build is run as QNX's pipeline runs it, at the refs it pins. Builds that pin an upstream
+source (not a qnx-ports fork, not a build tool) to a ref are also run with that source at its
+current default branch.
 
 Usage: select_ports.py <shard> <shards> [--only name,name] [--ports sweep/ports.json]
 """
 import argparse
 import json
 from pathlib import Path
+
+
+# Build tools that QNX's jobs check out next to the library. They stay at the pinned version in
+# both modes: the sweep is about the libraries, not about the tool that builds them.
+TOOLS = ("mesonbuild/meson",)
+
+
+def moves_at_head(source):
+    """True for a source the head build checks out somewhere else than the pinned build does."""
+    return (not source["repository"].startswith("qnx-ports/") and source["repository"] not in TOOLS
+            and source.get("ref") is not None)
 
 
 def pairs(ports, shard, shards, only=()):
@@ -19,7 +31,7 @@ def pairs(ports, shard, shards, only=()):
         if index % shards != shard:
             continue
         chosen.append((port["name"], "pinned"))
-        if any(not s["repository"].startswith("qnx-ports/") for s in port["sources"]):
+        if any(moves_at_head(s) for s in port["sources"]):
             chosen.append((port["name"], "head"))
     return chosen
 

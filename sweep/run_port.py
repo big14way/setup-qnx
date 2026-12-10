@@ -5,7 +5,8 @@ Two modes:
   pinned  check out each source at the ref QNX's pipeline uses (does QNX's recipe still work?)
   head    check out upstream sources at their current default branch (does upstream still build?)
 
-In head mode only sources that are not qnx-ports forks move; forks stay where QNX pinned them.
+In head mode only upstream sources move. qnx-ports forks and build tools (Meson) stay where QNX
+pinned them.
 
 The result file holds the status, the commits that were built and the first error lines.
 It never holds anything from the QNX SDP: source excerpts are not copied, and diagnostics
@@ -44,6 +45,7 @@ OTHER_ERRORS = (
     re.compile(r"^.*: command not found$"),
     re.compile(r"^.*: No such file or directory$"),
 )
+TOOLS = ("mesonbuild/meson",)   # build tools stay at the pinned version in both modes
 NEEDS_HISTORY = re.compile(r"\bgit\s+(?:-C\s+\S+\s+)?(?:checkout|reset|describe|cherry-pick|merge|revert)\b")
 NOT_PUBLIC = re.compile(r"could not read Username|Repository not found|Authentication failed", re.I)
 MAX_ERRORS = 5
@@ -117,8 +119,8 @@ def checkout(source, mode, work, history=False):
     """
     url = f"{SOURCE_BASE}{source['repository']}.git"
     dest = work / source["path"]
-    is_fork = source["repository"].startswith("qnx-ports/")
-    ref = source["ref"] if (mode == "pinned" or is_fork) else None
+    stays = source["repository"].startswith("qnx-ports/") or source["repository"] in TOOLS
+    ref = source["ref"] if (mode == "pinned" or stays) else None
     depth = ["--filter=blob:none"] if history else ["--depth", "1"]
     args = ["clone", "--quiet", *depth]
     if source.get("submodules"):

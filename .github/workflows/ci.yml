@@ -16,7 +16,7 @@ jobs:
       - name: Parser tests
         run: python3 -m unittest discover -s tests -v
       - name: Shell scripts
-        run: shellcheck scripts/*.sh
+        run: shellcheck scripts/*.sh sweep/*.sh
       - name: Install, cache and target scripts against stand-in tools
         run: bash tests/test_scripts.sh
       - name: Demo library builds and passes natively

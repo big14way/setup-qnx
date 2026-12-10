@@ -18,9 +18,10 @@ report = load("report")
 select_ports = load("select_ports")
 
 
-def result(port, mode, status, errors=(), repository="madler/zlib"):
+def result(port, mode, status, errors=(), repository="madler/zlib", commit=None):
+    commit = commit or ("0123456789abcdef" if mode == "head" else "fedcba9876543210")
     return {"port": port, "mode": mode, "status": status, "errors": list(errors), "kind": "upstream",
-            "sources": [{"repository": repository, "ref": "develop", "commit": "0123456789abcdef"}], "seconds": 1}
+            "sources": [{"repository": repository, "ref": "develop", "commit": commit}], "seconds": 1}
 
 
 class ReportTests(unittest.TestCase):
@@ -64,18 +65,30 @@ class ReportTests(unittest.TestCase):
         self.assertIn("| t | timeout |", report.markdown(summary, by_port))
 
 
+    def test_a_pinned_ref_that_is_already_head_is_not_counted(self):
+        results = [
+            result("a", "pinned", "built"), result("a", "head", "built"),
+            result("s", "pinned", "built", commit="aaaa"), result("s", "head", "built", commit="aaaa"),
+        ]
+        summary, by_port = report.summarise(results)
+        self.assertEqual((summary["comparable"], summary["same_commit"]), (1, ["s"]))
+        self.assertIn("Not counted", report.markdown(summary, by_port))
+
+
 class SelectTests(unittest.TestCase):
     PORTS = [
-        {"name": "b", "sources": [{"repository": "qnx-ports/b"}]},
-        {"name": "a", "sources": [{"repository": "up/a"}]},
+        {"name": "b", "sources": [{"repository": "qnx-ports/b", "ref": "qnx"}]},
+        {"name": "a", "sources": [{"repository": "up/a", "ref": "v1"}]},
         {"name": "c", "sources": []},
-        {"name": "d", "sources": [{"repository": "qnx-ports/d"}, {"repository": "up/d"}]},
+        {"name": "d", "sources": [{"repository": "qnx-ports/d", "ref": None}, {"repository": "up/d", "ref": "v2"}]},
+        {"name": "e", "sources": [{"repository": "mesonbuild/meson", "ref": "1.7.0"}]},
+        {"name": "f", "sources": [{"repository": "up/f", "ref": None}]},
     ]
 
     def test_shards_cover_every_port_once(self):
         seen = [pair for shard in range(3) for pair in select_ports.pairs(self.PORTS, shard, 3)]
         self.assertEqual(sorted(seen), [("a", "head"), ("a", "pinned"), ("b", "pinned"), ("c", "pinned"),
-                                        ("d", "head"), ("d", "pinned")])
+                                        ("d", "head"), ("d", "pinned"), ("e", "pinned"), ("f", "pinned")])
 
     def test_only(self):
         self.assertEqual(select_ports.pairs(self.PORTS, 0, 3, only=("b",)), [("b", "pinned")])

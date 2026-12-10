@@ -97,8 +97,11 @@ jobs:
               echo "$port [$mode]: not-run"
               continue
             fi
+            # Each build starts from the SDP as installed, not from what earlier builds left in it.
+            bash sweep/pristine.sh on
             python3 sweep/run_port.py "$port" "$mode" --work "$work" --show-tail 25 \
               --out "results/result-$port-$mode.json" --timeout "$MINUTES" < /dev/null || true
+            bash sweep/pristine.sh off
             sudo rm -rf "$work" || true
           done < pairs.txt
       - name: Keep the result files

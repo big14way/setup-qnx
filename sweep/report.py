@@ -34,13 +34,20 @@ def summarise(results):
     # Comparable: QNX's pinned build passed here, and the head build ran to a verdict of its own.
     # A head build that timed out, could not be checked out or was moved back by the recipe says
     # nothing either way, so it is listed separately and left out of the count.
+    def commits(result):
+        return [source.get("commit") for source in result.get("sources", [])]
+
+    # The same commits in both runs: the ref QNX pins is where upstream's default branch is today.
+    same = sorted(name for name, modes in by_port.items()
+                  if "pinned" in modes and "head" in modes and commits(modes["pinned"]) == commits(modes["head"])
+                  and all(commits(modes["head"])))
     comparable = {name: modes for name, modes in by_port.items()
                   if modes.get("pinned", {}).get("status") == "built"
-                  and modes.get("head", {}).get("status") in ("built", "failed")}
+                  and modes.get("head", {}).get("status") in ("built", "failed") and name not in same}
     drifted = {name: modes["head"] for name, modes in comparable.items() if modes["head"]["status"] == "failed"}
     undecided = sorted(name for name, modes in by_port.items()
                        if modes.get("pinned", {}).get("status") == "built" and "head" in modes
-                       and name not in comparable)
+                       and name not in comparable and name not in same)
     return {
         "ports": len(by_port),
         "pinned": dict(Counter(m["pinned"]["status"] for m in by_port.values() if "pinned" in m)),
@@ -48,6 +55,7 @@ def summarise(results):
         "comparable": len(comparable),
         "drifted": sorted(drifted),
         "undecided": undecided,
+        "same_commit": same,
     }, by_port
 
 
@@ -77,6 +85,9 @@ def markdown(summary, by_port):
             where = ", ".join(f"{s['repository']}@{short(s['commit'])}" for s in moved) or "-"
             error = (head["errors"][0] if head["errors"] else head["status"]).replace("|", "\\|")[:160]
             lines.append(f"| {name} | {where} | `{error}` |")
+    if summary.get("same_commit"):
+        lines += ["", "Not counted, because the ref QNX pins is the commit upstream's default branch is at today: "
+                  + ", ".join(summary["same_commit"]) + "."]
     if summary.get("undecided"):
         lines += ["", "### Builds at QNX's pinned ref, no verdict at upstream head", "",
                   "| Port | Head status | Detail |", "|---|---|---|"]
