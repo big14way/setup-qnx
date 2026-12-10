@@ -247,8 +247,13 @@ def main(argv=None):
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
         import filter_build
         tail = text.splitlines(keepends=True)[-args.show_tail:]
+        # Build output comes from other people's projects: tell the runner not to act on anything
+        # in it that looks like a workflow command.
+        token = f"sweep-{os.getpid()}-{int(time.time())}"
         print(f"--- last lines of the build output of {port['name']} [{args.mode}] ---")
+        print(f"::stop-commands::{token}")
         sys.stdout.writelines(filter_build.filtered(tail, sdp_dirs))
+        print(f"\n::{token}::")
         print("---")
     return finish("failed", errors)
 
