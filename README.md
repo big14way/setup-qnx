@@ -241,6 +241,25 @@ python3 sweep/gen_ports.py <clone of qnx-ports/build-files>   # rebuild sweep/po
 To see it on QNX without setting anything up, open the runs linked above: each run page shows the test
 counts from the QNX target, and the log shows every test.
 
+## How this meets the brief
+
+Requirements and judging criteria as worded in the [hackathon rules](https://qnx.devpost.com/rules).
+
+| Requirement | Where it is met |
+|---|---|
+| Developer Tooling & Host Tools: a host-based tool that builds, tests or otherwise supports software targeting QNX 8.0 | The action builds a project with the SDP and runs its tests on a QNX 8.0 target: [`action.yml`](action.yml), [Use](#use) |
+| Public repository with an open-source licence | This repository; [MIT](LICENSE) |
+| Genuinely builds for or runs on QNX 8.0 | [What ran where](#what-ran-where): every row links to a run |
+| Build and run instructions naming the QNX version, the target and the toolchain | [Build and run](#build-and-run) |
+| Evidence of QNX use | [Where QNX is used](#where-qnx-is-used) |
+| Created during the submission period | First commit 7 Dec 2026; see the commit history |
+| Third-party software used within its licence | [Your licence stays yours](#your-licence-stays-yours): no QNX file is in the repository, in an artifact or in an unencrypted cache |
+| Technological implementation | Headless SDP install, encrypted cache, boot on three runner CPU types, CTest suites run on the target: [step by step](#what-it-does-step-by-step); 61 unit tests and 35 script checks in [ci](.github/workflows/ci.yml) |
+| Design | One step in a workflow; results on the run page with the failing tests named; a clean skip without secrets: [Use](#use) |
+| Potential impact | Upstream maintainers of the libraries QNX ports can check QNX on every pull request; the [sweep](#the-sweep) found 10 QNX ports that no longer build from upstream |
+| Innovation | QNX's published route needs a private SDP image in a registry; this uses the maintainer's own licence and an encrypted Actions cache instead: [Why](#why) |
+| Best Codelab/Tutorial | [docs/tutorial.md](docs/tutorial.md), written 10 Dec 2026 |
+
 ## Disclosures
 
 Built during the QNX Global Hackathon submission period (first commit 7 Dec 2026). An AI coding assistant
