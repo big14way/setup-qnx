@@ -66,6 +66,7 @@ static void test_random_chunks(void)
     for (i = 0; i < (int)sizeof(in); i++) {
         in[i] = (char)(i * 31 + 7);
     }
+    printf("# RAND_MAX is %d here\n", RAND_MAX);
     ringbuf_init(&rb, 65536);
     srand(1);
     for (i = 0; i < 200; i++) {
