@@ -12,7 +12,8 @@ It runs today: [SDP 8.0 installed, QNX booted and tests passed on a hosted runne
 Pull requests from forks are skipped, not tested: GitHub gives them no secrets, so their QNX run happens
 after merge or from a branch in the repository.
 
-Built for the QNX Global Hackathon (Developer Tooling & Host Tools). Step-by-step guide:
+Built for the QNX Global Hackathon (Developer Tooling & Host Tools).
+[Demo video (2:15)](https://youtu.be/4LW3kwcXIBs). Step-by-step guide:
 [Tutorial: run a C library's tests on QNX 8.0 from GitHub Actions](docs/tutorial.md).
 
 ## It runs
@@ -265,6 +266,7 @@ Requirements and judging criteria as worded in the [hackathon rules](https://qnx
 | Genuinely builds for or runs on QNX 8.0 | [What ran where](#what-ran-where): every row links to a run |
 | Build and run instructions naming the QNX version, the target and the toolchain | [Build and run](#build-and-run) |
 | Evidence of QNX use | [Where QNX is used](#where-qnx-is-used) |
+| Demo video under three minutes, public on YouTube | [youtu.be/4LW3kwcXIBs](https://youtu.be/4LW3kwcXIBs), 2:15 |
 | Created during the submission period | First commit 7 Dec 2026; see the commit history |
 | Third-party software used within its licence | [Your licence stays yours](#your-licence-stays-yours): no QNX file is in the repository, in an artifact or in an unencrypted cache |
 | Technological implementation | Headless SDP install, encrypted cache, boot on three runner CPU types, CTest suites run on the target: [step by step](#what-it-does-step-by-step); 61 unit tests and 35 script checks in [ci](.github/workflows/ci.yml) |
