@@ -8,3 +8,4 @@ qnx800/
 ifs.bin
 *.enc
 output/
+examples/ringbuf/test_ringbuf

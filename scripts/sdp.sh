@@ -46,8 +46,16 @@ show_log() {
       print "  " line }'
 }
 
+# HMAC-SHA256 of a file, keyed with the passphrase. The passphrase is read from the environment, so it
+# never appears on a command line.
 mac_of() {
-  openssl dgst -sha256 -hmac "$QNX_CACHE_PASSPHRASE" -r "$1" | cut -d' ' -f1
+  QNX_CACHE_PASSPHRASE="$QNX_CACHE_PASSPHRASE" python3 -c '
+import hashlib, hmac, os, sys
+mac = hmac.new(os.environ["QNX_CACHE_PASSPHRASE"].encode(), digestmod=hashlib.sha256)
+with open(sys.argv[1], "rb") as handle:
+    for chunk in iter(lambda: handle.read(1 << 20), b""):
+        mac.update(chunk)
+print(mac.hexdigest())' "$1"
 }
 
 cmd_check() {

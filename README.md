@@ -4,7 +4,8 @@ setup-qnx runs an open-source library's own tests on QNX 8.0 on every pull reque
 installs the QNX SDP from the maintainer's own free licence, boots QNX in QEMU on the runner, runs the
 tests on it and reports each result.
 
-**It runs.** Every line below links to the run it comes from.
+**It runs.** Every line below links to the run it comes from. GitHub shows job logs only to signed-in
+users, so the log lines these runs are cited for are copied in [docs/evidence.md](docs/evidence.md).
 
 - [A fresh-install run](https://github.com/big14way/setup-qnx/actions/runs/48303755706): SDP 8.0
   installed on a GitHub-hosted runner without a GUI, QNX 8.0.0 booted, the demo library's 11 tests
@@ -16,9 +17,13 @@ tests on it and reports each result.
   named: the test takes sizes from `rand()`, and `RAND_MAX` is 32767 on QNX.
 - [Eight upstream libraries](#eight-libraries-at-their-current-head), built from their own repositories
   at the current head, ran their own test suites on QNX. Four pass. Four have tests that fail on QNX.
-- [A sweep](https://github.com/big14way/setup-qnx/actions/runs/48502786602) built all 149 of QNX's own
-  port builds for QNX 8.0, then rebuilt the 43 that pin an upstream project at that project's current
-  head: [10 of the 28 that could be compared no longer build](docs/sweep-results.md).
+- [A sweep](https://github.com/big14way/setup-qnx/actions/runs/48502786602) ran all 149 of QNX's own
+  port builds for QNX 8.0 (107 pass on a plain runner), then ran the 43 that pin an upstream project
+  again at that project's current head:
+  [10 of the 28 that could be compared no longer build](docs/sweep-results.md).
+
+Pull requests from forks are skipped, not tested: GitHub gives them no secrets, so their QNX run happens
+after merge or from a branch in the repository.
 
 Built for the QNX Global Hackathon (Developer Tooling & Host Tools). Step-by-step guide:
 [Tutorial: run a C library's tests on QNX 8.0 from GitHub Actions](docs/tutorial.md).
@@ -123,7 +128,7 @@ repositories on 10 Dec 2026, built each for QNX 8.0 and ran its own test suite o
 
 These are results as observed, not diagnosed bugs. Nothing has been reported to the projects yet.
 
-Four of the eight needed flags that the upstream build does not set for QNX (`-D_QNX_SOURCE`, `-lm`,
+Three of the eight (jansson, googletest, libexpat) needed flags that the upstream build does not set for QNX (`-D_QNX_SOURCE`, `-lm`,
 `-lregex`, `-DEXPAT_DEV_URANDOM=ON`); the workflow file lists them per library. QNX's own port files
 pass the same kind of flags. Two more libraries were tried and do not build for QNX 8.0 from upstream at
 all, [libuv](https://github.com/big14way/setup-qnx/actions/runs/48294213296/job/148269240088) (`dup3`
@@ -140,7 +145,7 @@ the upstream project moves on and the port stops building.
 `sweep/ports.json` lists the 149 builds for QNX 8.0 in that repository's 141 port workflows, read from
 the workflow files on 10 Dec 2026: 40 build only from the upstream project, 80 only from a qnx-ports
 fork, 19 from both and 10 fetch their source inside the port's Makefile. The
-[sweep workflow](.github/workflows/sweep.yml) installs the SDP with this action and builds every one of
+[sweep workflow](.github/workflows/sweep.yml) installs the SDP with this action and runs every one of
 them with QNX's own build files at the refs QNX pins. Where a build pins an upstream project to a
 version, it builds a second time with that project at its default branch.
 
@@ -208,7 +213,7 @@ Whether your licence allows use on hosted CI runners is between you and QNX; rea
 | Claim | Where it ran | Proof |
 |---|---|---|
 | SDP 8.0 installs without a GUI from a QNX Everywhere licence, with no licence key | GitHub-hosted `ubuntu-24.04` | [run 48303755706](https://github.com/big14way/setup-qnx/actions/runs/48303755706) |
-| QNX 8.0.0 boots under KVM and the tests run on it over SSH | same | same run: `uname` line and 11 TAP results in the log |
+| QNX 8.0.0 boots under KVM and the tests run on it over SSH | same | same run: `uname` line and 11 TAP results in the log ([excerpt](docs/evidence.md)) |
 | The encrypted cache is restored on later runs | same | [run 48503755068](https://github.com/big14way/setup-qnx/actions/runs/48503755068), log line "Restore the encrypted SDP cache" |
 | A failing test on QNX fails the job and is named | same | [run 48503745722](https://github.com/big14way/setup-qnx/actions/runs/48503745722) on [pull request #1](https://github.com/big14way/setup-qnx/pull/1) |
 | Without secrets the action skips cleanly | same | `no-secrets` job in the same runs |
@@ -238,8 +243,9 @@ make -C examples/ringbuf check               # the demo library's own tests, nat
 python3 sweep/gen_ports.py <clone of qnx-ports/build-files>   # rebuild sweep/ports.json
 ```
 
-To see it on QNX without setting anything up, open the runs linked above: each run page shows the test
-counts from the QNX target, and the log shows every test.
+To see it on QNX without setting anything up, open the runs linked above: the run pages of the current
+action show the test counts from the QNX target. The logs show every test; GitHub shows them only when
+you are signed in, so the lines are also in [docs/evidence.md](docs/evidence.md).
 
 ## How this meets the brief
 
