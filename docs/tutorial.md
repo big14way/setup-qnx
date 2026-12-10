@@ -117,7 +117,7 @@ ok 11 - buffer is empty after the threads finish
 1..11
 ```
 
-Those lines are from [this run](https://github.com/big14way/setup-qnx/actions/runs/48303755706). The
+Those lines are from [this run](https://github.com/big14way/setup-qnx/actions/runs/48531281961). The
 `Target is up` line is `uname -a` from inside the guest, and the first TAP line is printed by the test
 program itself from `uname()`, so you can see that the tests ran on QNX and not on the runner.
 

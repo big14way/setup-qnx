@@ -4,10 +4,11 @@ GitHub shows run pages to everyone but shows job logs only to signed-in users. T
 README refers to, copied from the logs of the linked runs with timestamps removed and nothing else
 changed. Lines not shown are left out, not edited. Signed in, the same lines are in each run's log.
 
-## Fresh install: [run 48303755706](https://github.com/big14way/setup-qnx/actions/runs/48303755706)
+## Fresh install: [run 48531281961](https://github.com/big14way/setup-qnx/actions/runs/48531281961)
 
 SDP 8.0 installed on a GitHub-hosted `ubuntu-24.04` runner with the cache switched off, then QNX booted
-and the demo library's tests ran on it. The `Target is up` line is `uname -a` from inside the guest.
+and the demo library's tests ran on it. The `Target is up` line is `uname -a` from inside the guest. An earlier fresh
+install, [run 48303755706](https://github.com/big14way/setup-qnx/actions/runs/48303755706) on 9 Dec, printed the same lines.
 
 ```
 Installing QNX Software Center.
