@@ -4,44 +4,25 @@ GitHub shows run pages to everyone but shows job logs only to signed-in users. T
 README refers to, copied from the logs of the linked runs with timestamps removed and nothing else
 changed. Lines not shown are left out, not edited. Signed in, the same lines are in each run's log.
 
-## Fresh install: [run 48531281961](https://github.com/big14way/setup-qnx/actions/runs/48531281961)
+## Fresh install: [run 48533472924](https://github.com/big14way/setup-qnx/actions/runs/48533472924)
 
 SDP 8.0 installed on a GitHub-hosted `ubuntu-24.04` runner with the cache switched off, then QNX booted
-and the demo library's tests ran on it. The `Target is up` line is `uname -a` from inside the guest. An earlier fresh
-install, [run 48303755706](https://github.com/big14way/setup-qnx/actions/runs/48303755706) on 9 Dec, printed the same lines.
+and the demo library's tests ran on it. The `Target is up` line is `uname -a` from inside the guest. The
+run's first attempt stopped because the runner could not reach QNX's download server; these lines are from
+the second attempt. Two earlier fresh installs passed as well: runs
+[48303755706](https://github.com/big14way/setup-qnx/actions/runs/48303755706) and [48531281961](https://github.com/big14way/setup-qnx/actions/runs/48531281961).
 
 ```
 Installing QNX Software Center.
 Fetching the licence deployed to this myQNX account.
 Installing QNX SDP 8.0. This takes a while on the first run.
 SDP installed.
+##[notice]QNX SDP 8.0 was installed on this runner from the licence deployed to the myQNX account.
 Building the QNX image (test files: 1 MB).
 Booting QNX (kvm, CPU model Haswell-noTSX, host CPU GenuineIntel).
 Target is up: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+##[notice]Tests run on this target: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
 Running the tests on QNX.
-# running on QNX 8.0.0 x86pc
-ok 1 - init with capacity 4
-ok 2 - new buffer is empty
-ok 3 - write 3 bytes
-ok 4 - write stops when full
-ok 5 - read returns bytes in order
-ok 6 - read from empty returns 0
-ok 7 - init rejects bad arguments
-ok 8 - 100 writes and reads across the wrap point
-ok 9 - start a writer thread
-ok 10 - 20000 bytes cross between two threads in order
-ok 11 - buffer is empty after the threads finish
-1..11
-```
-
-## Restore from the encrypted cache: [run 48503755068](https://github.com/big14way/setup-qnx/actions/runs/48503755068)
-
-```
-Cache restored from key: setup-qnx-sdp-800-x86_64-v1
-SDP restored from the encrypted cache.
-Building the QNX image (test files: 1 MB).
-Booting QNX (kvm, CPU model Haswell-noTSX, host CPU AuthenticAMD).
-Target is up: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
 # running on QNX 8.0.0 x86pc
 ok 1 - init with capacity 4
 ok 2 - new buffer is empty
@@ -58,10 +39,42 @@ ok 11 - buffer is empty after the threads finish
 ##[notice]11 passed, 0 failed of 11 (TAP)
 ```
 
-## A test that fails only on QNX: [run 48503745722](https://github.com/big14way/setup-qnx/actions/runs/48503745722) on [pull request #1](https://github.com/big14way/setup-qnx/pull/1)
+## Restore from the encrypted cache: [run 48533471097](https://github.com/big14way/setup-qnx/actions/runs/48533471097)
 
 ```
+Cache restored from key: setup-qnx-sdp-800-x86_64-v1
+SDP restored from the encrypted cache.
+##[notice]QNX SDP 8.0 was restored from the encrypted cache.
+Building the QNX image (test files: 1 MB).
+Booting QNX (kvm, CPU model Haswell-noTSX, host CPU GenuineIntel).
 Target is up: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+##[notice]Tests run on this target: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+Running the tests on QNX.
+# running on QNX 8.0.0 x86pc
+ok 1 - init with capacity 4
+ok 2 - new buffer is empty
+ok 3 - write 3 bytes
+ok 4 - write stops when full
+ok 5 - read returns bytes in order
+ok 6 - read from empty returns 0
+ok 7 - init rejects bad arguments
+ok 8 - 100 writes and reads across the wrap point
+ok 9 - start a writer thread
+ok 10 - 20000 bytes cross between two threads in order
+ok 11 - buffer is empty after the threads finish
+1..11
+##[notice]11 passed, 0 failed of 11 (TAP)
+```
+
+## A test that fails only on QNX: [run 48533501805](https://github.com/big14way/setup-qnx/actions/runs/48533501805) on [pull request #1](https://github.com/big14way/setup-qnx/pull/1)
+
+```
+##[notice]QNX SDP 8.0 was restored from the encrypted cache.
+Building the QNX image (test files: 1 MB).
+Booting QNX (kvm, CPU model Haswell-noTSX, host CPU GenuineIntel).
+Target is up: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+##[notice]Tests run on this target: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+Running the tests on QNX.
 # running on QNX 8.0.0 x86pc
 ok 1 - init with capacity 4
 ok 2 - new buffer is empty

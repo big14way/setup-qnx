@@ -117,7 +117,7 @@ ok 11 - buffer is empty after the threads finish
 1..11
 ```
 
-Those lines are from [this run](https://github.com/big14way/setup-qnx/actions/runs/48531281961). The
+Those lines are from [this run](https://github.com/big14way/setup-qnx/actions/runs/48533472924). The
 `Target is up` line is `uname -a` from inside the guest, and the first TAP line is printed by the test
 program itself from `uname()`, so you can see that the tests ran on QNX and not on the runner.
 
@@ -135,7 +135,8 @@ If the run stops early:
 ## 6. Read the result
 
 The run page shows an annotation with the counts, for example
-`Tests on QNX 8.0.0: 11 passed, 0 failed of 11 (TAP)`. The job summary adds a table and, when a test
+`Tests on QNX 8.0.0: 11 passed, 0 failed of 11 (TAP)`, and two notices: the target's `uname -a` line and
+whether the SDP was installed or restored from the cache. The job summary adds a table and, when a test
 fails, the names of the failing tests and the last lines of output. The action also sets outputs
 (`result`, `total`, `passed`, `failed`) for later steps.
 
@@ -154,7 +155,7 @@ check(largest > 40000, "the random chunks include large ones (over 40000 bytes)"
 On Linux `rand()` returns values up to 2147483647, so chunks of every size up to 60000 turn up and the
 check passes. The C standard only promises that `RAND_MAX` is at least 32767, and on QNX 8.0 it is
 exactly that, so no chunk is ever larger than 32768 bytes and the check fails. The pull request's Linux
-check is green; its [QNX check](https://github.com/big14way/setup-qnx/actions/runs/48503745722) is red (the
+check is green; its [QNX check](https://github.com/big14way/setup-qnx/actions/runs/48533501805) is red (the
 test prints `# RAND_MAX is 32767 here` in that log), and the annotation names the test:
 
 ```

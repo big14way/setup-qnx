@@ -7,13 +7,13 @@ tests on it and reports each result.
 **It runs.** Every line below links to the run it comes from. GitHub shows job logs only to signed-in
 users, so the log lines these runs are cited for are copied in [docs/evidence.md](docs/evidence.md).
 
-- [A fresh-install run](https://github.com/big14way/setup-qnx/actions/runs/48531281961): SDP 8.0
+- [A fresh-install run](https://github.com/big14way/setup-qnx/actions/runs/48533472924): SDP 8.0
   installed on a GitHub-hosted runner without a GUI, QNX 8.0.0 booted, the demo library's 11 tests
   passed on it.
-- [Later runs](https://github.com/big14way/setup-qnx/actions/runs/48503755068) restore the SDP from an
+- [Later runs](https://github.com/big14way/setup-qnx/actions/runs/48533471097) restore the SDP from an
   encrypted cache instead of installing it.
 - [Pull request #1](https://github.com/big14way/setup-qnx/pull/1) passes its Linux check and
-  [fails on QNX](https://github.com/big14way/setup-qnx/actions/runs/48503745722), with the failing test
+  [fails on QNX](https://github.com/big14way/setup-qnx/actions/runs/48533501805), with the failing test
   named: the test takes sizes from `rand()`, and `RAND_MAX` is 32767 on QNX.
 - [Eight upstream libraries](#eight-libraries-at-their-current-head), built from their own repositories
   at the current head, ran their own test suites on QNX. Four pass. Four have tests that fail on QNX.
@@ -96,7 +96,7 @@ jobs:
 - For anything that is not CTest, use `files` and `test` instead: `files` are copied to the target and
   `test` is a script that runs there.
 - The run page gets one line with how many tests ran, passed and failed on QNX and the names of the
-  failing ones; the job summary adds the target's `uname -a`. GoogleTest, CTest, TAP, Unity and Check
+  failing ones, plus the target's `uname -a` line and whether the SDP was installed or restored. GoogleTest, CTest, TAP, Unity and Check
   output are counted.
 - Leave both `test` and `ctest` empty to only build. Leave `build` empty to only install the SDP and use
   `qcc` in your own later steps.
@@ -166,7 +166,7 @@ Nothing has been reported to QNX or the projects yet.
 
 | What | File | Output that shows it |
 |---|---|---|
-| Installing QNX SDP 8.0 with QNX Software Center, without a GUI | [`scripts/sdp.sh`](scripts/sdp.sh) | log group "Install the QNX SDP" in the [fresh-install run](https://github.com/big14way/setup-qnx/actions/runs/48531281961) |
+| Installing QNX SDP 8.0 with QNX Software Center, without a GUI | [`scripts/sdp.sh`](scripts/sdp.sh) | the notice "QNX SDP 8.0 was installed on this runner" on the page of the [fresh-install run](https://github.com/big14way/setup-qnx/actions/runs/48533472924) |
 | Cross-compiling with `qcc -Vgcc_ntox86_64` | [`toolchain/qnx800.cmake`](toolchain/qnx800.cmake), [`selftest.yml`](.github/workflows/selftest.yml) | the build step of every linked run |
 | Building a QNX 8.0 image with `mkqnximage` and booting it in QEMU | [`scripts/target.sh`](scripts/target.sh) | the line `Target is up: QNX ... 8.0.0 ... x86pc x86_64` in each run's log |
 | Running tests on the QNX target over SSH | [`scripts/target.sh`](scripts/target.sh), [`scripts/ctest_plan.py`](scripts/ctest_plan.py) | the per-test lines and the notice `Tests on QNX 8.0.0: ...` on each run page |
@@ -212,10 +212,10 @@ Whether your licence allows use on hosted CI runners is between you and QNX; rea
 
 | Claim | Where it ran | Proof |
 |---|---|---|
-| SDP 8.0 installs without a GUI from a QNX Everywhere licence, with no licence key | GitHub-hosted `ubuntu-24.04` | [run 48531281961](https://github.com/big14way/setup-qnx/actions/runs/48531281961) |
-| QNX 8.0.0 boots under KVM and the tests run on it over SSH | same | same run: `uname` line and 11 TAP results in the log ([excerpt](docs/evidence.md)) |
-| The encrypted cache is restored on later runs | same | [run 48503755068](https://github.com/big14way/setup-qnx/actions/runs/48503755068), log line "Restore the encrypted SDP cache" |
-| A failing test on QNX fails the job and is named | same | [run 48503745722](https://github.com/big14way/setup-qnx/actions/runs/48503745722) on [pull request #1](https://github.com/big14way/setup-qnx/pull/1) |
+| SDP 8.0 installs without a GUI from a QNX Everywhere licence, with no licence key | GitHub-hosted `ubuntu-24.04` | [run 48533472924](https://github.com/big14way/setup-qnx/actions/runs/48533472924) |
+| QNX 8.0.0 boots under KVM and the tests run on it over SSH | same | same run: the run page shows the target's `uname` line and the test count; the 11 TAP results are in the log ([excerpt](docs/evidence.md)) |
+| The encrypted cache is restored on later runs | same | [run 48533471097](https://github.com/big14way/setup-qnx/actions/runs/48533471097): the run page says "QNX SDP 8.0 was restored from the encrypted cache" |
+| A failing test on QNX fails the job and is named | same | [run 48533501805](https://github.com/big14way/setup-qnx/actions/runs/48533501805) on [pull request #1](https://github.com/big14way/setup-qnx/pull/1) |
 | Without secrets the action skips cleanly | same | `no-secrets` job in the same runs |
 | A project's CTest suite runs on the target | same | the [libraries run](https://github.com/big14way/setup-qnx/actions/runs/48503325095) |
 | QNX's 149 port builds run with QNX's build files, each from a clean SDP | GitHub-hosted `ubuntu-22.04` | [sweep run](https://github.com/big14way/setup-qnx/actions/runs/48502786602), [results](docs/sweep-results.md) |
