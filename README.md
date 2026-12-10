@@ -4,8 +4,21 @@ setup-qnx runs an open-source library's own tests on QNX 8.0 on every pull reque
 installs the QNX SDP from the maintainer's own free licence, boots QNX in QEMU on the runner, runs the
 tests on it and reports each result.
 
-**It runs.** Every line below links to the run it comes from. GitHub shows job logs only to signed-in
-users, so the log lines these runs are cited for are copied in [docs/evidence.md](docs/evidence.md).
+It runs today: [SDP 8.0 installed, QNX booted and tests passed on a hosted runner](https://github.com/big14way/setup-qnx/actions/runs/48533472924),
+[a pull request that passes on Linux and fails on QNX](https://github.com/big14way/setup-qnx/actions/runs/48533501805),
+[eight upstream libraries tested at their current head](#eight-libraries-at-their-current-head), and
+[a sweep of QNX's own ports: 10 of 28 no longer build from upstream](docs/sweep-results.md).
+
+Pull requests from forks are skipped, not tested: GitHub gives them no secrets, so their QNX run happens
+after merge or from a branch in the repository.
+
+Built for the QNX Global Hackathon (Developer Tooling & Host Tools). Step-by-step guide:
+[Tutorial: run a C library's tests on QNX 8.0 from GitHub Actions](docs/tutorial.md).
+
+## It runs
+
+Every line below links to the run it comes from. GitHub shows job logs only to signed-in users, so the
+log lines these runs are cited for are copied in [docs/evidence.md](docs/evidence.md).
 
 - [A fresh-install run](https://github.com/big14way/setup-qnx/actions/runs/48533472924): SDP 8.0
   installed on a GitHub-hosted runner without a GUI, QNX 8.0.0 booted, the demo library's 11 tests
@@ -21,12 +34,6 @@ users, so the log lines these runs are cited for are copied in [docs/evidence.md
   port builds for QNX 8.0 (107 pass on a plain runner), then ran the 43 that pin an upstream project
   again at that project's current head:
   [10 of the 28 that could be compared no longer build](docs/sweep-results.md).
-
-Pull requests from forks are skipped, not tested: GitHub gives them no secrets, so their QNX run happens
-after merge or from a branch in the repository.
-
-Built for the QNX Global Hackathon (Developer Tooling & Host Tools). Step-by-step guide:
-[Tutorial: run a C library's tests on QNX 8.0 from GitHub Actions](docs/tutorial.md).
 
 ## Build and run
 
@@ -96,8 +103,8 @@ jobs:
 - For anything that is not CTest, use `files` and `test` instead: `files` are copied to the target and
   `test` is a script that runs there.
 - The run page gets one line with how many tests ran, passed and failed on QNX and the names of the
-  failing ones, plus the target's `uname -a` line and whether the SDP was installed or restored. GoogleTest, CTest, TAP, Unity and Check
-  output are counted.
+  failing ones, plus the target's `uname -a` line and whether the SDP was installed or restored.
+  GoogleTest, CTest, TAP, Unity and Check output are counted.
 - Leave both `test` and `ctest` empty to only build. Leave `build` empty to only install the SDP and use
   `qcc` in your own later steps.
 
