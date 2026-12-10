@@ -87,6 +87,7 @@ cmd_unpack() {
   rm -f "$CACHE_FILE" "$CACHE_MAC"
   [ -f "$SDP_DIR/qnxsdp-env.sh" ] || fail "The cached SDP is incomplete. Delete the setup-qnx cache and run again."
   say "SDP restored from the encrypted cache."
+  notice "QNX SDP 8.0 was restored from the encrypted cache."
   output restored true
 }
 
@@ -160,6 +161,7 @@ cmd_install() {
   fi
   rm -rf "$QSC_DIR"
   say "SDP installed."
+  notice "QNX SDP 8.0 was installed on this runner from the licence deployed to the myQNX account."
 }
 
 cmd_pack() {

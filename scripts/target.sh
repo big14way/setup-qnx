@@ -104,6 +104,7 @@ cmd_up() {
   local uname
   uname="$(on_target uname -a)"
   say "Target is up: $uname"
+  notice "Tests run on this target: $uname"
   output target-uname "$uname"
 }
 

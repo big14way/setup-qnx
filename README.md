@@ -219,7 +219,7 @@ Whether your licence allows use on hosted CI runners is between you and QNX; rea
 | Without secrets the action skips cleanly | same | `no-secrets` job in the same runs |
 | A project's CTest suite runs on the target | same | the [libraries run](https://github.com/big14way/setup-qnx/actions/runs/48503325095) |
 | QNX's 149 port builds run with QNX's build files, each from a clean SDP | GitHub-hosted `ubuntu-22.04` | [sweep run](https://github.com/big14way/setup-qnx/actions/runs/48502786602), [results](docs/sweep-results.md) |
-| Boots on AMD EPYC 7763, AMD EPYC 9V74 and Intel Xeon 6975P-C runners | same | [probe run](https://github.com/big14way/setup-qnx/actions/runs/48288651830) |
+| Boots on AMD EPYC 7763, AMD EPYC 9V74 and Intel Xeon 6975P-C runners | GitHub-hosted `ubuntu-24.04` | [probe run](https://github.com/big14way/setup-qnx/actions/runs/48288651830) |
 | Install, cache, boot and copy scripts behave as described, including refusing a tampered cache | any machine, against stand-in tools | `bash tests/test_scripts.sh` (35 checks), in [ci](.github/workflows/ci.yml) |
 
 ## Not done
