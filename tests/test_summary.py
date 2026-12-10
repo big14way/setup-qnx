@@ -97,6 +97,30 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(summary.clean("\x1b[32mok\x1b[0m 1 - a\r\n"), "ok 1 - a\n")
 
 
+class AnnotationTests(unittest.TestCase):
+    TARGET = "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"
+
+    def test_pass_is_a_notice_with_counts(self):
+        result = summary.parse("ok 1 - a\nok 2 - b # SKIP no tty\n1..2\n")
+        self.assertEqual(summary.annotation(result, 0, self.TARGET, True),
+                         "::notice title=Tests on QNX 8.0.0::1 passed, 0 failed, 1 skipped of 2 (TAP)")
+
+    def test_failure_is_an_error_that_names_the_tests(self):
+        result = summary.parse("ok 1 - a\nnot ok 2 - reads back\n1..2\n")
+        self.assertEqual(summary.annotation(result, 1, self.TARGET, False),
+                         "::error title=Tests failed on QNX 8.0.0::1 passed, 1 failed of 2 (TAP). Failed: reads back")
+
+    def test_uncounted_output_reports_the_exit_status(self):
+        self.assertEqual(summary.annotation(None, 3, "", False),
+                         "::error title=Tests failed on QNX::the test command exited with status 3")
+
+    def test_percent_and_newlines_cannot_break_out_of_the_annotation(self):
+        result = {"format": "TAP", "total": 1, "passed": 0, "failed": 1, "skipped": 0, "failures": ["100%\n::warning::x"]}
+        line = summary.annotation(result, 1, self.TARGET, False)
+        self.assertNotIn("\n", line)
+        self.assertIn("100%25%0A::warning::x", line)
+
+
 class RunTests(unittest.TestCase):
     def run_main(self, text, code):
         with tempfile.TemporaryDirectory() as tmp:

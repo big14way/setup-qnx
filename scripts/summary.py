@@ -121,6 +121,30 @@ def render(result, exit_code, target, accel, tail, title):
     return "\n".join(lines), ok
 
 
+def annotation(result, exit_code, target, ok):
+    """One workflow annotation line. Annotations show on the run page to everyone, signed in or not."""
+    def escape(text):
+        return text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+    where = " ".join(target.split()[:1] + target.split()[2:3]) if target else "QNX"   # e.g. "QNX 8.0.0"
+    if result:
+        counts = f"{result['passed']} passed, {result['failed']} failed"
+        if result["skipped"]:
+            counts += f", {result['skipped']} skipped"
+        counts += f" of {result['total']} ({result['format']})"
+    else:
+        counts = f"the test command exited with status {exit_code}"
+    if ok:
+        return f"::notice title=Tests on {where}::{escape(counts)}"
+    names = ""
+    if result and result["failures"]:
+        shown = result["failures"][:10]
+        names = ". Failed: " + ", ".join(shown) + (f" and {len(result['failures']) - 10} more" if len(result["failures"]) > 10 else "")
+    elif result and not result["failed"]:
+        names = f". Every counted test passed, but the test command exited with status {exit_code}"
+    return f"::error title=Tests failed on {where}::{escape(counts + names)}"
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--log", required=True)
@@ -130,6 +154,7 @@ def main(argv=None):
     parser.add_argument("--title", default="Tests on QNX 8.0")
     parser.add_argument("--summary")
     parser.add_argument("--outputs")
+    parser.add_argument("--annotate", action="store_true", help="also print a workflow annotation with the counts")
     args = parser.parse_args(argv)
 
     try:
@@ -146,6 +171,8 @@ def main(argv=None):
             handle.write(markdown + "\n")
     else:
         sys.stdout.write(markdown + "\n")
+    if args.annotate:
+        print(annotation(result, args.exit_code, args.target, ok))
     if args.outputs:
         with open(args.outputs, "a", encoding="utf-8") as handle:
             handle.write(f"passed={result['passed'] if result else ''}\n")

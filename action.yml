@@ -250,7 +250,7 @@ runs:
         ACCEL: ${{ steps.up.outputs.acceleration }}
       run: |
         python3 "$GITHUB_ACTION_PATH/scripts/summary.py" --log "$TEST_LOG" --exit-code "$TEST_EXIT" \
-          --target "$TARGET_UNAME" --accel "$ACCEL" --summary "$GITHUB_STEP_SUMMARY" --outputs "$GITHUB_OUTPUT"
+          --target "$TARGET_UNAME" --accel "$ACCEL" --summary "$GITHUB_STEP_SUMMARY" --outputs "$GITHUB_OUTPUT" --annotate
 
     - name: Remove the SDP from the runner
       if: always() && inputs.cleanup == 'true'
