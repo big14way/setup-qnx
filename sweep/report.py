@@ -39,8 +39,10 @@ def summarise(results):
 
     # The same commits in both runs: the ref QNX pins is where upstream's default branch is today.
     same = sorted(name for name, modes in by_port.items()
-                  if "pinned" in modes and "head" in modes and commits(modes["pinned"]) == commits(modes["head"])
-                  and all(commits(modes["head"])))
+                  if modes.get("pinned", {}).get("status") == "built"
+                  and modes.get("head", {}).get("status") in ("built", "failed")
+                  and commits(modes["head"]) and all(commits(modes["head"]))
+                  and commits(modes["pinned"]) == commits(modes["head"]))
     comparable = {name: modes for name, modes in by_port.items()
                   if modes.get("pinned", {}).get("status") == "built"
                   and modes.get("head", {}).get("status") in ("built", "failed") and name not in same}
@@ -63,6 +65,26 @@ def short(commit):
     return (commit or "")[:10]
 
 
+# Build tools stay at QNX's ref in both builds (the same list as select_ports.py and run_port.py).
+TOOLS = ("mesonbuild/meson",)
+
+# Lines a recipe prints on the way that do not stop the build; the first error shown is the first other line.
+NOT_FATAL = ("chmod: cannot access",)
+
+
+def first_error(result, limit=None):
+    errors = result.get("errors") or []
+    fatal = [line for line in errors if not line.startswith(NOT_FATAL)]
+    text = (fatal or errors or [result["status"]])[0].replace("|", "\\|")
+    return text[:limit] if limit else text
+
+
+def upstream_commits(result):
+    moved = [s for s in result["sources"]
+             if not s["repository"].startswith("qnx-ports/") and s["repository"] not in TOOLS]
+    return ", ".join(f"{s['repository']}@{short(s['commit'])}" for s in moved) or "-"
+
+
 def markdown(summary, by_port):
     lines = ["## Upstream sweep", ""]
     if summary["comparable"]:
@@ -81,10 +103,15 @@ def markdown(summary, by_port):
                   "| Port | Upstream commit | First error |", "|---|---|---|"]
         for name in summary["drifted"]:
             head = by_port[name]["head"]
-            moved = [s for s in head["sources"] if not s["repository"].startswith("qnx-ports/")]
-            where = ", ".join(f"{s['repository']}@{short(s['commit'])}" for s in moved) or "-"
-            error = (head["errors"][0] if head["errors"] else head["status"]).replace("|", "\\|")[:160]
-            lines.append(f"| {name} | {where} | `{error}` |")
+            lines.append(f"| {name} | {upstream_commits(head)} | `{first_error(head, 160)}` |")
+    still = sorted(name for name, modes in by_port.items()
+                   if modes.get("pinned", {}).get("status") == "built" and modes.get("head", {}).get("status") == "built"
+                   and name not in summary.get("same_commit", []))
+    if still:
+        lines += ["", "### Builds at QNX's pinned ref and at upstream head", "",
+                  "| Port | Upstream commit |", "|---|---|"]
+        for name in still:
+            lines.append(f"| {name} | {upstream_commits(by_port[name]['head'])} |")
     if summary.get("same_commit"):
         lines += ["", "Not counted, because the ref QNX pins is the commit upstream's default branch is at today: "
                   + ", ".join(summary["same_commit"]) + "."]
@@ -93,8 +120,7 @@ def markdown(summary, by_port):
                   "| Port | Head status | Detail |", "|---|---|---|"]
         for name in summary["undecided"]:
             head = by_port[name]["head"]
-            detail = (head["errors"][0] if head["errors"] else "").replace("|", "\\|")
-            lines.append(f"| {name} | {head['status']} | `{detail}` |")
+            lines.append(f"| {name} | {head['status']} | `{first_error(head)}` |")
     other = sorted(name for name, modes in by_port.items()
                    if modes.get("pinned", {}).get("status") not in (None, "built"))
     if other:
@@ -103,8 +129,7 @@ def markdown(summary, by_port):
                   "| Port | Status | First error |", "|---|---|---|"]
         for name in other:
             pinned = by_port[name]["pinned"]
-            error = (pinned["errors"][0] if pinned["errors"] else "").replace("|", "\\|")
-            lines.append(f"| {name} | {pinned['status']} | `{error}` |")
+            lines.append(f"| {name} | {pinned['status']} | `{first_error(pinned, 160)}` |")
     lines += ["", "### Every port", "", "| Port | Source | Pinned ref | Upstream head |", "|---|---|---|---|"]
     for name in sorted(by_port, key=str.lower):
         modes = by_port[name]
@@ -124,7 +149,9 @@ def main(argv=None):
     summary, by_port = summarise(results)
     text = markdown(summary, by_port)
     if args.json:
-        Path(args.json).write_text(json.dumps({"summary": summary, "results": results}, indent=2) + "\n")
+        # Build durations stay out of the merged file: it records what built, not how fast.
+        kept = [{key: value for key, value in item.items() if key != "seconds"} for item in results]
+        Path(args.json).write_text(json.dumps({"summary": summary, "results": kept}, indent=2) + "\n")
     if args.markdown:
         with open(args.markdown, "a") as handle:
             handle.write(text)

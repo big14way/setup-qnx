@@ -154,7 +154,8 @@ check(largest > 40000, "the random chunks include large ones (over 40000 bytes)"
 On Linux `rand()` returns values up to 2147483647, so chunks of every size up to 60000 turn up and the
 check passes. The C standard only promises that `RAND_MAX` is at least 32767, and on QNX 8.0 it is
 exactly that, so no chunk is ever larger than 32768 bytes and the check fails. The pull request's Linux
-check is green; its QNX check is red, and the annotation names the test:
+check is green; its [QNX check](https://github.com/big14way/setup-qnx/actions/runs/48503745722) is red (the
+test prints `# RAND_MAX is 32767 here` in that log), and the annotation names the test:
 
 ```
 Tests failed on QNX 8.0.0: 12 passed, 1 failed of 13 (TAP). Failed: the random chunks include large ones (over 40000 bytes)

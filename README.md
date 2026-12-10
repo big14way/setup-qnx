@@ -9,15 +9,43 @@ tests on it and reports each result.
 - [A fresh-install run](https://github.com/big14way/setup-qnx/actions/runs/48303755706): SDP 8.0
   installed on a GitHub-hosted runner without a GUI, QNX 8.0.0 booted, the demo library's 11 tests
   passed on it.
-- [Later runs](https://github.com/big14way/setup-qnx/actions/runs/48301405364) restore the SDP from an
+- [Later runs](https://github.com/big14way/setup-qnx/actions/runs/48503755068) restore the SDP from an
   encrypted cache instead of installing it.
 - [Pull request #1](https://github.com/big14way/setup-qnx/pull/1) passes its Linux check and
-  [fails on QNX](https://github.com/big14way/setup-qnx/actions/runs/48298281298), with the failing test
+  [fails on QNX](https://github.com/big14way/setup-qnx/actions/runs/48503745722), with the failing test
   named: the test takes sizes from `rand()`, and `RAND_MAX` is 32767 on QNX.
 - [Eight upstream libraries](#eight-libraries-at-their-current-head), built from their own repositories
   at the current head, ran their own test suites on QNX. Four pass. Four have tests that fail on QNX.
+- [A sweep](https://github.com/big14way/setup-qnx/actions/runs/48502786602) built all 149 of QNX's own
+  port builds for QNX 8.0, then rebuilt the 43 that pin an upstream project at that project's current
+  head: [10 of the 28 that could be compared no longer build](docs/sweep-results.md).
 
-Built for the QNX Global Hackathon (Developer Tooling & Host Tools).
+Built for the QNX Global Hackathon (Developer Tooling & Host Tools). Step-by-step guide:
+[Tutorial: run a C library's tests on QNX 8.0 from GitHub Actions](docs/tutorial.md).
+
+## Build and run
+
+- **QNX version:** QNX SDP 8.0 (the target reports QNX 8.0.0).
+- **Toolchain:** `qcc` and `q++` from the SDP, as `qcc -Vgcc_ntox86_64` or through the CMake toolchain
+  file [`toolchain/qnx800.cmake`](toolchain/qnx800.cmake).
+- **Target:** the SDP's QEMU x86-64 virtual machine, built with `mkqnximage` and started with
+  `qemu-system-x86_64` under KVM on the runner. Tests run on it over SSH.
+- **Host:** a GitHub-hosted `ubuntu-24.04` runner. Nothing is installed on your own machine.
+
+To run it yourself, with a free [QNX Everywhere](https://qnx.software/en/developers/get-started/qnx-everywhere)
+licence deployed to your myQNX account:
+
+1. Fork this repository and enable Actions on the fork.
+2. In the fork's settings, add the secrets `MYQNX_USER`, `MYQNX_PASSWORD` and `QNX_CACHE_PASSPHRASE`
+   (any long random string), and the variable `ACCEPT_QNX_LICENSE` with the value `true`.
+3. Run the `selftest` workflow from the Actions tab. Its `qnx` job runs
+   `make -C examples/ringbuf CC="qcc -Vgcc_ntox86_64" test_ringbuf` on the runner, boots QNX 8.0 in QEMU,
+   copies `test_ringbuf` to it and runs it there.
+4. The run page shows the notice `Tests on QNX 8.0.0: 11 passed, 0 failed of 11 (TAP)`; the log shows
+   the target's `uname -a` line and each test.
+
+Without a licence, [the linked runs](#what-ran-where) show the same thing, and
+[the checks below](#try-it-without-a-qnx-licence) run on any machine.
 
 ## Why
 
@@ -62,8 +90,9 @@ jobs:
   as skipped. Add test data that lives outside the build directory with `files`.
 - For anything that is not CTest, use `files` and `test` instead: `files` are copied to the target and
   `test` is a script that runs there.
-- The job summary shows the target's `uname -a`, how many tests ran, passed and failed, and the names of
-  the failing ones. GoogleTest, CTest, TAP, Unity and Check output are counted.
+- The run page gets one line with how many tests ran, passed and failed on QNX and the names of the
+  failing ones; the job summary adds the target's `uname -a`. GoogleTest, CTest, TAP, Unity and Check
+  output are counted.
 - Leave both `test` and `ctest` empty to only build. Leave `build` empty to only install the SDP and use
   `qcc` in your own later steps.
 
@@ -77,20 +106,20 @@ Setting it up once:
 
 ## Eight libraries at their current head
 
-[One workflow run](https://github.com/big14way/setup-qnx/actions/runs/48300224731)
+[One workflow run](https://github.com/big14way/setup-qnx/actions/runs/48503325095)
 ([workflow file](.github/workflows/libraries.yml)) checked out eight libraries from their own
-repositories on 9 Dec 2026, built each for QNX 8.0 and ran its own test suite on the target.
+repositories on 10 Dec 2026, built each for QNX 8.0 and ran its own test suite on the target.
 
 | Library | Commit | Tests on QNX 8.0 | Result |
 |---|---|---|---|
-| [libyaml](https://github.com/yaml/libyaml) | `1ebd83d` | 3 CTest tests | [3 passed](https://github.com/big14way/setup-qnx/actions/runs/48300224731/job/148290237986) |
-| [zlib](https://github.com/madler/zlib) | `358aaf6` | 16 CTest tests | [4 passed, 12 skipped](https://github.com/big14way/setup-qnx/actions/runs/48300224731/job/148290238282) (the 12 run `cmake` on the build machine) |
-| [tinyxml2](https://github.com/leethomason/tinyxml2) | `8224e42` | 1 CTest test | [1 passed](https://github.com/big14way/setup-qnx/actions/runs/48300224731/job/148290238417) |
-| [libexpat](https://github.com/libexpat/libexpat) | `05ebec8` | its own runner, 5688 checks | [5688 passed](https://github.com/big14way/setup-qnx/actions/runs/48300224731/job/148290238276) |
-| [cJSON](https://github.com/DaveGamble/cJSON) | `6d9f244` | 22 CTest tests | [21 passed, 1 failed](https://github.com/big14way/setup-qnx/actions/runs/48300224731/job/148290238422): `misc_tests` ends with a segmentation fault |
-| [jansson](https://github.com/akheron/jansson) | `02f54e2` | 218 CTest tests | [214 passed, 4 failed](https://github.com/big14way/setup-qnx/actions/runs/48300224731/job/148290238465): `valid__real-exponent`, `valid__real-subnormal-number` and their `__strip` variants print floating-point numbers with different digits |
-| [pugixml](https://github.com/zeux/pugixml) | `b6fecd9` | 1 CTest test (989 cases inside) | [failed](https://github.com/big14way/setup-qnx/actions/runs/48300224731/job/148290238520): 7 of the 989 cases fail, all on converting floating-point numbers to and from text |
-| [googletest](https://github.com/google/googletest) | `fe2dedd` | 63 CTest tests | [42 passed, 18 skipped, 3 failed](https://github.com/big14way/setup-qnx/actions/runs/48300224731/job/148290238761): `googletest-death-test-test`, `googletest-port-test`, `gtest_repeat_test` (the 18 skipped are Python-driven) |
+| [libyaml](https://github.com/yaml/libyaml) | `1ebd83d` | 3 CTest tests | [3 passed](https://github.com/big14way/setup-qnx/actions/runs/48503325095/job/149002845695) |
+| [zlib](https://github.com/madler/zlib) | `358aaf6` | 16 CTest tests | [4 passed, 12 skipped](https://github.com/big14way/setup-qnx/actions/runs/48503325095/job/149002845300) (the 12 run `cmake` on the build machine) |
+| [tinyxml2](https://github.com/leethomason/tinyxml2) | `8224e42` | 1 CTest test | [1 passed](https://github.com/big14way/setup-qnx/actions/runs/48503325095/job/149002845756) |
+| [libexpat](https://github.com/libexpat/libexpat) | `05ebec8` | its own runner, 5688 checks | [5688 passed](https://github.com/big14way/setup-qnx/actions/runs/48503325095/job/149002845677) |
+| [cJSON](https://github.com/DaveGamble/cJSON) | `6d9f244` | 22 CTest tests | [21 passed, 1 failed](https://github.com/big14way/setup-qnx/actions/runs/48503325095/job/149002845682): `misc_tests` ends with a segmentation fault |
+| [jansson](https://github.com/akheron/jansson) | `02f54e2` | 218 CTest tests | [214 passed, 4 failed](https://github.com/big14way/setup-qnx/actions/runs/48503325095/job/149002845837): `valid__real-exponent`, `valid__real-subnormal-number` and their `__strip` variants print floating-point numbers with different digits |
+| [pugixml](https://github.com/zeux/pugixml) | `b6fecd9` | 1 CTest test (989 cases inside) | [failed](https://github.com/big14way/setup-qnx/actions/runs/48503325095/job/149002845872): 7 of the 989 cases fail, all on converting floating-point numbers to and from text |
+| [googletest](https://github.com/google/googletest) | `c502cb4` | 63 CTest tests | [42 passed, 18 skipped, 3 failed](https://github.com/big14way/setup-qnx/actions/runs/48503325095/job/149002845659): `googletest-death-test-test`, `googletest-port-test`, `gtest_repeat_test` (the 18 skipped are Python-driven) |
 
 These are results as observed, not diagnosed bugs. Nothing has been reported to the projects yet.
 
@@ -104,21 +133,39 @@ is undefined at link time) and
 
 ## The sweep
 
-`sweep/ports.json` lists the 141 ports in [qnx-ports/build-files](https://github.com/qnx-ports/build-files)
-whose pipelines build for QNX 8.0, read from that repository's own workflow files on 7 Dec 2026:
-35 build straight from the upstream project, 77 build only from a qnx-ports fork, 19 use both and
-10 fetch their source inside the port's Makefile. Those pipelines run when a port's files change, at a
-pinned version, so nobody sees when upstream moves on and the port stops building.
+QNX keeps its ports in [qnx-ports/build-files](https://github.com/qnx-ports/build-files). Each port's
+pipeline runs when the port's own files change, at a pinned version of the source, so nobody sees when
+the upstream project moves on and the port stops building.
 
-The [sweep workflow](.github/workflows/sweep.yml) builds every port with QNX's own build files twice:
-at the version QNX pins, and at the upstream default branch where the source is not a fork. A port
-counts as drifted when the pinned build passes and the head build does not.
+`sweep/ports.json` lists the 149 builds for QNX 8.0 in that repository's 141 port workflows, read from
+the workflow files on 10 Dec 2026: 40 build only from the upstream project, 80 only from a qnx-ports
+fork, 19 from both and 10 fetch their source inside the port's Makefile. The
+[sweep workflow](.github/workflows/sweep.yml) installs the SDP with this action and builds every one of
+them with QNX's own build files at the refs QNX pins. Where a build pins an upstream project to a
+version, it builds a second time with that project at its default branch.
 
-A [five-port trial](https://github.com/big14way/setup-qnx/actions/runs/48300253252) on 9 Dec 2026
-built all five ports (bzip2, cunit, libexpat, pugixml, zlib) at the pinned version; bzip2 and libexpat
-no longer build from their upstream default branch. The first sweep of all 141 ports is
-[running](https://github.com/big14way/setup-qnx/actions/runs/48301256640); its counts go here when it
-finishes.
+[The run of 10 Dec 2026](https://github.com/big14way/setup-qnx/actions/runs/48502786602):
+
+- 107 of the 149 builds pass at QNX's pinned refs on a plain GitHub runner. The other 42 are listed with
+  their first error; they are not counted as findings, because QNX builds them in its own container image.
+- 43 builds pin an upstream project to a version. For 28 of them the pinned build passed and the upstream
+  project has moved since.
+- **10 of those 28 no longer build from upstream head:** METIS, aws-c-cal, bzip2, ceres-solver, glib,
+  libexpat, openal-soft, pcre2, sleef and vim. The other 18 still build.
+
+[docs/sweep-results.md](docs/sweep-results.md) has the commit and the first error for each, every build's
+status, and how the count is made; [docs/sweep-results.json](docs/sweep-results.json) is the data.
+Nothing has been reported to QNX or the projects yet.
+
+## Where QNX is used
+
+| What | File | Output that shows it |
+|---|---|---|
+| Installing QNX SDP 8.0 with QNX Software Center, without a GUI | [`scripts/sdp.sh`](scripts/sdp.sh) | log group "Install the QNX SDP" in the [fresh-install run](https://github.com/big14way/setup-qnx/actions/runs/48303755706) |
+| Cross-compiling with `qcc -Vgcc_ntox86_64` | [`toolchain/qnx800.cmake`](toolchain/qnx800.cmake), [`selftest.yml`](.github/workflows/selftest.yml) | the build step of every linked run |
+| Building a QNX 8.0 image with `mkqnximage` and booting it in QEMU | [`scripts/target.sh`](scripts/target.sh) | the line `Target is up: QNX ... 8.0.0 ... x86pc x86_64` in each run's log |
+| Running tests on the QNX target over SSH | [`scripts/target.sh`](scripts/target.sh), [`scripts/ctest_plan.py`](scripts/ctest_plan.py) | the per-test lines and the notice `Tests on QNX 8.0.0: ...` on each run page |
+| Building QNX's ports with QNX's build files | [`sweep/run_port.py`](sweep/run_port.py), [`sweep.yml`](.github/workflows/sweep.yml) | the [sweep run](https://github.com/big14way/setup-qnx/actions/runs/48502786602) |
 
 ## What it does, step by step
 
@@ -162,19 +209,21 @@ Whether your licence allows use on hosted CI runners is between you and QNX; rea
 |---|---|---|
 | SDP 8.0 installs without a GUI from a QNX Everywhere licence, with no licence key | GitHub-hosted `ubuntu-24.04` | [run 48303755706](https://github.com/big14way/setup-qnx/actions/runs/48303755706) |
 | QNX 8.0.0 boots under KVM and the tests run on it over SSH | same | same run: `uname` line and 11 TAP results in the log |
-| The encrypted cache is restored on later runs | same | [run 48301405364](https://github.com/big14way/setup-qnx/actions/runs/48301405364), step "Restore the encrypted SDP cache" |
-| A failing test on QNX fails the job and is named | same | [run 48298281298](https://github.com/big14way/setup-qnx/actions/runs/48298281298) on [pull request #1](https://github.com/big14way/setup-qnx/pull/1) |
+| The encrypted cache is restored on later runs | same | [run 48503755068](https://github.com/big14way/setup-qnx/actions/runs/48503755068), log line "Restore the encrypted SDP cache" |
+| A failing test on QNX fails the job and is named | same | [run 48503745722](https://github.com/big14way/setup-qnx/actions/runs/48503745722) on [pull request #1](https://github.com/big14way/setup-qnx/pull/1) |
 | Without secrets the action skips cleanly | same | `no-secrets` job in the same runs |
-| A project's CTest suite runs on the target | same | the [libraries run](https://github.com/big14way/setup-qnx/actions/runs/48300224731) |
+| A project's CTest suite runs on the target | same | the [libraries run](https://github.com/big14way/setup-qnx/actions/runs/48503325095) |
+| QNX's 149 port builds run with QNX's build files, each from a clean SDP | GitHub-hosted `ubuntu-22.04` | [sweep run](https://github.com/big14way/setup-qnx/actions/runs/48502786602), [results](docs/sweep-results.md) |
 | Boots on AMD EPYC 7763, AMD EPYC 9V74 and Intel Xeon 6975P-C runners | same | [probe run](https://github.com/big14way/setup-qnx/actions/runs/48288651830) |
 | Install, cache, boot and copy scripts behave as described, including refusing a tampered cache | any machine, against stand-in tools | `bash tests/test_scripts.sh` (35 checks), in [ci](.github/workflows/ci.yml) |
 
 ## Not done
 
-- aarch64 targets. Only x86-64 QEMU targets on `ubuntu-22.04` and `ubuntu-24.04` runners; only
-  `ubuntu-24.04` has been run.
+- aarch64 targets. Tests run only on x86-64 QEMU targets, and the target has only been booted on
+  `ubuntu-24.04` runners. (The sweep builds QNX's ports for aarch64, but does not run them.)
 - Runners without KVM: under QEMU's software emulation QNX boots here but its SSH service does not start.
-- None of the library results above has been diagnosed or reported upstream.
+- None of the library or sweep results above has been diagnosed or reported upstream.
+- The sweep builds; it does not run the ports' tests on a target.
 - Tests that need a host tool at run time (`cmake -P`, Python) are skipped, not run.
 - A pull request from a fork is skipped, because GitHub does not give it secrets.
 
@@ -183,14 +232,14 @@ Whether your licence allows use on hosted CI runners is between you and QNX; rea
 These parts run anywhere:
 
 ```sh
-python3 -m unittest discover -s tests -v     # parsers, CTest plan, sweep tools: 42 tests
+python3 -m unittest discover -s tests -v     # parsers, CTest plan, sweep tools: 61 tests
 bash tests/test_scripts.sh                   # install, cache and target scripts against stand-ins: 35 checks
 make -C examples/ringbuf check               # the demo library's own tests, natively
 python3 sweep/gen_ports.py <clone of qnx-ports/build-files>   # rebuild sweep/ports.json
 ```
 
-To see it on QNX without setting anything up, open the runs linked above: each job summary shows the
-target and the per-test results.
+To see it on QNX without setting anything up, open the runs linked above: each run page shows the test
+counts from the QNX target, and the log shows every test.
 
 ## Disclosures
 

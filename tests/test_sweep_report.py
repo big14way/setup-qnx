@@ -74,6 +74,35 @@ class ReportTests(unittest.TestCase):
         self.assertEqual((summary["comparable"], summary["same_commit"]), (1, ["s"]))
         self.assertIn("Not counted", report.markdown(summary, by_port))
 
+    def test_same_commit_needs_a_verdict_on_both_sides(self):
+        unsupported = {"port": "u", "status": "unsupported", "errors": ["workflow expression not handled"],
+                       "kind": "upstream", "sources": []}
+        results = [dict(unsupported, mode="pinned"), dict(unsupported, mode="head")]
+        summary, _ = report.summarise(results)
+        self.assertEqual((summary["same_commit"], summary["comparable"]), ([], 0))
+
+    def test_first_error_skips_lines_that_do_not_stop_a_build(self):
+        results = [
+            result("g", "pinned", "built"),
+            result("g", "head", "failed", ["chmod: cannot access './x/install_all.sh': No such file or directory",
+                                          "glib-unix.c:1017:4: error: #error not supported"]),
+            result("b", "pinned", "built"), result("b", "head", "built"),
+        ]
+        summary, by_port = report.summarise(results)
+        text = report.markdown(summary, by_port)
+        self.assertIn("| g | madler/zlib@0123456789 | `glib-unix.c:1017:4: error: #error not supported` |", text)
+        self.assertIn("### Builds at QNX's pinned ref and at upstream head", text)
+        self.assertIn("| b | madler/zlib@0123456789 |", text)
+
+    def test_merged_file_leaves_out_build_durations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory)
+            (path / "in").mkdir()
+            (path / "in" / "r.json").write_text(json.dumps([result("a", "pinned", "built")]))
+            report.main([str(path / "in"), "--json", str(path / "merged.json"), "--markdown", str(path / "r.md")])
+            merged = json.loads((path / "merged.json").read_text())
+            self.assertNotIn("seconds", merged["results"][0])
+
 
 class SelectTests(unittest.TestCase):
     PORTS = [

@@ -1,0 +1,3642 @@
+{
+  "summary": {
+    "ports": 149,
+    "pinned": {
+      "source-not-public": 4,
+      "built": 107,
+      "failed": 23,
+      "unsupported": 5,
+      "timeout": 10
+    },
+    "head": {
+      "failed": 22,
+      "built": 20,
+      "unsupported": 1
+    },
+    "comparable": 28,
+    "drifted": [
+      "METIS",
+      "aws-c-cal",
+      "bzip2",
+      "ceres-solver",
+      "glib",
+      "libexpat",
+      "openal-soft",
+      "pcre2",
+      "sleef",
+      "vim"
+    ],
+    "undecided": [],
+    "same_commit": [
+      "cunit",
+      "tree"
+    ]
+  },
+  "results": [
+    {
+      "port": "abseil-cpp",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/abseil-cpp",
+          "ref": "qnx_20240116.0",
+          "commit": "c569e7eb7be766621f0d53f0ac241f0b788ba094",
+          "path": "abseil-cpp"
+        },
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": "main",
+          "commit": "37ac677512d09b83e26533807d2fb330d4fcabd6",
+          "path": "muslflt"
+        },
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": "qnx_v1.13.0",
+          "commit": "989d25b8dbeefe942aef4560575c461ec95bec70",
+          "path": "googletest"
+        },
+        {
+          "repository": "qnx-ports/check-tools",
+          "ref": "v0.1.4",
+          "commit": "c3e2f02d6a812f010918b4071ec47e5b1b78ba61",
+          "path": "check-tools"
+        },
+        {
+          "repository": "qnx-ports/test-tools",
+          "ref": null,
+          "commit": null,
+          "path": "test-tools"
+        }
+      ],
+      "status": "source-not-public",
+      "errors": [
+        "qnx-ports/test-tools: fatal: could not read Username for 'https://github.com': terminal prompts disabled"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "eigen",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/eigen",
+          "ref": "qnx_v3.4.1",
+          "commit": "4189d1554faf9062cb48f31bbd9e8216fd3eaca7"
+        },
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": "main",
+          "commit": "37ac677512d09b83e26533807d2fb330d4fcabd6"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "kineto",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/kineto",
+          "ref": "qnx_main",
+          "commit": "c45f8f6be190851c73dd06a0317bd52b6cdfab84"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "lua.build_no_muslflt",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/lua",
+          "ref": "qnx_v5.5",
+          "commit": "12b3c3b66e473b2ff65309abcce3e5d7574930b4"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "rapidjson.build_master",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/rapidjson",
+          "ref": "qnx-master",
+          "commit": "e5404889a2a0d7e117523403fa8453f6c5764739"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "amqp-cpp",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libev",
+          "ref": "qnx-4.33",
+          "commit": "5221dd98b557a7d32bcb59acaee53384ddbb5b9d"
+        },
+        {
+          "repository": "qnx-ports/libuv",
+          "ref": "qnx-v1.51.0",
+          "commit": "f0b6e4b5dc26de68c60ff526faf9e8bbd20c79f6"
+        },
+        {
+          "repository": "qnx-ports/AMQP-CPP",
+          "ref": "qnx-v4.3.27",
+          "commit": "7a1ae88b3296345e8134047470e32b424ed607d7"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "epoll",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/epoll",
+          "ref": "main",
+          "commit": "aea458535243e44627b85b915ccbb658a396e4fb"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "lely-core",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/lely-core",
+          "ref": "qnx-v3.2.0",
+          "commit": "a405527b14c891155e6cfb538984668b2464cc78"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "lz4",
+      "mode": "pinned",
+      "kind": "no-source",
+      "sources": [],
+      "status": "failed",
+      "errors": [
+        "CMake Error: The source directory \"/home/runner/work/_temp/sweep-work/lz4/build/cmake\" does not exist.",
+        "make[1]: *** [../common.mk:84: lz4_all] Error 1",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "rapidjson.build_v110",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/rapidjson",
+          "ref": "qnx-v1.1.0",
+          "commit": "6c152429fedd7e1701ec23efcea20fd607bce065"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "SDL",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/SDL",
+          "ref": "qnx-release-2.0.14",
+          "commit": "e93c96c3321e06c9269584f2d7e0bdc5f5a95a42"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "boost",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "boostorg/boost",
+          "ref": "master",
+          "commit": "7b29ce9925907d4aa7c464f17207b49dd1c02d76"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "error: patch failed: src/tools/qcc.jam:38",
+        "error: src/tools/qcc.jam: patch does not apply"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "boost",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "boostorg/boost",
+          "ref": "boost-1.82.0",
+          "commit": "b6928ae5c92e21a04bbe17a558e6e066dbe632f6"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "error: No best alternative for libs/context/build/asm_sources",
+        "./boost/python/detail/wrap_python.hpp:57:11: fatal error: pyconfig.h: No such file or directory",
+        "make[1]: *** [../common.mk:78: install] Error 1",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "fribidi",
+      "mode": "pinned",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "master",
+          "commit": "219780a59e9a4b634bc7e05529b43bf362bfd6df"
+        },
+        {
+          "repository": "qnx-ports/fribidi",
+          "ref": "qnx_v1.0.16",
+          "commit": "3297df003a0d1dc86278a9da2481b8594e543719"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libmetal",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libmetal",
+          "ref": "qnx-v2024.10.0",
+          "commit": "3e2223af62372ff1d6df96797f2af8bcdb48811c"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "nettle",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "gnutls/nettle",
+          "ref": "master",
+          "commit": "075f781415cbb8ac5560d543f7436a622c9b29b4"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "nettle",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "gnutls/nettle",
+          "ref": "nettle_3.8.1_release_20220727",
+          "commit": "990abad16ceacd070747dcc76ed16a39c129321e"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "SDL_ttf",
+      "mode": "head",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/SDL_ttf",
+          "ref": "qnx-release-2.0.18",
+          "commit": "2add136bc553b813b41cd307ce5cb96d9284ba84"
+        },
+        {
+          "repository": "qnx-ports/SDL",
+          "ref": "qnx-release-2.0.14",
+          "commit": "e93c96c3321e06c9269584f2d7e0bdc5f5a95a42"
+        },
+        {
+          "repository": "freetype/freetype",
+          "ref": "master",
+          "commit": "cee8c45a74ccf249caad9d926d0d8f11e283f5c8"
+        },
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "commit": "897b6fcdf9adfa87fe60f420e1b483f0f49af7a3"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "SDL_ttf",
+      "mode": "pinned",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/SDL_ttf",
+          "ref": "qnx-release-2.0.18",
+          "commit": "2add136bc553b813b41cd307ce5cb96d9284ba84"
+        },
+        {
+          "repository": "qnx-ports/SDL",
+          "ref": "qnx-release-2.0.14",
+          "commit": "e93c96c3321e06c9269584f2d7e0bdc5f5a95a42"
+        },
+        {
+          "repository": "freetype/freetype",
+          "ref": "VER-2-13-3",
+          "commit": "42608f77f20749dd6ddc9e0536788eaad70ea4b5"
+        },
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "commit": "897b6fcdf9adfa87fe60f420e1b483f0f49af7a3"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "brotli",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/brotli",
+          "ref": "qnx-v1.1.0",
+          "commit": "ed738e842d2fbdf2d6459e39267a633c4a9b2f5d"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "gdk-pixbuf",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "GNOME/gdk-pixbuf",
+          "ref": "master",
+          "commit": "4e73ca2f5f7f5912ba823d39ab8c249111c19803"
+        },
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "commit": "897b6fcdf9adfa87fe60f420e1b483f0f49af7a3"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "chmod: cannot access './build-files/ports/zlib/install_all.sh': No such file or directory",
+        "fatal: destination path 'zlib' already exists and is not an empty directory.",
+        "chmod: cannot access './build-files/ports/zlib/install_all.sh': No such file or directory",
+        "chmod: cannot access './build-files/ports/libjpeg-turbo/install_all.sh': No such file or directory",
+        "fatal: destination path 'zlib' already exists and is not an empty directory."
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "gdk-pixbuf",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "GNOME/gdk-pixbuf",
+          "ref": "2.42.12",
+          "commit": "e4315fb8553776e13d39e3f2e0ea8792db61720c"
+        },
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "commit": "897b6fcdf9adfa87fe60f420e1b483f0f49af7a3"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "chmod: cannot access './build-files/ports/zlib/install_all.sh': No such file or directory",
+        "fatal: destination path 'zlib' already exists and is not an empty directory.",
+        "chmod: cannot access './build-files/ports/zlib/install_all.sh': No such file or directory",
+        "chmod: cannot access './build-files/ports/libjpeg-turbo/install_all.sh': No such file or directory",
+        "fatal: destination path 'zlib' already exists and is not an empty directory."
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libpng",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "pnggroup/libpng",
+          "ref": "libpng18",
+          "commit": "0fdef309cc33a24081943c2ae4096950426e0216"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libpng",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "pnggroup/libpng",
+          "ref": "v1.6.46",
+          "commit": "0024abd279d3a06435c0309a3f4172eed7c7a19a"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "nghttp2",
+      "mode": "head",
+      "kind": "mixed",
+      "sources": [],
+      "status": "unsupported",
+      "errors": [
+        "workflow expression not handled: matrix.qnx_env.sdp"
+      ]
+    },
+    {
+      "port": "nghttp2",
+      "mode": "pinned",
+      "kind": "mixed",
+      "sources": [],
+      "status": "unsupported",
+      "errors": [
+        "workflow expression not handled: matrix.qnx_env.sdp"
+      ]
+    },
+    {
+      "port": "bzip2",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libarchive/bzip2",
+          "ref": "master",
+          "commit": "1ea1ac188ad4b9cb662e3f8314673c63df95a589"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "make[2]: *** No rule to make target 'clean'.  Stop.",
+        "make[1]: *** [../common.mk:53: bzip2_all] Error 2",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "bzip2",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libarchive/bzip2",
+          "ref": "bzip2-1.0.8",
+          "commit": "6a8690fc8d26c815e798c588f796eabe9d684cf0"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "gettext-runtime",
+      "mode": "pinned",
+      "kind": "no-source",
+      "sources": [],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libretro-cores.libretro_2048",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libretro/libretro-2048",
+          "ref": "master",
+          "commit": "39333f7b13dc4daea7c151d9c38d22b961246343"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "ntpsec",
+      "mode": "pinned",
+      "kind": "no-source",
+      "sources": [],
+      "status": "unsupported",
+      "errors": [
+        "workflow expression not handled: github.workspace",
+        "workflow expression not handled: github.workspace"
+      ]
+    },
+    {
+      "port": "sleef",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "shibatch/sleef",
+          "ref": "master",
+          "commit": "7623d6cfa2712462880fa63a4d0f0b5f775d1a83"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "cc1: fatal error: /home/runner/work/_temp/sweep-work/sleef/src/libm/mkrename_gnuabi.c: No such file or directory",
+        "make[1]: *** [../common.mk:94: sleef_host_tools_all] Error 1",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "sleef",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "shibatch/sleef",
+          "ref": "90ae01e5c71e378229ce0b2960a8e95dc89b9f17",
+          "commit": "90ae01e5c71e378229ce0b2960a8e95dc89b9f17"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "c-ares",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": "qnx_v1.13.0",
+          "commit": "989d25b8dbeefe942aef4560575c461ec95bec70"
+        },
+        {
+          "repository": "qnx-ports/c-ares",
+          "ref": "qnx_v1.34",
+          "commit": "341b3c9561d492c30ea4475e2800f08ac52170bf"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "CMake Error at googlemock/cmake_install.cmake:54 (file):",
+        "make[2]: *** [Makefile:110: install] Error 1",
+        "make[1]: *** [../common.mk:88: install] Error 2",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "gflags",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "gflags/gflags",
+          "ref": "main",
+          "commit": "bdda022e7c34ab865c96fc933604b4b3e617d74d"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "gflags",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "gflags/gflags",
+          "ref": "v2.2.2",
+          "commit": "e171aa2d15ed9eb17054558e0b3a6a413bb01067"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libretro-cores.libretro_mrboom",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "Javanaise/mrboom-libretro",
+          "ref": "master",
+          "commit": "92d4edc59cfb2ee184c34bc7ebbe97eb3dbbefd2"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "numpy",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/numpy",
+          "ref": "qnx_v1.25.0",
+          "commit": "e120348336b49631bc7cbb03d6e485cffa180d3b"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "sqlite",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "sqlite/sqlite",
+          "ref": "master",
+          "commit": "01d2ef3cb63efd8212382f23b810bee0e80eab7c"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "sqlite",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "sqlite/sqlite",
+          "ref": "version-3.50.0",
+          "commit": "3f523613528194d3487853ed6e5367c6f215ec4f"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "cairo",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "commit": "897b6fcdf9adfa87fe60f420e1b483f0f49af7a3"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "glib",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "GNOME/glib",
+          "ref": "main",
+          "commit": "94f25ac1b85604158c05e9126b45819bfc7a20a2"
+        },
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "commit": "897b6fcdf9adfa87fe60f420e1b483f0f49af7a3"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "chmod: cannot access './build-files/ports/zlib/install_all.sh': No such file or directory",
+        "chmod: cannot access './build-files/ports/pcre2/install_all.sh': No such file or directory",
+        "chmod: cannot access './build-files/ports/libffi/install_all.sh': No such file or directory",
+        "../../../../../glib/glib/glib-unix.c:1017:4: error: #error \"g_unix_fd_query_path() not supported on this platform\"",
+        "ninja: build stopped: subcommand failed."
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "glib",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "GNOME/glib",
+          "ref": "2.84.3",
+          "commit": "78cd78d2988616d9af0e8f43e703717d092cd3ff"
+        },
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "commit": "897b6fcdf9adfa87fe60f420e1b483f0f49af7a3"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libretro-cores.libretro_retro8",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "Jakz/retro8",
+          "ref": "master",
+          "commit": "ecee6594c5b953966ee0515f3edac4032c7ed40f"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "numpy2",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/numpy",
+          "ref": "qnx_v2.3.4",
+          "commit": "f6c94adf2a34c33e95f31f39cf84f15690de86a9"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "make[1]: python3.13: No such file or directory",
+        "make[1]: *** [../common.mk:110: venv] Error 127",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "sqlite_orm",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "fnc12/sqlite_orm",
+          "ref": "master",
+          "commit": "69917bd09a84970881d755828d60d8edf79728c6"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "sqlite_orm",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "fnc12/sqlite_orm",
+          "ref": "v1.9",
+          "commit": "64342a09b4d94ad3c2f331d7889d09c08f37026e"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "CANdb",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/CANdb",
+          "ref": "qnx-master",
+          "commit": "eb33c39da049a41837f26fecb54173170a4d9e6e"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "glog",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/glog",
+          "ref": "qnx-v0.6.0",
+          "commit": "a527632506d63fac2eb835dfd742897cea0a056f"
+        },
+        {
+          "repository": "qnx-ports/gflags",
+          "ref": "qnx_v2.2.2",
+          "commit": "6c059177ca1b82ba54ff5b6be74349008169d9f5"
+        },
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": "qnx_v1.13.0",
+          "commit": "989d25b8dbeefe942aef4560575c461ec95bec70"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libretro-cores.libretro_test",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libretro/libretro-samples",
+          "ref": "master",
+          "commit": "7c2ad112d7a5176de2191e473369668da8946b16"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "oneTBB",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/oneTBB",
+          "ref": "qnx-v2022.3.0-rc1",
+          "commit": "8249fbb44805f108eae506ce3da92f95816b81b3"
+        }
+      ],
+      "status": "timeout",
+      "errors": [
+        "stopped after 45 minutes"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "sscep",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/sscep",
+          "ref": "qnx-v0.10.0",
+          "commit": "1a8ee339336275c29298ad096a984259d9ecbb2c"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "capnproto",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/capnproto",
+          "ref": "qnx-1.0.2",
+          "commit": "a60aaee41786d4ad4cf9079364550cf3ba4e18f4"
+        },
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": "main",
+          "commit": "37ac677512d09b83e26533807d2fb330d4fcabd6"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "gmp",
+      "mode": "pinned",
+      "kind": "no-source",
+      "sources": [],
+      "status": "failed",
+      "errors": [
+        "make[1]: *** [<QNX SDP>/target/qnx/usr/include/mk/qmake-cfg.mk:59: install] Error 1",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libsndfile",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libsndfile/libsndfile",
+          "ref": "master",
+          "commit": "396a715daeae7316f047ee220b364ab983b66df4"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libsndfile",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libsndfile/libsndfile",
+          "ref": "1.2.2",
+          "commit": "72f6af15e8f85157bd622ed45b979025828b7001"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "onnx",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/onnx",
+          "ref": "qnx-v1.13.1",
+          "commit": "fdb0e7e26e3aba39deefd87c11a00e57539e4d7c",
+          "path": "onnx"
+        },
+        {
+          "repository": "qnx-ports/protobuf",
+          "ref": "qnx-v27.2",
+          "commit": "e2cff34fd717f5933b77dcd848018f68ad7c6495",
+          "path": "protobuf"
+        },
+        {
+          "repository": "qnx-ports/check-tools",
+          "ref": "v0.1.4",
+          "commit": "c3e2f02d6a812f010918b4071ec47e5b1b78ba61",
+          "path": "check-tools"
+        },
+        {
+          "repository": "qnx-ports/test-tools",
+          "ref": null,
+          "commit": null,
+          "path": "test-tools"
+        }
+      ],
+      "status": "source-not-public",
+      "errors": [
+        "qnx-ports/test-tools: fatal: could not read Username for 'https://github.com': terminal prompts disabled"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "strongswan",
+      "mode": "pinned",
+      "kind": "no-source",
+      "sources": [],
+      "status": "failed",
+      "errors": [
+        "make[1]: *** [<QNX SDP>/target/qnx/usr/include/mk/qmake-cfg.mk:59: install] Error 1",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "Catch2",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/Catch2",
+          "ref": "qnx-v3.6.0",
+          "commit": "5ed4b70e2273eff469d7d1dca5fec089223768de"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "SuiteSparse",
+      "mode": "head",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/OpenBLAS",
+          "ref": "qnx-0.3.28",
+          "commit": "2897e36407339266789b2b4bc720d2f5c27aee0f"
+        },
+        {
+          "repository": "qnx-ports/clapack",
+          "ref": "qnx_v3.2.1",
+          "commit": "6dce4ab6fcabff8af5d5b3feaab213ef1f20eb4b"
+        },
+        {
+          "repository": "KarypisLab/GKlib",
+          "ref": "master",
+          "commit": "a4aeab508ee27ae102ce9b5fcc268615d07eb400"
+        },
+        {
+          "repository": "qnx-ports/METIS",
+          "ref": "qnx_v5.2.1",
+          "commit": "a0fc61093e341a28ca70879e85ce243750603d86"
+        },
+        {
+          "repository": "qnx-ports/SuiteSparse",
+          "ref": "qnx-v7.11.0",
+          "commit": "61c287e938e84f15b891fd66875dfe8d77849ea7"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "error: patch failed: CMakeLists.txt:2",
+        "error: CMakeLists.txt: patch does not apply",
+        "error: GKlibSystem.cmake: No such file or directory",
+        "error: string.c: No such file or directory"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "SuiteSparse",
+      "mode": "pinned",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/OpenBLAS",
+          "ref": "qnx-0.3.28",
+          "commit": "2897e36407339266789b2b4bc720d2f5c27aee0f"
+        },
+        {
+          "repository": "qnx-ports/clapack",
+          "ref": "qnx_v3.2.1",
+          "commit": "6dce4ab6fcabff8af5d5b3feaab213ef1f20eb4b"
+        },
+        {
+          "repository": "KarypisLab/GKlib",
+          "ref": "8bd6bad750b2b0d90800c632cf18e8ee93ad72d7",
+          "commit": "8bd6bad750b2b0d90800c632cf18e8ee93ad72d7"
+        },
+        {
+          "repository": "qnx-ports/METIS",
+          "ref": "qnx_v5.2.1",
+          "commit": "a0fc61093e341a28ca70879e85ce243750603d86"
+        },
+        {
+          "repository": "qnx-ports/SuiteSparse",
+          "ref": "qnx-v7.11.0",
+          "commit": "61c287e938e84f15b891fd66875dfe8d77849ea7"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "make[1]: *** [<QNX SDP>/target/qnx/usr/include/mk/qmake-cfg.mk:59: install] Error 1",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "gnutls",
+      "mode": "pinned",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "gnutls/nettle",
+          "ref": "master",
+          "commit": "075f781415cbb8ac5560d543f7436a622c9b29b4"
+        },
+        {
+          "repository": "qnx-ports/gnutls",
+          "ref": "qnx-3.6.15",
+          "commit": "b57078e47bee94beb27cb81452c75bec298ed327"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "make[1]: *** [<QNX SDP>/target/qnx/usr/include/mk/qmake-cfg.mk:59: install] Error 1",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libssh2",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libssh2",
+          "ref": "qnx-libssh2-1.11.1",
+          "commit": "d46b6893399d5a09b4e6a53b0ba8cd1230299a76"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "onnxruntime",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/onnxruntime",
+          "ref": "qnx-v1.23.2",
+          "commit": "1fd5b38211fc88d07fff8dbd0fe183aaa312469e"
+        }
+      ],
+      "status": "timeout",
+      "errors": [
+        "stopped after 45 minutes"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "ceres-solver",
+      "mode": "head",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": "main",
+          "commit": "37ac677512d09b83e26533807d2fb330d4fcabd6"
+        },
+        {
+          "repository": "qnx-ports/eigen",
+          "ref": "qnx_v3.4.1",
+          "commit": "4189d1554faf9062cb48f31bbd9e8216fd3eaca7"
+        },
+        {
+          "repository": "ceres-solver/ceres-solver",
+          "ref": "master",
+          "commit": "88c677f817c83a9f8b919cc7621e54dc0976bc66"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "CMake Error at CMakeLists.txt:153 (find_package):",
+        "make[1]: *** [../common.mk:100: ceres-solver_all] Error 1",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "ceres-solver",
+      "mode": "pinned",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": "main",
+          "commit": "37ac677512d09b83e26533807d2fb330d4fcabd6"
+        },
+        {
+          "repository": "qnx-ports/eigen",
+          "ref": "qnx_v3.4.1",
+          "commit": "4189d1554faf9062cb48f31bbd9e8216fd3eaca7"
+        },
+        {
+          "repository": "ceres-solver/ceres-solver",
+          "ref": "2.2.0",
+          "commit": "85331393dc0dff09f6fb9903ab0c4bfa3e134b01"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "googletest",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": "qnx_v1.13.0",
+          "commit": "989d25b8dbeefe942aef4560575c461ec95bec70",
+          "path": "googletest"
+        },
+        {
+          "repository": "qnx-ports/check-tools",
+          "ref": "v0.1.4",
+          "commit": "c3e2f02d6a812f010918b4071ec47e5b1b78ba61",
+          "path": "check-tools"
+        },
+        {
+          "repository": "qnx-ports/test-tools",
+          "ref": null,
+          "commit": null,
+          "path": "test-tools"
+        }
+      ],
+      "status": "source-not-public",
+      "errors": [
+        "qnx-ports/test-tools: fatal: could not read Username for 'https://github.com': terminal prompts disabled"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libthai",
+      "mode": "pinned",
+      "kind": "no-source",
+      "sources": [],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "openal-soft",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libsndfile/libsndfile",
+          "ref": "master",
+          "commit": "396a715daeae7316f047ee220b364ab983b66df4"
+        },
+        {
+          "repository": "kcat/openal-soft",
+          "ref": "master",
+          "commit": "f9745d2810f7bb7d41185f1976128c3732deca47"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "/home/runner/work/_temp/sweep-work/openal-soft/common/pffft.cpp:1603:77: error: no match for 'operator=' (operand types are 'std::__2::span<__Float32x4_t>' and '<brace-enclosed initializer list>')",
+        "/home/runner/work/_temp/sweep-work/openal-soft/common/pffft.cpp:1623:30: error: no match for call to '(const std::__2::ranges::__generate::__fn) (std::__2::span<__Float32x4_t>&, pffft_new_setup(unsigned int, pffft_mode)::<lambda()>)'",
+        "make[4]: *** [CMakeFiles/alsoft.common.dir/build.make:177: CMakeFiles/alsoft.common.dir/common/pffft.cpp.o] Error 1",
+        "make[3]: *** [CMakeFiles/Makefile2:246: CMakeFiles/alsoft.common.dir/all] Error 2",
+        "make[2]: *** [Makefile:146: all] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "openal-soft",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libsndfile/libsndfile",
+          "ref": "1.2.2",
+          "commit": "72f6af15e8f85157bd622ed45b979025828b7001"
+        },
+        {
+          "repository": "kcat/openal-soft",
+          "ref": "1.23.1",
+          "commit": "d3875f333fb6abe2f39d82caca329414871ae53b"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "sysbench",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/sysbench",
+          "ref": "qnx-1.0.20",
+          "commit": "546333e6677250c4f6fd9cd9da64d597ee275942"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "OpenBLAS",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/OpenBLAS",
+          "ref": "qnx-0.3.28",
+          "commit": "2897e36407339266789b2b4bc720d2f5c27aee0f"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "check",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/check",
+          "ref": "qnx-0.15.2_p0",
+          "commit": "0968283990a551084306ee56223292e55765f26a"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "graphene",
+      "mode": "pinned",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "master",
+          "commit": "219780a59e9a4b634bc7e05529b43bf362bfd6df"
+        },
+        {
+          "repository": "qnx-ports/graphene",
+          "ref": "qnx-1.10.8",
+          "commit": "dc331e2a0476bb8c32f46f51c32534191de667c8"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libturbo-jpeg",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libjpeg-turbo/libjpeg-turbo",
+          "ref": "main",
+          "commit": "4b393201fb3e576ef401a903a5cceafa1a8e65c1"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libturbo-jpeg",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libjpeg-turbo/libjpeg-turbo",
+          "ref": "3.1.0",
+          "commit": "20ade4dea9589515a69793e447a6c6220b464535"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "tensorflow",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/numpy",
+          "ref": "qnx_v1.25.0",
+          "commit": "e120348336b49631bc7cbb03d6e485cffa180d3b"
+        },
+        {
+          "repository": "qnx-ports/tensorflow",
+          "ref": "qnx_v2.16.1",
+          "commit": "951ad6f8d5da9ee95e66e9b052cb215f6f47555b"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "/home/runner/work/_temp/sweep-work/numpy/numpy/distutils/checks/cpu_sse2.c:14:10: fatal error: emmintrin.h: No such file or directory",
+        "/home/runner/work/_temp/sweep-work/numpy/numpy/distutils/checks/cpu_sse.c:14:10: fatal error: xmmintrin.h: No such file or directory",
+        "/home/runner/work/_temp/sweep-work/numpy/numpy/distutils/checks/cpu_sse41.c:14:10: fatal error: smmintrin.h: No such file or directory",
+        "/home/runner/work/_temp/sweep-work/numpy/numpy/distutils/checks/cpu_sse2.c:14:10: fatal error: emmintrin.h: No such file or directory",
+        "/home/runner/work/_temp/sweep-work/numpy/numpy/distutils/checks/cpu_sse.c:14:10: fatal error: xmmintrin.h: No such file or directory"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "asio",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/asio",
+          "ref": "qnx-asio-1-29-0",
+          "commit": "c142007f88ef1f9c7b24a1cffe74dd11b17f779f"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "farmhash",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/tinyxml2",
+          "ref": "qnx_10.0.0",
+          "commit": "9dadb75f769c71562278ab5d3c2185041f3d337d"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libcamera",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libyaml",
+          "ref": "qnx-0.2.5",
+          "commit": "66e65e9309a02e90f7e752bc033775aaa3744039"
+        },
+        {
+          "repository": "qnx-ports/libcamera",
+          "ref": "qnx-v0.5.1_rpt20250722",
+          "commit": "6716c1242303fbeb7070c0d8580aee362375dfb8"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "mame",
+      "mode": "head",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/SDL_ttf",
+          "ref": "qnx-release-2.0.18",
+          "commit": "2add136bc553b813b41cd307ce5cb96d9284ba84"
+        },
+        {
+          "repository": "qnx-ports/SDL",
+          "ref": "qnx-release-2.0.14",
+          "commit": "e93c96c3321e06c9269584f2d7e0bdc5f5a95a42"
+        },
+        {
+          "repository": "freetype/freetype",
+          "ref": "master",
+          "commit": "cee8c45a74ccf249caad9d926d0d8f11e283f5c8"
+        },
+        {
+          "repository": "fontconfig/fontconfig",
+          "ref": "main",
+          "commit": "8da0109bda745c1606a194a273ebdf54e17fc024"
+        },
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "commit": "897b6fcdf9adfa87fe60f420e1b483f0f49af7a3"
+        },
+        {
+          "repository": "qnx-ports/mame",
+          "ref": "qnx-mame0281",
+          "commit": "df1fe099203b7a25d5d891eb13d18f983d26ea1b"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "chmod: cannot access './build-files/ports/zlib/install_all.sh': No such file or directory",
+        "chmod: cannot access './build-files/ports/brotli/install_all.sh': No such file or directory",
+        "chmod: cannot access './build-files/ports/bzip2/install_all.sh': No such file or directory",
+        "fatal: destination path 'zlib' already exists and is not an empty directory.",
+        "chmod: cannot access './build-files/ports/zlib/install_all.sh': No such file or directory"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "mame",
+      "mode": "pinned",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/SDL_ttf",
+          "ref": "qnx-release-2.0.18",
+          "commit": "2add136bc553b813b41cd307ce5cb96d9284ba84"
+        },
+        {
+          "repository": "qnx-ports/SDL",
+          "ref": "qnx-release-2.0.14",
+          "commit": "e93c96c3321e06c9269584f2d7e0bdc5f5a95a42"
+        },
+        {
+          "repository": "freetype/freetype",
+          "ref": "VER-2-13-3",
+          "commit": "42608f77f20749dd6ddc9e0536788eaad70ea4b5"
+        },
+        {
+          "repository": "fontconfig/fontconfig",
+          "ref": "2.16.0",
+          "commit": "127bb4dbfca7ba669eb40212ffcf24dd8f30351b"
+        },
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "commit": "897b6fcdf9adfa87fe60f420e1b483f0f49af7a3"
+        },
+        {
+          "repository": "qnx-ports/mame",
+          "ref": "qnx-mame0281",
+          "commit": "df1fe099203b7a25d5d891eb13d18f983d26ea1b"
+        }
+      ],
+      "status": "timeout",
+      "errors": [
+        "stopped after 45 minutes"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "re2",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": "qnx_v1.13.0",
+          "commit": "989d25b8dbeefe942aef4560575c461ec95bec70"
+        },
+        {
+          "repository": "qnx-ports/benchmark",
+          "ref": "qnx_v1.8.3",
+          "commit": "85c35154ee9e8272ec5c83ffe251601acbd4371e"
+        },
+        {
+          "repository": "qnx-ports/abseil-cpp",
+          "ref": "qnx_master",
+          "commit": "424eafa49157be4fe2bf3e85ba94765e19d754a2"
+        },
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": "main",
+          "commit": "37ac677512d09b83e26533807d2fb330d4fcabd6"
+        },
+        {
+          "repository": "qnx-ports/re2",
+          "ref": "qnx_main",
+          "commit": "099c91ad82bca90a503018962c2523ff8a827f11"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "chrony",
+      "mode": "head",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/gnutls",
+          "ref": "qnx-3.6.15",
+          "commit": "b57078e47bee94beb27cb81452c75bec298ed327"
+        },
+        {
+          "repository": "gnutls/nettle",
+          "ref": "master",
+          "commit": "075f781415cbb8ac5560d543f7436a622c9b29b4"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "make[1]: *** [<QNX SDP>/target/qnx/usr/include/mk/qmake-cfg.mk:59: install] Error 1",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "chrony",
+      "mode": "pinned",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/gnutls",
+          "ref": "qnx-3.6.15",
+          "commit": "b57078e47bee94beb27cb81452c75bec298ed327"
+        },
+        {
+          "repository": "gnutls/nettle",
+          "ref": "nettle_3.8.1_release_20220727",
+          "commit": "990abad16ceacd070747dcc76ed16a39c129321e"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "make[1]: *** [<QNX SDP>/target/qnx/usr/include/mk/qmake-cfg.mk:59: install] Error 1",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "graphite",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "silnrsi/graphite",
+          "ref": "master",
+          "commit": "ca8d821e60a15b6c24e404c9086992c975d8e1cf"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "graphite",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "silnrsi/graphite",
+          "ref": "1.3.14",
+          "commit": "92f59dcc52f73ce747f1cdc831579ed2546884aa"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libusb",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libusb",
+          "ref": "libusb-1.0.23",
+          "commit": "4a7f548b901470bd9bb602feeee02ace96c4f1b4"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "opencv",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": "main",
+          "commit": "37ac677512d09b83e26533807d2fb330d4fcabd6"
+        },
+        {
+          "repository": "qnx-ports/numpy",
+          "ref": "qnx_v1.25.0",
+          "commit": "e120348336b49631bc7cbb03d6e485cffa180d3b"
+        },
+        {
+          "repository": "qnx-ports/opencv",
+          "ref": "qnx-4.9.0",
+          "commit": "876d45a86f9891678628a6ab1118184a2c78ebbb"
+        }
+      ],
+      "status": "timeout",
+      "errors": [
+        "stopped after 45 minutes"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "tinyxml2",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/tinyxml2",
+          "ref": "qnx_10.0.0",
+          "commit": "9dadb75f769c71562278ab5d3c2185041f3d337d"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "cJSON",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/cJSON",
+          "ref": "qnx-v1.7.18",
+          "commit": "d224c53cb5865b4c434f6d444b8405ca97d7f7cb"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "grpc.build-aarch64le",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": "main",
+          "commit": "37ac677512d09b83e26533807d2fb330d4fcabd6"
+        },
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": "qnx_v1.13.0",
+          "commit": "989d25b8dbeefe942aef4560575c461ec95bec70"
+        },
+        {
+          "repository": "qnx-ports/abseil-cpp",
+          "ref": "qnx_master",
+          "commit": "424eafa49157be4fe2bf3e85ba94765e19d754a2"
+        },
+        {
+          "repository": "qnx-ports/benchmark",
+          "ref": "qnx_v1.8.3",
+          "commit": "85c35154ee9e8272ec5c83ffe251601acbd4371e"
+        },
+        {
+          "repository": "qnx-ports/grpc",
+          "ref": "qnx-v1.65.0",
+          "commit": "f8b77e4401f8ec7256f007961ac7b5b38082c9da"
+        }
+      ],
+      "status": "timeout",
+      "errors": [
+        "stopped after 45 minutes"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libuv",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libuv",
+          "ref": "qnx-v1.51.0",
+          "commit": "f0b6e4b5dc26de68c60ff526faf9e8bbd20c79f6"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "pandas",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/numpy",
+          "ref": "qnx_v1.25.0",
+          "commit": "e120348336b49631bc7cbb03d6e485cffa180d3b"
+        },
+        {
+          "repository": "qnx-ports/pandas",
+          "ref": "qnx-2.2.3",
+          "commit": "f8ba9d885555ac3263c7fafca1bf9fd7d0ad0b23"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "/home/runner/work/_temp/sweep-work/numpy/numpy/distutils/checks/cpu_sse2.c:14:10: fatal error: emmintrin.h: No such file or directory",
+        "/home/runner/work/_temp/sweep-work/numpy/numpy/distutils/checks/cpu_sse.c:14:10: fatal error: xmmintrin.h: No such file or directory",
+        "/home/runner/work/_temp/sweep-work/numpy/numpy/distutils/checks/cpu_sse41.c:14:10: fatal error: smmintrin.h: No such file or directory",
+        "/home/runner/work/_temp/sweep-work/numpy/numpy/distutils/checks/cpu_popcnt.c:17:14: fatal error: popcntintrin.h: No such file or directory",
+        "/home/runner/work/_temp/sweep-work/numpy/numpy/distutils/checks/cpu_ssse3.c:14:10: fatal error: tmmintrin.h: No such file or directory"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "tree",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "Old-Man-Programmer/tree",
+          "ref": "master",
+          "commit": "1a41b51bea1cec4109eb9f726370449b384b4576"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "tree",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "Old-Man-Programmer/tree",
+          "ref": "2.3.2",
+          "commit": "1a41b51bea1cec4109eb9f726370449b384b4576"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "clapack",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/clapack",
+          "ref": "qnx_v3.2.1",
+          "commit": "6dce4ab6fcabff8af5d5b3feaab213ef1f20eb4b"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "grpc.build-x86_64o",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": "main",
+          "commit": "37ac677512d09b83e26533807d2fb330d4fcabd6"
+        },
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": "qnx_v1.13.0",
+          "commit": "989d25b8dbeefe942aef4560575c461ec95bec70"
+        },
+        {
+          "repository": "qnx-ports/abseil-cpp",
+          "ref": "qnx_master",
+          "commit": "424eafa49157be4fe2bf3e85ba94765e19d754a2"
+        },
+        {
+          "repository": "qnx-ports/grpc",
+          "ref": "qnx-v1.65.0",
+          "commit": "f8b77e4401f8ec7256f007961ac7b5b38082c9da"
+        }
+      ],
+      "status": "timeout",
+      "errors": [
+        "stopped after 45 minutes"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libwebsockets",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libuv",
+          "ref": "qnx-v1.51.0",
+          "commit": "f0b6e4b5dc26de68c60ff526faf9e8bbd20c79f6"
+        },
+        {
+          "repository": "qnx-ports/libwebsockets",
+          "ref": "qnx-v4.5.8",
+          "commit": "7f399a12e06bc16e62a8503190363b4864c1db46"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "pcre2",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "PCRE2Project/pcre2",
+          "ref": "main",
+          "commit": "9206b1ee0dac636771c8cae6a5f62782e7b2b2f1"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "cp: cannot stat '<QNX SDP>/target/qnx/aarch64le//usr/local/include/pcre2*': No such file or directory",
+        "make[1]: *** [../common.mk:89: install] Error 1",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "pcre2",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "PCRE2Project/pcre2",
+          "ref": "pcre2-10.45",
+          "commit": "2dce7761b1831fd3f82a9c2bd5476259d945da4d"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "trompeloeil",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "rollbear/trompeloeil",
+          "ref": "main",
+          "commit": "29a14a3f9cc85937be6a85e684f0722d0af327af"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "trompeloeil",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "rollbear/trompeloeil",
+          "ref": "v49",
+          "commit": "eaeb89c1ce9d354b0ba7eb921fd5712cdbd78adf"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "ComputeLibrary",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/ComputeLibrary",
+          "ref": "qnx-v53.0.0",
+          "commit": "da3500fb09f92bcdcf42d1a3a9350e339f3791d5"
+        }
+      ],
+      "status": "timeout",
+      "errors": [
+        "stopped after 45 minutes"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "gtk",
+      "mode": "pinned",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/gtk",
+          "ref": "qnx_4.8.3",
+          "commit": "6aa0b1e6a6b4ef457c4d603d1bb1b75fb17aaa68"
+        },
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.3.1",
+          "commit": "110642dd7337347d0278451a1df11efd93d8ed8a"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libxkbcommon",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libxkbcommon",
+          "ref": "qnx-1.8.0",
+          "commit": "fe624a7f2500f5769dcff25db2d5b3df77c4c76e"
+        },
+        {
+          "repository": "qnx-ports/xkeyboard-config",
+          "ref": "qnx-xkeyboard-config-2.43.99",
+          "commit": "84d4cef109182c5a4a8822a5acb1786c1ce560ee"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "perl5",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/perl5",
+          "ref": "qnx-v5.32.0",
+          "commit": "0cf01644e9e0460386db76c3546d69b15e0806df"
+        },
+        {
+          "repository": "qnx-ports/perl-cross",
+          "ref": "qnx-1.6.1",
+          "commit": "702d2d17ba84fe172cdefd0d2943ad77ccd81e54"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "unbound",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/unbound",
+          "ref": "qnx-release-1.24.1",
+          "commit": "5d76fff70001114ecfc01a14840c9dec134375f4"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "cpuinfo",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/cpuinfo",
+          "ref": "qnx",
+          "commit": "0cf43cf0ad54f4f8551d5a0c624fe5c4aee64dcc"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "gtsam.build-4_1_1",
+      "mode": "head",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "boostorg/boost",
+          "ref": "master",
+          "commit": "7b29ce9925907d4aa7c464f17207b49dd1c02d76"
+        },
+        {
+          "repository": "qnx-ports/gtsam",
+          "ref": "qnx_v4.1.1",
+          "commit": "e33e05a549c14db8bd4228252672412dba1c6d37"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "error: patch failed: src/tools/qcc.jam:38",
+        "error: src/tools/qcc.jam: patch does not apply"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "gtsam.build-4_1_1",
+      "mode": "pinned",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "boostorg/boost",
+          "ref": "boost-1.82.0",
+          "commit": "b6928ae5c92e21a04bbe17a558e6e066dbe632f6"
+        },
+        {
+          "repository": "qnx-ports/gtsam",
+          "ref": "qnx_v4.1.1",
+          "commit": "e33e05a549c14db8bd4228252672412dba1c6d37"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "error: No best alternative for libs/context/build/asm_sources",
+        "./boost/python/detail/wrap_python.hpp:57:11: fatal error: pyconfig.h: No such file or directory",
+        "make[1]: *** [../common.mk:78: install] Error 1",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libxml2",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libxml2",
+          "ref": "qnx-2.13.5",
+          "commit": "235a060dec5c9413f4f7d4f81109a5117dbc27a1"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "pistache",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [],
+      "status": "unsupported",
+      "errors": [
+        "workflow expression not handled: matrix.version.libevent_ref",
+        "workflow expression not handled: matrix.version.ref"
+      ]
+    },
+    {
+      "port": "vim",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "vim/vim",
+          "ref": "master",
+          "commit": "5c8595493f0a9f93e1283fafb1f4b444f56b3581"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "<QNX SDP>/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: cannot find -lcairo: No such file or directory",
+        "<QNX SDP>/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: cannot find -lpixman-1: No such file or directory",
+        "make[2]: *** [Makefile:2133: vim] Error 1",
+        "make[1]: *** [<QNX SDP>/target/qnx/usr/include/mk/qmake-cfg.mk:59: install] Error 2",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "vim",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "vim/vim",
+          "ref": "v9.1.1198",
+          "commit": "f209dcd3defb95bae21b2740910e6aa7bb940531"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "csmith",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/csmith",
+          "ref": "qnx-2.3.0",
+          "commit": "30dccd73b78652c4719f36572994778a5b233a4e"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "gtsam.build-4_3a0develop",
+      "mode": "head",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "boostorg/boost",
+          "ref": "master",
+          "commit": "7b29ce9925907d4aa7c464f17207b49dd1c02d76"
+        },
+        {
+          "repository": "qnx-ports/gtsam",
+          "ref": "qnx_4.3a0",
+          "commit": "b2fc05e157914c3a1ae0ca4c1a3ebbb395096dc9"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "error: patch failed: src/tools/qcc.jam:38",
+        "error: src/tools/qcc.jam: patch does not apply"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "gtsam.build-4_3a0develop",
+      "mode": "pinned",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "boostorg/boost",
+          "ref": "boost-1.82.0",
+          "commit": "b6928ae5c92e21a04bbe17a558e6e066dbe632f6"
+        },
+        {
+          "repository": "qnx-ports/gtsam",
+          "ref": "qnx_4.3a0",
+          "commit": "b2fc05e157914c3a1ae0ca4c1a3ebbb395096dc9"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "error: No best alternative for libs/context/build/asm_sources",
+        "./boost/python/detail/wrap_python.hpp:57:11: fatal error: pyconfig.h: No such file or directory",
+        "make[1]: *** [../common.mk:78: install] Error 1",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libyaml",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libyaml",
+          "ref": "qnx-0.2.5",
+          "commit": "66e65e9309a02e90f7e752bc033775aaa3744039"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "pixman",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "commit": "897b6fcdf9adfa87fe60f420e1b483f0f49af7a3"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "vsomeip",
+      "mode": "head",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "boostorg/boost",
+          "ref": "master",
+          "commit": "7b29ce9925907d4aa7c464f17207b49dd1c02d76"
+        },
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": "qnx_v1.13.0",
+          "commit": "989d25b8dbeefe942aef4560575c461ec95bec70"
+        },
+        {
+          "repository": "qnx-ports/vsomeip",
+          "ref": "qnx_3.4.10",
+          "commit": "bff40bc51286acfda169c58cc4b657b9b24ac62c"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "error: patch failed: src/tools/qcc.jam:38",
+        "error: src/tools/qcc.jam: patch does not apply"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "vsomeip",
+      "mode": "pinned",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "boostorg/boost",
+          "ref": "boost-1.78.0",
+          "commit": "a07c63c9e56f4d3b5bc904e25a7ad6f900728dbf"
+        },
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": "qnx_v1.13.0",
+          "commit": "989d25b8dbeefe942aef4560575c461ec95bec70"
+        },
+        {
+          "repository": "qnx-ports/vsomeip",
+          "ref": "qnx_3.4.10",
+          "commit": "bff40bc51286acfda169c58cc4b657b9b24ac62c"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "error: No best alternative for libs/context/build/asm_sources",
+        "./boost/python/detail/wrap_python.hpp:57:11: fatal error: pyconfig.h: No such file or directory",
+        "make[1]: *** [../common.mk:78: install] Error 1",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "XNNPACK",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/XNNPACK",
+          "ref": "qnx_master",
+          "commit": "23664ebc00c5d92d030eabfad807588203a12986"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "CMake Error at kleidiai-download/kleidiai-prefix/src/kleidiai-stamp/download-kleidiai.cmake:163 (message):",
+        "CMake Error at CMakeLists.txt:1220 (ADD_SUBDIRECTORY):",
+        "make[1]: *** [../common.mk:72: xnnpack_all] Error 1",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "cunit",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "jacklicn/CUnit",
+          "ref": "master",
+          "commit": "069dffca8080d9bc9bac6ef3daa9312df41dc32d"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "cunit",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "jacklicn/CUnit",
+          "ref": "v2.1-3",
+          "commit": "069dffca8080d9bc9bac6ef3daa9312df41dc32d"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "gtsam.build-upstream",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "boostorg/boost",
+          "ref": "master",
+          "commit": "7b29ce9925907d4aa7c464f17207b49dd1c02d76"
+        },
+        {
+          "repository": "borglab/gtsam",
+          "ref": "develop",
+          "commit": "5a74f7ff75933576c5726630315af659c9d32484"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "error: patch failed: src/tools/qcc.jam:38",
+        "error: src/tools/qcc.jam: patch does not apply"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "gtsam.build-upstream",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "boostorg/boost",
+          "ref": "boost-1.82.0",
+          "commit": "b6928ae5c92e21a04bbe17a558e6e066dbe632f6"
+        },
+        {
+          "repository": "borglab/gtsam",
+          "ref": "develop",
+          "commit": "5a74f7ff75933576c5726630315af659c9d32484"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "error: No best alternative for libs/context/build/asm_sources",
+        "./boost/python/detail/wrap_python.hpp:57:11: fatal error: pyconfig.h: No such file or directory",
+        "make[1]: *** [../common.mk:78: install] Error 1",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "lighttpd1.4",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/lighttpd1.4",
+          "ref": "qnx_1.4.73",
+          "commit": "5e22769dcf04efb323310f973a4313822e377da5"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "protobuf",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/protobuf",
+          "ref": "qnx-v27.2",
+          "commit": "e2cff34fd717f5933b77dcd848018f68ad7c6495"
+        }
+      ],
+      "status": "timeout",
+      "errors": [
+        "stopped after 45 minutes"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "dlt-daemon",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/dlt-daemon",
+          "ref": "qnx-v2.18.10",
+          "commit": "d71e62ee50a42bd578b85db7eaaf56d25471b8c5"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "harfbuzz",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "harfbuzz/harfbuzz",
+          "ref": "main",
+          "commit": "455633725467978788ac9742984d4fa23675aa44"
+        },
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "commit": "897b6fcdf9adfa87fe60f420e1b483f0f49af7a3"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "harfbuzz",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "harfbuzz/harfbuzz",
+          "ref": "10.2.0",
+          "commit": "7b27c8edd46c674e01dd226fa9e1aa7549f5c436"
+        },
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "commit": "897b6fcdf9adfa87fe60f420e1b483f0f49af7a3"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "lldpd",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [],
+      "status": "unsupported",
+      "errors": [
+        "workflow expression not handled: matrix.version.ref"
+      ]
+    },
+    {
+      "port": "pugixml",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "zeux/pugixml",
+          "ref": "master",
+          "commit": "b6fecd916b5907edcb830b4f392f230e16d07fe1"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "zlib",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "madler/zlib",
+          "ref": "develop",
+          "commit": "358aaf67b33c3f87cbf03e6bd988507f896e05f6"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "zlib",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "madler/zlib",
+          "ref": "v1.3.1",
+          "commit": "51b7f2abdade71cd9bb0e7a373ef2610ec6f9daf"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "dnsmasq",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/dnsmasq",
+          "ref": "qnx-v2.92",
+          "commit": "54dc09186eda564ad5321afa45dd3af395fc126f"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "icu",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/icu",
+          "ref": "qnx-76.1",
+          "commit": "d4e9fdee67e6b09c62cc08f76fa8e365537704fd"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "lmbench",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/lmbench",
+          "ref": null,
+          "commit": null,
+          "path": "lmbench"
+        }
+      ],
+      "status": "source-not-public",
+      "errors": [
+        "qnx-ports/lmbench: fatal: could not read Username for 'https://github.com': terminal prompts disabled"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "pytorch",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/pytorch",
+          "ref": "qnx_v2.3.1",
+          "commit": "7751689cef3e5bd8e460540115d1bce755657c04"
+        }
+      ],
+      "status": "timeout",
+      "errors": [
+        "stopped after 45 minutes"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "zstd",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "facebook/zstd",
+          "ref": "dev",
+          "commit": "ec54f30acf7714a1589588ffc3a3229939e3f05f"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "zstd",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "facebook/zstd",
+          "ref": "794ea1b0afca0f020f4e57b6732332231fb23c70",
+          "commit": "794ea1b0afca0f020f4e57b6732332231fb23c70"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "dump1090",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/dump1090",
+          "ref": "port-dump1090-qnx",
+          "commit": "ddb8f06b958a87dc9bf3fd245f15632703fd7c14"
+        },
+        {
+          "repository": "qnx-ports/rtl-sdr",
+          "ref": "qnx_2.0.2",
+          "commit": "795060005979facfedd7332e0354306753c06dce"
+        },
+        {
+          "repository": "qnx-ports/libusb",
+          "ref": "libusb-1.0.23",
+          "commit": "4a7f548b901470bd9bb602feeee02ace96c4f1b4"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "jansson",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": "main",
+          "commit": "37ac677512d09b83e26533807d2fb330d4fcabd6"
+        },
+        {
+          "repository": "qnx-ports/jansson",
+          "ref": "qnx-v2.14",
+          "commit": "bbf20222758941f7678d36cca53a092ff6420114"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "lua.build",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/lua",
+          "ref": "qnx_v5.5",
+          "commit": "12b3c3b66e473b2ff65309abcce3e5d7574930b4"
+        },
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": "main",
+          "commit": "37ac677512d09b83e26533807d2fb330d4fcabd6"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "qt",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "qt/qt5",
+          "ref": "dev",
+          "commit": "c9fe4ca073166f385404e435e396685ec1ba372a"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "CMake Error at qtbase/src/gui/CMakeLists.txt:383 (target_link_libraries):"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "qt",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "qt/qt5",
+          "ref": "6.8.1",
+          "commit": "16ff073337ff8fb50a0ca24fa4e5a76b15d5c2f9"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "CMake Error at /usr/lib/llvm-13/lib/cmake/clang/ClangTargets.cmake:737 (message):"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "Fast-CDR",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "eProsima/Fast-CDR",
+          "ref": "master",
+          "commit": "416eedf2427851df568924e27f72dde3ce712d06"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "Fast-CDR",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "eProsima/Fast-CDR",
+          "ref": "v2.2.5",
+          "commit": "9f4e60f7ac958e0fbbfe949102de3929cbbc226f"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "aws-c-cal",
+      "mode": "head",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/aws-c-common",
+          "ref": "qnx-v0.12.4",
+          "commit": "f8abf334260c020f13979202d92d15731325ee23"
+        },
+        {
+          "repository": "awslabs/aws-c-cal",
+          "ref": "main",
+          "commit": "fbea1c3eeee9af9a6fcfc853cbafbc30596ce8d2"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "CMake Error at CMakeLists.txt:13 (message):",
+        "make[1]: *** [../common.mk:81: aws-c-cal_all] Error 1",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "aws-c-cal",
+      "mode": "pinned",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/aws-c-common",
+          "ref": "qnx-v0.12.4",
+          "commit": "f8abf334260c020f13979202d92d15731325ee23"
+        },
+        {
+          "repository": "awslabs/aws-c-cal",
+          "ref": "v0.9.10",
+          "commit": "0f4ee2ceb385eef35fa1dc0a24e2729d2d5b73f2"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libdatrie",
+      "mode": "pinned",
+      "kind": "no-source",
+      "sources": [],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "memory",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "foonathan/memory",
+          "ref": "main",
+          "commit": "92a5bfc53b97955b3d685af679636e87d0f5d15a",
+          "built_commit": "0f0775770fd1c506fa9c5ad566bd6ba59659db66"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "restbed",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/restbed",
+          "ref": "qnx-4.8",
+          "commit": "51044ad08f48c1a3cb731f7c1b2a05727e939444"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "Fast-DDS",
+      "mode": "head",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/Fast-DDS",
+          "ref": "qnx_v2.14.4",
+          "commit": "d86d43d8660bfc5c4d7a0b3d923502acd93ee9cc"
+        },
+        {
+          "repository": "qnx-ports/tinyxml2",
+          "ref": "qnx_10.0.0",
+          "commit": "9dadb75f769c71562278ab5d3c2185041f3d337d"
+        },
+        {
+          "repository": "eProsima/Fast-CDR",
+          "ref": "master",
+          "commit": "416eedf2427851df568924e27f72dde3ce712d06"
+        },
+        {
+          "repository": "eProsima/foonathan_memory_vendor",
+          "ref": "master",
+          "commit": "347cb67581e51273a612780eb256a3c134c10bae"
+        },
+        {
+          "repository": "qnx-ports/asio",
+          "ref": "qnx-asio-1-29-0",
+          "commit": "c142007f88ef1f9c7b24a1cffe74dd11b17f779f"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "Fast-DDS",
+      "mode": "pinned",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/Fast-DDS",
+          "ref": "qnx_v2.14.4",
+          "commit": "d86d43d8660bfc5c4d7a0b3d923502acd93ee9cc"
+        },
+        {
+          "repository": "qnx-ports/tinyxml2",
+          "ref": "qnx_10.0.0",
+          "commit": "9dadb75f769c71562278ab5d3c2185041f3d337d"
+        },
+        {
+          "repository": "eProsima/Fast-CDR",
+          "ref": "v2.2.5",
+          "commit": "9f4e60f7ac958e0fbbfe949102de3929cbbc226f"
+        },
+        {
+          "repository": "eProsima/foonathan_memory_vendor",
+          "ref": "v1.3.1",
+          "commit": "e91681a25711c1811b2eaf2ba1e6996e0d9ecc84"
+        },
+        {
+          "repository": "qnx-ports/asio",
+          "ref": "qnx-asio-1-29-0",
+          "commit": "c142007f88ef1f9c7b24a1cffe74dd11b17f779f"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "METIS",
+      "mode": "head",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "KarypisLab/GKlib",
+          "ref": "master",
+          "commit": "a4aeab508ee27ae102ce9b5fcc268615d07eb400"
+        },
+        {
+          "repository": "qnx-ports/METIS",
+          "ref": "qnx_v5.2.1",
+          "commit": "a0fc61093e341a28ca70879e85ce243750603d86"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "error: patch failed: CMakeLists.txt:2",
+        "error: CMakeLists.txt: patch does not apply",
+        "error: GKlibSystem.cmake: No such file or directory",
+        "error: string.c: No such file or directory"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "METIS",
+      "mode": "pinned",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "KarypisLab/GKlib",
+          "ref": "8bd6bad750b2b0d90800c632cf18e8ee93ad72d7",
+          "commit": "8bd6bad750b2b0d90800c632cf18e8ee93ad72d7"
+        },
+        {
+          "repository": "qnx-ports/METIS",
+          "ref": "qnx_v5.2.1",
+          "commit": "a0fc61093e341a28ca70879e85ce243750603d86"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "RetroArch",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/RetroArch",
+          "ref": "qnx_master",
+          "commit": "3373c119acae0c54a6cce8516d2acac47e16d989"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "aws-c-common",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/aws-c-common",
+          "ref": "qnx-v0.12.4",
+          "commit": "f8abf334260c020f13979202d92d15731325ee23"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libev",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/libev",
+          "ref": "qnx-4.33",
+          "commit": "5221dd98b557a7d32bcb59acaee53384ddbb5b9d"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "aws-c-io",
+      "mode": "pinned",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/epoll",
+          "ref": "main",
+          "commit": "aea458535243e44627b85b915ccbb658a396e4fb"
+        },
+        {
+          "repository": "qnx-ports/aws-c-common",
+          "ref": "qnx-v0.12.4",
+          "commit": "f8abf334260c020f13979202d92d15731325ee23"
+        },
+        {
+          "repository": "awslabs/aws-c-cal",
+          "ref": "main",
+          "commit": "fbea1c3eeee9af9a6fcfc853cbafbc30596ce8d2"
+        },
+        {
+          "repository": "qnx-ports/s2n-tls",
+          "ref": "qnx-v1.5.25",
+          "commit": "76466302298aee279692bee38fd61ffd0128799d"
+        },
+        {
+          "repository": "qnx-ports/aws-c-io",
+          "ref": "qnx-v0.26.1",
+          "commit": "fd881c1f7d14c3593065c71d4d4bc5f1a22e0cc1"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "CMake Error at CMakeLists.txt:13 (message):",
+        "make[1]: *** [../common.mk:81: aws-c-cal_all] Error 1",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "flatbuffers",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/flatbuffers",
+          "ref": "qnx-v25.9.23",
+          "commit": "f5dcfc8813b35d52325511f2f481ff700ec3f678"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libevent",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [],
+      "status": "unsupported",
+      "errors": [
+        "workflow expression not handled: matrix.version.dir",
+        "workflow expression not handled: matrix.version.ref"
+      ]
+    },
+    {
+      "port": "minicom",
+      "mode": "pinned",
+      "kind": "no-source",
+      "sources": [],
+      "status": "failed",
+      "errors": [
+        "make[1]: *** [<QNX SDP>/target/qnx/usr/include/mk/qmake-cfg.mk:59: install] Error 1",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "ros2-humble",
+      "mode": "head",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": "qnx_v1.13.0",
+          "commit": "989d25b8dbeefe942aef4560575c461ec95bec70"
+        },
+        {
+          "repository": "boostorg/boost",
+          "ref": "master",
+          "commit": "7b29ce9925907d4aa7c464f17207b49dd1c02d76"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "error: patch failed: src/tools/qcc.jam:38",
+        "error: src/tools/qcc.jam: patch does not apply"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "ros2-humble",
+      "mode": "pinned",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": "qnx_v1.13.0",
+          "commit": "989d25b8dbeefe942aef4560575c461ec95bec70"
+        },
+        {
+          "repository": "boostorg/boost",
+          "ref": "boost-1.82.0",
+          "commit": "b6928ae5c92e21a04bbe17a558e6e066dbe632f6"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "/home/runner/work/_temp/sweep-work/.sweep-build.sh: line 14: cd: WORKSPACE: No such file or directory"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "aws-crt-cpp",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/epoll",
+          "ref": "main",
+          "commit": "aea458535243e44627b85b915ccbb658a396e4fb"
+        },
+        {
+          "repository": "qnx-ports/aws-crt-cpp",
+          "ref": "qnx-0.30.1",
+          "commit": "de9fccad86b959907103e5f710359d5e559e5e77"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "fontconfig",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "commit": "897b6fcdf9adfa87fe60f420e1b483f0f49af7a3"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libexpat",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libexpat/libexpat",
+          "ref": "master",
+          "commit": "05ebec80fc0c4e65e08234f607dd942c4800268e"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "/home/runner/work/_temp/sweep-work/libexpat/expat/lib/xmlparse.c:163:4: error: #error You do not have support for any sources of high quality entropy enabled. For end user security, that is probably not what you want. Your options include: * Linux >=3.17 + glibc >=2.25 (getrandom): HAVE_GETRANDOM, *",
+        "make[4]: *** [CMakeFiles/expat.dir/build.make:93: CMakeFiles/expat.dir/lib/xmlparse.c.o] Error 1",
+        "make[4]: *** Waiting for unfinished jobs....",
+        "make[3]: *** [CMakeFiles/Makefile2:114: CMakeFiles/expat.dir/all] Error 2",
+        "make[3]: *** Waiting for unfinished jobs...."
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libexpat",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libexpat/libexpat",
+          "ref": "R_2_6_4",
+          "commit": "2691aff4304a6d7e053199c205620136481b9dd1"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "mosquitto",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/mosquitto",
+          "ref": "qnx_v2.0.15",
+          "commit": "35aa903edcceedc2c8010c4c47c7a316a89c9725"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "ros2-jazzy",
+      "mode": "head",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": "qnx_v1.13.0",
+          "commit": "989d25b8dbeefe942aef4560575c461ec95bec70"
+        },
+        {
+          "repository": "boostorg/boost",
+          "ref": "master",
+          "commit": "7b29ce9925907d4aa7c464f17207b49dd1c02d76"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "error: patch failed: src/tools/qcc.jam:38",
+        "error: src/tools/qcc.jam: patch does not apply"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "ros2-jazzy",
+      "mode": "pinned",
+      "kind": "mixed",
+      "sources": [
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": "qnx_v1.13.0",
+          "commit": "989d25b8dbeefe942aef4560575c461ec95bec70"
+        },
+        {
+          "repository": "boostorg/boost",
+          "ref": "boost-1.82.0",
+          "commit": "b6928ae5c92e21a04bbe17a558e6e066dbe632f6"
+        }
+      ],
+      "status": "failed",
+      "errors": [
+        "/home/runner/work/_temp/sweep-work/.sweep-build.sh: line 14: cd: WORKSPACE: No such file or directory"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "azure-iot-sdk-c",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/azure-iot-sdk-c",
+          "ref": "qnx-LTS_08_2024",
+          "commit": "b0b49874ada3387726ccd9e58534f627e0ad141d"
+        }
+      ],
+      "status": "timeout",
+      "errors": [
+        "stopped after 45 minutes"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "foonathan_memory_vendor",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "eProsima/foonathan_memory_vendor",
+          "ref": "master",
+          "commit": "347cb67581e51273a612780eb256a3c134c10bae"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "foonathan_memory_vendor",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "eProsima/foonathan_memory_vendor",
+          "ref": "v1.3.1",
+          "commit": "e91681a25711c1811b2eaf2ba1e6996e0d9ecc84"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libffi",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libffi/libffi",
+          "ref": "master",
+          "commit": "1a4d0e12b9306a7bec3652290b8d81f837c761c1"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libffi",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "libffi/libffi",
+          "ref": "v3.2.1",
+          "commit": "20562ac0427c3578250d04c6e34fb0127d4551cf"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "mpfr",
+      "mode": "pinned",
+      "kind": "no-source",
+      "sources": [],
+      "status": "failed",
+      "errors": [
+        "make[1]: *** [<QNX SDP>/target/qnx/usr/include/mk/qmake-cfg.mk:59: install] Error 1",
+        "make: *** [recurse.mk:122: install] Error 2"
+      ],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "rtl-sdr",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/rtl-sdr",
+          "ref": "qnx_2.0.2",
+          "commit": "795060005979facfedd7332e0354306753c06dce"
+        },
+        {
+          "repository": "qnx-ports/libusb",
+          "ref": "libusb-1.0.23",
+          "commit": "4a7f548b901470bd9bb602feeee02ace96c4f1b4"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "FreeImage",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/FreeImage",
+          "ref": "main",
+          "commit": "3d4e5695ace64cd4638e8c7e16d20491795357a5"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "bash",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/bash",
+          "ref": "qnx-bash-5.2",
+          "commit": "e1c760dfe65a770fb5cc32f8c4c75d52a1b93ee5"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libiconv",
+      "mode": "pinned",
+      "kind": "no-source",
+      "sources": [],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "muslflt",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/muslflt",
+          "ref": "main",
+          "commit": "37ac677512d09b83e26533807d2fb330d4fcabd6"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "ruy",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/ruy",
+          "ref": "master",
+          "commit": "6dd66414dfdbe92d36fc92602bf7b5cf46061046"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "benchmark",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/benchmark",
+          "ref": "qnx_v1.8.3",
+          "commit": "85c35154ee9e8272ec5c83ffe251601acbd4371e"
+        },
+        {
+          "repository": "qnx-ports/googletest",
+          "ref": "qnx_v1.13.0",
+          "commit": "989d25b8dbeefe942aef4560575c461ec95bec70"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "freetype",
+      "mode": "head",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "freetype/freetype",
+          "ref": "master",
+          "commit": "cee8c45a74ccf249caad9d926d0d8f11e283f5c8"
+        },
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "commit": "897b6fcdf9adfa87fe60f420e1b483f0f49af7a3"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "freetype",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "freetype/freetype",
+          "ref": "VER-2-13-3",
+          "commit": "42608f77f20749dd6ddc9e0536788eaad70ea4b5"
+        },
+        {
+          "repository": "mesonbuild/meson",
+          "ref": "1.7.0",
+          "commit": "897b6fcdf9adfa87fe60f420e1b483f0f49af7a3"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "libjson",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "vincenthz/libjson",
+          "ref": "master",
+          "commit": "da08310c7a7b7919205425dfa9469d89accb7aee"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "nanosvg",
+      "mode": "pinned",
+      "kind": "upstream",
+      "sources": [
+        {
+          "repository": "memononen/nanosvg",
+          "ref": "master",
+          "commit": "239e102ec2c691f2902e20ace2ed36ee4a35cfe6"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    },
+    {
+      "port": "s2n-tls",
+      "mode": "pinned",
+      "kind": "fork",
+      "sources": [
+        {
+          "repository": "qnx-ports/s2n-tls",
+          "ref": "qnx-v1.5.25",
+          "commit": "76466302298aee279692bee38fd61ffd0128799d"
+        }
+      ],
+      "status": "built",
+      "errors": [],
+      "build_files": "788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc"
+    }
+  ]
+}
