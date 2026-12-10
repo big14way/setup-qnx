@@ -31,15 +31,23 @@ def summarise(results):
     by_port = {}
     for result in results:
         by_port.setdefault(result["port"], {})[result["mode"]] = result
+    # Comparable: QNX's pinned build passed here, and the head build ran to a verdict of its own.
+    # A head build that timed out, could not be checked out or was moved back by the recipe says
+    # nothing either way, so it is listed separately and left out of the count.
     comparable = {name: modes for name, modes in by_port.items()
-                  if modes.get("pinned", {}).get("status") == "built" and "head" in modes}
-    drifted = {name: modes["head"] for name, modes in comparable.items() if modes["head"]["status"] != "built"}
+                  if modes.get("pinned", {}).get("status") == "built"
+                  and modes.get("head", {}).get("status") in ("built", "failed")}
+    drifted = {name: modes["head"] for name, modes in comparable.items() if modes["head"]["status"] == "failed"}
+    undecided = sorted(name for name, modes in by_port.items()
+                       if modes.get("pinned", {}).get("status") == "built" and "head" in modes
+                       and name not in comparable)
     return {
         "ports": len(by_port),
         "pinned": dict(Counter(m["pinned"]["status"] for m in by_port.values() if "pinned" in m)),
         "head": dict(Counter(m["head"]["status"] for m in by_port.values() if "head" in m)),
         "comparable": len(comparable),
         "drifted": sorted(drifted),
+        "undecided": undecided,
     }, by_port
 
 
@@ -50,11 +58,11 @@ def short(commit):
 def markdown(summary, by_port):
     lines = ["## Upstream sweep", ""]
     if summary["comparable"]:
-        lines.append(f"**{len(summary['drifted'])} of {summary['comparable']}** ports that build at the ref QNX pins "
-                     "no longer build from their upstream default branch.")
+        lines.append(f"**{len(summary['drifted'])} of {summary['comparable']}** builds that pass at the ref QNX pins "
+                     "no longer pass from their upstream default branch.")
     else:
-        lines.append("No port has both a passing pinned build and an upstream-head build in this sweep yet.")
-    lines += ["", f"Ports in this sweep: {summary['ports']}.", "",
+        lines.append("No build has both a passing pinned run and an upstream-head run in this sweep yet.")
+    lines += ["", f"Builds in this sweep: {summary['ports']} (one per build job in QNX's port workflows).", "",
               "| Build | " + " | ".join(sorted(set(summary["pinned"]) | set(summary["head"]))) + " |",
               "|---|" + "---|" * len(set(summary["pinned"]) | set(summary["head"]))]
     statuses = sorted(set(summary["pinned"]) | set(summary["head"]))
@@ -67,8 +75,15 @@ def markdown(summary, by_port):
             head = by_port[name]["head"]
             moved = [s for s in head["sources"] if not s["repository"].startswith("qnx-ports/")]
             where = ", ".join(f"{s['repository']}@{short(s['commit'])}" for s in moved) or "-"
-            error = (head["errors"][0] if head["errors"] else head["status"]).replace("|", "\\|")
+            error = (head["errors"][0] if head["errors"] else head["status"]).replace("|", "\\|")[:160]
             lines.append(f"| {name} | {where} | `{error}` |")
+    if summary.get("undecided"):
+        lines += ["", "### Builds at QNX's pinned ref, no verdict at upstream head", "",
+                  "| Port | Head status | Detail |", "|---|---|---|"]
+        for name in summary["undecided"]:
+            head = by_port[name]["head"]
+            detail = (head["errors"][0] if head["errors"] else "").replace("|", "\\|")
+            lines.append(f"| {name} | {head['status']} | `{detail}` |")
     other = sorted(name for name, modes in by_port.items()
                    if modes.get("pinned", {}).get("status") not in (None, "built"))
     if other:

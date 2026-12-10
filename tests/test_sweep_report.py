@@ -35,13 +35,13 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(summary["comparable"], 2)
         self.assertEqual(summary["drifted"], ["a"])
         text = report.markdown(summary, by_port)
-        self.assertIn("**1 of 2** ports", text)
+        self.assertIn("**1 of 2** builds", text)
         self.assertIn("madler/zlib@0123456789", text)
         self.assertIn("| c | failed |", text)
 
     def test_empty_sweep_makes_no_claim(self):
         summary, by_port = report.summarise([])
-        self.assertIn("No port has both", report.markdown(summary, by_port))
+        self.assertIn("No build has both", report.markdown(summary, by_port))
 
     def test_load_ignores_other_json(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -51,6 +51,17 @@ class ReportTests(unittest.TestCase):
             (path / "other.json").write_text("[1, 2]")
             (path / "broken.json").write_text("{")
             self.assertEqual(len(report.load(directory)), 1)
+
+
+    def test_a_head_build_without_a_verdict_is_not_counted(self):
+        results = [
+            result("a", "pinned", "built"), result("a", "head", "failed", ["x.c:1:1: error: boom"]),
+            result("t", "pinned", "built"), result("t", "head", "timeout", ["stopped after 45 minutes"]),
+            result("r", "pinned", "built"), result("r", "head", "recipe-pins-commit", ["up/r: the recipe moved it"]),
+        ]
+        summary, by_port = report.summarise(results)
+        self.assertEqual((summary["comparable"], summary["drifted"], summary["undecided"]), (1, ["a"], ["r", "t"]))
+        self.assertIn("| t | timeout |", report.markdown(summary, by_port))
 
 
 class SelectTests(unittest.TestCase):
@@ -63,7 +74,8 @@ class SelectTests(unittest.TestCase):
 
     def test_shards_cover_every_port_once(self):
         seen = [pair for shard in range(3) for pair in select_ports.pairs(self.PORTS, shard, 3)]
-        self.assertEqual(sorted(seen), [("a", "head"), ("a", "pinned"), ("b", "pinned"), ("d", "head"), ("d", "pinned")])
+        self.assertEqual(sorted(seen), [("a", "head"), ("a", "pinned"), ("b", "pinned"), ("c", "pinned"),
+                                        ("d", "head"), ("d", "pinned")])
 
     def test_only(self):
         self.assertEqual(select_ports.pairs(self.PORTS, 0, 3, only=("b",)), [("b", "pinned")])

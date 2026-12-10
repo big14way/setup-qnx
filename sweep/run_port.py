@@ -18,12 +18,15 @@ import argparse
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
 import time
 from pathlib import Path
 
-BUILD_FILES_URL = "https://github.com/qnx-ports/build-files.git"
+# Where repositories are cloned from. The tests point this at local repositories.
+SOURCE_BASE = os.environ.get("SWEEP_SOURCE_BASE", "https://github.com/")
+BUILD_FILES_URL = SOURCE_BASE + "qnx-ports/build-files.git"
 EXPRESSION = re.compile(r"\$\{\{\s*(.*?)\s*\}\}")
 ERROR_LINE = re.compile(
     r"^(?P<where>[^\s:][^:\n]*):(?P<line>\d+)(?::\d+)?: (?:fatal )?error: (?P<what>.*)$")
@@ -34,7 +37,15 @@ OTHER_ERRORS = (
     re.compile(r"^ninja: build stopped: .*$"),
     re.compile(r"^(?:configure|meson\.build:\d+:\d+): (?:error|ERROR): .*$"),
     re.compile(r"^ERROR: .*$"),
+    re.compile(r"^error: .*$"),                       # git apply, rustc and others
+    re.compile(r"^fatal: .*$"),                       # git
+    re.compile(r"^patch: \*\*\*\* .*$"),
+    re.compile(r"^\d+ out of \d+ hunks? FAILED.*$"),
+    re.compile(r"^.*: command not found$"),
+    re.compile(r"^.*: No such file or directory$"),
 )
+NEEDS_HISTORY = re.compile(r"\bgit\s+(?:-C\s+\S+\s+)?(?:checkout|reset|describe|cherry-pick|merge|revert)\b")
+NOT_PUBLIC = re.compile(r"could not read Username|Repository not found|Authentication failed", re.I)
 MAX_ERRORS = 5
 
 
@@ -76,27 +87,52 @@ def first_errors(log, sdp_dirs=()):
     return [entry[:300] for entry in found]
 
 
+def last_line(log, sdp_dirs=()):
+    """The last line a failed build printed, for logs with no recognisable error line."""
+    for raw in reversed(log.splitlines()):
+        line = raw.strip()
+        if not line:
+            continue
+        if ERROR_LINE.match(line) and any(line.startswith(d) for d in sdp_dirs if d):
+            return "(the last line is a message inside the SDP, text withheld)"
+        for directory in sdp_dirs:
+            if directory:
+                line = line.replace(directory, "<QNX SDP>")
+        return line[:300]
+    return ""
+
+
 def git(*args, cwd=None):
-    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+    # No prompt for a password: a repository that is not public fails at once instead of waiting.
+    environment = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, env=environment,
+                          stdin=subprocess.DEVNULL)
 
 
-def checkout(source, mode, work):
-    """Clone one source. Returns (ref used, commit, error)."""
-    url = f"https://github.com/{source['repository']}.git"
+def checkout(source, mode, work, history=False):
+    """Clone one source. Returns (ref used, commit, error).
+
+    history=True fetches every commit (without file contents until they are needed), for recipes
+    that move to another commit themselves.
+    """
+    url = f"{SOURCE_BASE}{source['repository']}.git"
     dest = work / source["path"]
     is_fork = source["repository"].startswith("qnx-ports/")
     ref = source["ref"] if (mode == "pinned" or is_fork) else None
-    args = ["clone", "--quiet", "--depth", "1"]
+    depth = ["--filter=blob:none"] if history else ["--depth", "1"]
+    args = ["clone", "--quiet", *depth]
     if source.get("submodules"):
         args += ["--recurse-submodules", "--shallow-submodules"]
     if ref:
         args += ["--branch", ref]
     done = git(*args, url, str(dest))
-    if done.returncode != 0 and ref:
+    if done.returncode != 0 and ref and not NOT_PUBLIC.search(done.stderr):
         # The ref may be a commit rather than a branch or tag.
-        done = git("clone", "--quiet", url, str(dest))
+        done = git("clone", "--quiet", "--filter=blob:none", url, str(dest))
         if done.returncode == 0:
             done = git("checkout", "--quiet", ref, cwd=dest)
+            if done.returncode == 0 and source.get("submodules"):
+                done = git("submodule", "update", "--init", "--recursive", "--depth", "1", cwd=dest)
     if done.returncode != 0:
         return ref, None, (done.stderr.strip().splitlines() or ["clone failed"])[-1][:200]
     commit = git("rev-parse", "HEAD", cwd=dest).stdout.strip()
@@ -113,6 +149,8 @@ def main(argv=None):
     parser.add_argument("--out")
     parser.add_argument("--timeout", type=int, default=60)
     parser.add_argument("--dry-run", action="store_true", help="print the script that would run")
+    parser.add_argument("--show-tail", type=int, default=0, metavar="LINES",
+                        help="on failure, print this many last lines of the build output")
     args = parser.parse_args(argv)
 
     ports = {p["name"]: p for p in json.loads(Path(args.ports).read_text())["ports"]}
@@ -143,6 +181,8 @@ def main(argv=None):
             print("  " + line)
         return 0
 
+    for source in port["sources"]:
+        unsupported += EXPRESSION.findall(source["ref"] or "")
     if unsupported:
         return finish("unsupported", [f"workflow expression not handled: {u}" for u in unsupported[:MAX_ERRORS]])
 
@@ -154,11 +194,14 @@ def main(argv=None):
             return finish("setup-error", ["could not clone qnx-ports/build-files"])
     result["build_files"] = git("rev-parse", "HEAD", cwd=work / "build-files").stdout.strip()
 
+    history = bool(NEEDS_HISTORY.search(script))
     for source in port["sources"]:
-        ref, commit, error = checkout(source, args.mode, work)
-        result["sources"].append({"repository": source["repository"], "ref": ref, "commit": commit})
+        ref, commit, error = checkout(source, args.mode, work, history)
+        result["sources"].append({"repository": source["repository"], "ref": ref, "commit": commit,
+                                  "path": source["path"]})
         if error:
-            return finish("checkout-failed", [f"{source['repository']}: {error}"])
+            status = "source-not-public" if NOT_PUBLIC.search(error) else "checkout-failed"
+            return finish(status, [f"{source['repository']}: {error}"])
 
     script_path = work / ".sweep-build.sh"
     script_path.write_text(script)
@@ -166,12 +209,26 @@ def main(argv=None):
     started = time.time()
     with open(log_path, "w") as log:
         try:
-            done = subprocess.run(["bash", str(script_path)], cwd=work, stdout=log, stderr=subprocess.STDOUT,
-                                  timeout=args.timeout * 60)
-            code = done.returncode
+            # Its own process group, so a build stopped at the time limit takes its children with it.
+            process = subprocess.Popen(["bash", str(script_path)], cwd=work, stdout=log, stderr=subprocess.STDOUT,
+                                       stdin=subprocess.DEVNULL, start_new_session=True)
+            code = process.wait(timeout=args.timeout * 60)
         except subprocess.TimeoutExpired:
+            os.killpg(process.pid, signal.SIGKILL)
+            process.wait()
             code = None
     result["seconds"] = round(time.time() - started)
+
+    # A recipe that moves a source to a commit of its own choosing does not build upstream's head,
+    # whatever was checked out for it.
+    moved = []
+    for source in result["sources"]:
+        now = git("rev-parse", "HEAD", cwd=work / source.pop("path")).stdout.strip()
+        if now and source["commit"] and now != source["commit"]:
+            moved.append(f"{source['repository']}: the recipe moved it to {now[:10]}")
+            source["built_commit"] = now
+    if args.mode == "head" and moved and code is not None:
+        return finish("recipe-pins-commit", moved)
 
     if code == 0:
         return finish("built")
@@ -180,7 +237,18 @@ def main(argv=None):
                                    os.environ.get("QNX_HOST"))))
     if code is None:
         return finish("timeout", [f"stopped after {args.timeout} minutes"])
-    return finish("failed", first_errors(text, sdp_dirs) or [f"build exited with status {code}; no error line recognised"])
+    errors = first_errors(text, sdp_dirs)
+    if not errors:
+        errors = [f"build exited with status {code}; its last line: {last_line(text, sdp_dirs) or '(no output)'}"]
+    if args.show_tail:
+        # For reading in the job log. Goes through the same filter as the action's build step.
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+        import filter_build
+        tail = text.splitlines(keepends=True)[-args.show_tail:]
+        print(f"--- last lines of the build output of {port['name']} [{args.mode}] ---")
+        sys.stdout.writelines(filter_build.filtered(tail, sdp_dirs))
+        print("---")
+    return finish("failed", errors)
 
 
 if __name__ == "__main__":

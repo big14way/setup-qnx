@@ -1,15 +1,17 @@
 {
-  "generated_from": "https://github.com/qnx-ports/build-files/tree/835748fdef1cf9cb2cc00e4103d68c187140ba3c",
+  "generated_from": "https://github.com/qnx-ports/build-files/tree/788a1aaf72d07ca65610f0aa5ebd4bdb22f0c6fc",
   "counts": {
-    "fork": 77,
-    "upstream": 35,
+    "fork": 80,
+    "upstream": 40,
     "mixed": 19,
     "no-source": 10
   },
+  "workflows": 141,
   "ports": [
     {
       "name": "CANdb",
       "workflow": "CANdb.yml",
+      "job": "build",
       "port_dir": "CANdb",
       "kind": "fork",
       "sources": [
@@ -27,6 +29,7 @@
     {
       "name": "Catch2",
       "workflow": "Catch2.yml",
+      "job": "build",
       "port_dir": "Catch2",
       "kind": "fork",
       "sources": [
@@ -44,6 +47,7 @@
     {
       "name": "ComputeLibrary",
       "workflow": "ComputeLibrary.yml",
+      "job": "build",
       "port_dir": "ComputeLibrary",
       "kind": "fork",
       "sources": [
@@ -61,6 +65,7 @@
     {
       "name": "Fast-CDR",
       "workflow": "Fast-CDR.yml",
+      "job": "build",
       "port_dir": "Fast-CDR",
       "kind": "upstream",
       "sources": [
@@ -78,6 +83,7 @@
     {
       "name": "Fast-DDS",
       "workflow": "Fast-DDS.yml",
+      "job": "build",
       "port_dir": "asio",
       "kind": "mixed",
       "sources": [
@@ -119,6 +125,7 @@
     {
       "name": "FreeImage",
       "workflow": "FreeImage.yml",
+      "job": "build",
       "port_dir": "FreeImage",
       "kind": "fork",
       "sources": [
@@ -136,6 +143,7 @@
     {
       "name": "METIS",
       "workflow": "METIS.yml",
+      "job": "build",
       "port_dir": "METIS",
       "kind": "mixed",
       "sources": [
@@ -159,6 +167,7 @@
     {
       "name": "OpenBLAS",
       "workflow": "OpenBLAS.yml",
+      "job": "build",
       "port_dir": "OpenBLAS",
       "kind": "fork",
       "sources": [
@@ -176,6 +185,7 @@
     {
       "name": "RetroArch",
       "workflow": "RetroArch.yml",
+      "job": "build",
       "port_dir": "RetroPie",
       "kind": "fork",
       "sources": [
@@ -193,6 +203,7 @@
     {
       "name": "SDL",
       "workflow": "SDL.yml",
+      "job": "build_205",
       "port_dir": "SDL",
       "kind": "fork",
       "sources": [
@@ -210,6 +221,7 @@
     {
       "name": "SDL_ttf",
       "workflow": "SDL_ttf.yml",
+      "job": "build_205",
       "port_dir": "SDL",
       "kind": "mixed",
       "sources": [
@@ -245,6 +257,7 @@
     {
       "name": "SuiteSparse",
       "workflow": "SuiteSparse.yml",
+      "job": "build",
       "port_dir": "METIS",
       "kind": "mixed",
       "sources": [
@@ -286,6 +299,7 @@
     {
       "name": "XNNPACK",
       "workflow": "XNNPACK.yml",
+      "job": "build",
       "port_dir": "XNNPACK",
       "kind": "fork",
       "sources": [
@@ -303,6 +317,7 @@
     {
       "name": "abseil-cpp",
       "workflow": "abseil-cpp.yml",
+      "job": "build",
       "port_dir": "muslflt",
       "kind": "fork",
       "sources": [
@@ -344,6 +359,7 @@
     {
       "name": "amqp-cpp",
       "workflow": "amqp-cpp.yml",
+      "job": "build",
       "port_dir": "libev",
       "kind": "fork",
       "sources": [
@@ -375,6 +391,7 @@
     {
       "name": "asio",
       "workflow": "asio.yml",
+      "job": "build",
       "port_dir": "asio",
       "kind": "fork",
       "sources": [
@@ -392,6 +409,7 @@
     {
       "name": "aws-c-cal",
       "workflow": "aws-c-cal.yml",
+      "job": "build",
       "port_dir": "aws-c-common",
       "kind": "mixed",
       "sources": [
@@ -415,6 +433,7 @@
     {
       "name": "aws-c-common",
       "workflow": "aws-c-common.yml",
+      "job": "build",
       "port_dir": "aws-c-common",
       "kind": "fork",
       "sources": [
@@ -432,6 +451,7 @@
     {
       "name": "aws-c-io",
       "workflow": "aws-c-io.yml",
+      "job": "build",
       "port_dir": "epoll",
       "kind": "mixed",
       "sources": [
@@ -473,6 +493,7 @@
     {
       "name": "aws-crt-cpp",
       "workflow": "aws-crt-cpp.yml",
+      "job": "build",
       "port_dir": "epoll",
       "kind": "fork",
       "sources": [
@@ -496,6 +517,7 @@
     {
       "name": "azure-iot-sdk-c",
       "workflow": "azure-iot-sdk-c.yml",
+      "job": "build",
       "port_dir": "azure-iot-sdk-c",
       "kind": "fork",
       "sources": [
@@ -513,6 +535,7 @@
     {
       "name": "bash",
       "workflow": "bash.yml",
+      "job": "build",
       "port_dir": "bash",
       "kind": "fork",
       "sources": [
@@ -530,6 +553,7 @@
     {
       "name": "benchmark",
       "workflow": "benchmark.yml",
+      "job": "build",
       "port_dir": "googletest",
       "kind": "fork",
       "sources": [
@@ -553,6 +577,7 @@
     {
       "name": "boost",
       "workflow": "boost.yml",
+      "job": "build",
       "port_dir": "boost",
       "kind": "upstream",
       "sources": [
@@ -570,6 +595,7 @@
     {
       "name": "brotli",
       "workflow": "brotli.yml",
+      "job": "build",
       "port_dir": "brotli",
       "kind": "fork",
       "sources": [
@@ -587,6 +613,7 @@
     {
       "name": "bzip2",
       "workflow": "bzip2.yml",
+      "job": "build",
       "port_dir": "bzip2",
       "kind": "upstream",
       "sources": [
@@ -604,6 +631,7 @@
     {
       "name": "c-ares",
       "workflow": "c-ares.yml",
+      "job": "build",
       "port_dir": "googletest",
       "kind": "fork",
       "sources": [
@@ -627,6 +655,7 @@
     {
       "name": "cJSON",
       "workflow": "cJSON.yml",
+      "job": "build",
       "port_dir": "cJSON",
       "kind": "fork",
       "sources": [
@@ -644,6 +673,7 @@
     {
       "name": "cairo",
       "workflow": "cairo.yml",
+      "job": "build",
       "port_dir": "cairo",
       "kind": "upstream",
       "sources": [
@@ -661,6 +691,7 @@
     {
       "name": "capnproto",
       "workflow": "capnproto.yml",
+      "job": "build",
       "port_dir": "muslflt",
       "kind": "fork",
       "sources": [
@@ -684,6 +715,7 @@
     {
       "name": "ceres-solver",
       "workflow": "ceres-solver.yml",
+      "job": "build",
       "port_dir": "muslflt",
       "kind": "mixed",
       "sources": [
@@ -713,6 +745,7 @@
     {
       "name": "check",
       "workflow": "check.yml",
+      "job": "build",
       "port_dir": "check",
       "kind": "fork",
       "sources": [
@@ -730,6 +763,7 @@
     {
       "name": "chrony",
       "workflow": "chrony.yml",
+      "job": "build",
       "port_dir": "gmp",
       "kind": "mixed",
       "sources": [
@@ -756,6 +790,7 @@
     {
       "name": "clapack",
       "workflow": "clapack.yml",
+      "job": "build",
       "port_dir": "clapack",
       "kind": "fork",
       "sources": [
@@ -773,6 +808,7 @@
     {
       "name": "cpuinfo",
       "workflow": "cpuinfo.yml",
+      "job": "build",
       "port_dir": "cpuinfo",
       "kind": "fork",
       "sources": [
@@ -790,6 +826,7 @@
     {
       "name": "csmith",
       "workflow": "csmith.yml",
+      "job": "build",
       "port_dir": "csmith",
       "kind": "fork",
       "sources": [
@@ -807,6 +844,7 @@
     {
       "name": "cunit",
       "workflow": "cunit.yml",
+      "job": "build",
       "port_dir": "cunit",
       "kind": "upstream",
       "sources": [
@@ -824,6 +862,7 @@
     {
       "name": "dlt-daemon",
       "workflow": "dlt-daemon.yml",
+      "job": "build",
       "port_dir": "dlt-daemon",
       "kind": "fork",
       "sources": [
@@ -841,6 +880,7 @@
     {
       "name": "dnsmasq",
       "workflow": "dnsmasq.yml",
+      "job": "build",
       "port_dir": "dnsmasq",
       "kind": "fork",
       "sources": [
@@ -858,6 +898,7 @@
     {
       "name": "dump1090",
       "workflow": "dump1090.yml",
+      "job": "build",
       "port_dir": "libusb",
       "kind": "fork",
       "sources": [
@@ -887,6 +928,7 @@
     {
       "name": "eigen",
       "workflow": "eigen.yml",
+      "job": "build",
       "port_dir": "muslflt",
       "kind": "fork",
       "sources": [
@@ -910,6 +952,7 @@
     {
       "name": "epoll",
       "workflow": "epoll.yml",
+      "job": "build",
       "port_dir": "epoll",
       "kind": "fork",
       "sources": [
@@ -927,6 +970,7 @@
     {
       "name": "farmhash",
       "workflow": "farmhash.yml",
+      "job": "build",
       "port_dir": "tinyxml2",
       "kind": "fork",
       "sources": [
@@ -944,6 +988,7 @@
     {
       "name": "flatbuffers",
       "workflow": "flatbuffers.yml",
+      "job": "build",
       "port_dir": "flatbuffers",
       "kind": "fork",
       "sources": [
@@ -961,6 +1006,7 @@
     {
       "name": "fontconfig",
       "workflow": "fontconfig.yml",
+      "job": "build",
       "port_dir": "fontconfig",
       "kind": "upstream",
       "sources": [
@@ -978,6 +1024,7 @@
     {
       "name": "foonathan_memory_vendor",
       "workflow": "foonathan_memory_vendor.yml",
+      "job": "build",
       "port_dir": "foonathan_memory_vendor",
       "kind": "upstream",
       "sources": [
@@ -995,6 +1042,7 @@
     {
       "name": "freetype",
       "workflow": "freetype.yml",
+      "job": "build",
       "port_dir": "freetype",
       "kind": "upstream",
       "sources": [
@@ -1018,6 +1066,7 @@
     {
       "name": "fribidi",
       "workflow": "fribidi.yml",
+      "job": "build",
       "port_dir": "fribidi",
       "kind": "mixed",
       "sources": [
@@ -1041,6 +1090,7 @@
     {
       "name": "gdk-pixbuf",
       "workflow": "gdk-pixbuf.yml",
+      "job": "build",
       "port_dir": "gdk-pixbuf",
       "kind": "upstream",
       "sources": [
@@ -1064,6 +1114,7 @@
     {
       "name": "gettext-runtime",
       "workflow": "gettext-runtime.yml",
+      "job": "build",
       "port_dir": "gettext-runtime",
       "kind": "no-source",
       "sources": [],
@@ -1074,6 +1125,7 @@
     {
       "name": "gflags",
       "workflow": "gflags.yml",
+      "job": "build",
       "port_dir": "gflags",
       "kind": "upstream",
       "sources": [
@@ -1091,15 +1143,10 @@
     {
       "name": "glib",
       "workflow": "glib.yml",
+      "job": "build-glib-main",
       "port_dir": "glib",
-      "kind": "mixed",
+      "kind": "upstream",
       "sources": [
-        {
-          "repository": "qnx-ports/glib",
-          "ref": "qnx-2.82.2",
-          "path": "glib",
-          "submodules": false
-        },
         {
           "repository": "GNOME/glib",
           "ref": "2.84.3",
@@ -1120,6 +1167,7 @@
     {
       "name": "glog",
       "workflow": "glog.yml",
+      "job": "build",
       "port_dir": "googletest",
       "kind": "fork",
       "sources": [
@@ -1149,6 +1197,7 @@
     {
       "name": "gmp",
       "workflow": "gmp.yml",
+      "job": "build",
       "port_dir": "gmp",
       "kind": "no-source",
       "sources": [],
@@ -1159,6 +1208,7 @@
     {
       "name": "gnutls",
       "workflow": "gnutls.yml",
+      "job": "build",
       "port_dir": "gmp",
       "kind": "mixed",
       "sources": [
@@ -1184,6 +1234,7 @@
     {
       "name": "googletest",
       "workflow": "googletest.yml",
+      "job": "build",
       "port_dir": "googletest",
       "kind": "fork",
       "sources": [
@@ -1213,6 +1264,7 @@
     {
       "name": "graphene",
       "workflow": "graphene.yml",
+      "job": "build",
       "port_dir": "graphene",
       "kind": "mixed",
       "sources": [
@@ -1236,6 +1288,7 @@
     {
       "name": "graphite",
       "workflow": "graphite.yml",
+      "job": "build",
       "port_dir": "graphite",
       "kind": "upstream",
       "sources": [
@@ -1251,8 +1304,9 @@
       ]
     },
     {
-      "name": "grpc",
+      "name": "grpc.build-aarch64le",
       "workflow": "grpc.yml",
+      "job": "build-aarch64le",
       "port_dir": "muslflt",
       "kind": "fork",
       "sources": [
@@ -1285,31 +1339,19 @@
           "ref": null,
           "path": "grpc",
           "submodules": false
-        },
-        {
-          "repository": "qnx-ports/muslflt",
-          "ref": null,
-          "path": "muslflt",
-          "submodules": false
-        },
-        {
-          "repository": "qnx-ports/googletest",
-          "ref": null,
-          "path": "googletest",
-          "submodules": false
-        },
-        {
-          "repository": "qnx-ports/abseil-cpp",
-          "ref": null,
-          "path": "abseil-cpp",
-          "submodules": false
-        },
-        {
-          "repository": "qnx-ports/grpc",
-          "ref": null,
-          "path": "grpc",
-          "submodules": false
-        },
+        }
+      ],
+      "commands": [
+        "if [[ ${{ matrix.qnx_env }} == 800 ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse \n  source ~/qnx/710/qnxsdp-env.sh\nfi\nWORKSPACE=$PWD\nCPULIST=aarch64 QNX_PROJECT_ROOT=\"$(pwd)/muslflt\" make -C build-files/ports/muslflt/ install\nCPULIST=aarch64 BUILD_TESTING=\"OFF\" QNX_PROJECT_ROOT=\"$(pwd)/googletest\" make -C build-files/ports/googletest/ install\nCPULIST=aarch64 QNX_SEVEN_COMPAT=\"true\" QNX_PROJECT_ROOT=\"$(pwd)/abseil-cpp\" make -C build-files/ports/abseil-cpp/ install\ncd grpc\ngit submodule update --init\ncd third_party/googletest\ngit remote add qnx https://github.com/qnx-ports/googletest.git\ngit fetch --all\ngit switch qnx_v1.13.0 \ngit pull\ncd $WORKSPACE/grpc/third_party/protobuf\ngit remote add qnx https://github.com/qnx-ports/protobuf.git\ngit fetch --all\ngit switch qnx-v27.2\ngit pull\ngit submodule update --init\ncd $WORKSPACE\nCONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/host install\nCPULIST=aarch64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/default install\nCPULIST=aarch64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/io_sock install\nCPULIST=aarch64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" make -C build-files/ports/grpc/examples-default install\nCPULIST=aarch64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" make -C build-files/ports/grpc/examples-io_sock install"
+      ]
+    },
+    {
+      "name": "grpc.build-x86_64o",
+      "workflow": "grpc.yml",
+      "job": "build-x86_64o",
+      "port_dir": "muslflt",
+      "kind": "fork",
+      "sources": [
         {
           "repository": "qnx-ports/muslflt",
           "ref": null,
@@ -1336,14 +1378,13 @@
         }
       ],
       "commands": [
-        "if [[ ${{ matrix.qnx_env }} == 800 ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse \n  source ~/qnx/710/qnxsdp-env.sh\nfi\nWORKSPACE=$PWD\nCPULIST=aarch64 QNX_PROJECT_ROOT=\"$(pwd)/muslflt\" make -C build-files/ports/muslflt/ install\nCPULIST=aarch64 BUILD_TESTING=\"OFF\" QNX_PROJECT_ROOT=\"$(pwd)/googletest\" make -C build-files/ports/googletest/ install\nCPULIST=aarch64 QNX_SEVEN_COMPAT=\"true\" QNX_PROJECT_ROOT=\"$(pwd)/abseil-cpp\" make -C build-files/ports/abseil-cpp/ install\ncd grpc\ngit submodule update --init\ncd third_party/googletest\ngit remote add qnx https://github.com/qnx-ports/googletest.git\ngit fetch --all\ngit switch qnx_v1.13.0 \ngit pull\ncd $WORKSPACE/grpc/third_party/protobuf\ngit remote add qnx https://github.com/qnx-ports/protobuf.git\ngit fetch --all\ngit switch qnx-v27.2\ngit pull\ngit submodule update --init\ncd $WORKSPACE\nCONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/host install\nCPULIST=aarch64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/default install\nCPULIST=aarch64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/io_sock install\nCPULIST=aarch64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" make -C build-files/ports/grpc/examples-default install\nCPULIST=aarch64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" make -C build-files/ports/grpc/examples-io_sock install",
-        "if [[ ${{ matrix.qnx_env }} == 800 ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse \n  source ~/qnx/710/qnxsdp-env.sh\nfi\nWORKSPACE=$PWD\nCPULIST=x86_64 QNX_PROJECT_ROOT=\"$(pwd)/muslflt\" make -C build-files/ports/muslflt/ install\nCPULIST=x86_64 BUILD_TESTING=\"OFF\" QNX_PROJECT_ROOT=\"$(pwd)/googletest\" make -C build-files/ports/googletest/ install\nCPULIST=x86_64 QNX_SEVEN_COMPAT=\"true\" QNX_PROJECT_ROOT=\"$(pwd)/abseil-cpp\" make -C build-files/ports/abseil-cpp/ install\ncd grpc\ngit submodule update --init\ncd third_party/googletest\ngit remote add qnx https://github.com/qnx-ports/googletest.git\ngit fetch --all\ngit switch qnx_v1.13.0 \ngit pull\ncd $WORKSPACE/grpc/third_party/protobuf\ngit remote add qnx https://github.com/qnx-ports/protobuf.git\ngit fetch --all\ngit switch qnx-v27.2\ngit pull\ngit submodule update --init\ncd $WORKSPACE\nCONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/host install\nCPULIST=x86_64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/default install\nCPULIST=x86_64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/io_sock install\nCPULIST=x86_64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" make -C build-files/ports/grpc/examples-default install\nCPULIST=x86_64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" make -C build-files/ports/grpc/examples-io_sock install",
-        "source ~/qnx/710/qnxsdp-env.sh\nWORKSPACE=$PWD\nCPULIST=arm QNX_PROJECT_ROOT=\"$(pwd)/muslflt\" make -C build-files/ports/muslflt/ install\nCPULIST=arm BUILD_TESTING=\"OFF\" QNX_PROJECT_ROOT=\"$(pwd)/googletest\" make -C build-files/ports/googletest/ install\nCPULIST=arm QNX_SEVEN_COMPAT=\"true\" QNX_PROJECT_ROOT=\"$(pwd)/abseil-cpp\" make -C build-files/ports/abseil-cpp/ install\ncd grpc\ngit submodule update --init\ncd third_party/googletest\ngit remote add qnx https://github.com/qnx-ports/googletest.git\ngit fetch --all\ngit switch qnx_v1.13.0 \ngit pull\ncd $WORKSPACE/grpc/third_party/protobuf\ngit remote add qnx https://github.com/qnx-ports/protobuf.git\ngit fetch --all\ngit switch qnx-v27.2\ngit pull\ngit submodule update --init\ncd $WORKSPACE\nCONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/host install\nCPULIST=arm CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/default install\nCPULIST=arm CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/io_sock install\nCPULIST=arm CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" make -C build-files/ports/grpc/examples-default install\nCPULIST=arm CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" make -C build-files/ports/grpc/examples-io_sock install"
+        "if [[ ${{ matrix.qnx_env }} == 800 ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse \n  source ~/qnx/710/qnxsdp-env.sh\nfi\nWORKSPACE=$PWD\nCPULIST=x86_64 QNX_PROJECT_ROOT=\"$(pwd)/muslflt\" make -C build-files/ports/muslflt/ install\nCPULIST=x86_64 BUILD_TESTING=\"OFF\" QNX_PROJECT_ROOT=\"$(pwd)/googletest\" make -C build-files/ports/googletest/ install\nCPULIST=x86_64 QNX_SEVEN_COMPAT=\"true\" QNX_PROJECT_ROOT=\"$(pwd)/abseil-cpp\" make -C build-files/ports/abseil-cpp/ install\ncd grpc\ngit submodule update --init\ncd third_party/googletest\ngit remote add qnx https://github.com/qnx-ports/googletest.git\ngit fetch --all\ngit switch qnx_v1.13.0 \ngit pull\ncd $WORKSPACE/grpc/third_party/protobuf\ngit remote add qnx https://github.com/qnx-ports/protobuf.git\ngit fetch --all\ngit switch qnx-v27.2\ngit pull\ngit submodule update --init\ncd $WORKSPACE\nCONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/host install\nCPULIST=x86_64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/default install\nCPULIST=x86_64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" QNX_PROJECT_ROOT=\"$(pwd)/grpc\" make -C build-files/ports/grpc/io_sock install\nCPULIST=x86_64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" make -C build-files/ports/grpc/examples-default install\nCPULIST=x86_64 CONFIG_CMAKE_ARGS=\"-G Ninja\" GENERATOR_ARGS=\"-j$(nproc) --verbose\" make -C build-files/ports/grpc/examples-io_sock install"
       ]
     },
     {
       "name": "gtk",
       "workflow": "gtk.yml",
+      "job": "build",
       "port_dir": "gtk",
       "kind": "mixed",
       "sources": [
@@ -1365,8 +1406,9 @@
       ]
     },
     {
-      "name": "gtsam",
+      "name": "gtsam.build-4_1_1",
       "workflow": "gtsam.yml",
+      "job": "build-4_1_1",
       "port_dir": "boost",
       "kind": "mixed",
       "sources": [
@@ -1381,7 +1423,19 @@
           "ref": null,
           "path": "gtsam",
           "submodules": false
-        },
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nWORKSPACE=$PWD\ncd boost/tools/build\ngit apply $WORKSPACE/build-files/ports/boost/tools_qnx.patch\ncd $WORKSPACE\nPREFIX=\"/usr/local\" QNX_PROJECT_ROOT=\"$(pwd)/boost\" make -C build-files/ports/boost install -j$(nproc)\nPREFIX=\"/usr/local\" QNX_PROJECT_ROOT=\"$(pwd)/gtsam\" INSTALL_TESTS=\"false\" make -C build-files/ports/gtsam install -j$(nproc)"
+      ]
+    },
+    {
+      "name": "gtsam.build-4_3a0develop",
+      "workflow": "gtsam.yml",
+      "job": "build-4_3a0develop",
+      "port_dir": "boost",
+      "kind": "mixed",
+      "sources": [
         {
           "repository": "boostorg/boost",
           "ref": "boost-1.82.0",
@@ -1393,7 +1447,19 @@
           "ref": "qnx_4.3a0",
           "path": "gtsam",
           "submodules": false
-        },
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nWORKSPACE=$PWD\ncd boost/tools/build\ngit apply $WORKSPACE/build-files/ports/boost/tools_qnx.patch\ncd $WORKSPACE\nPREFIX=\"/usr/local\" QNX_PROJECT_ROOT=\"$(pwd)/boost\" make -C build-files/ports/boost install -j$(nproc)\nPREFIX=\"/usr/local\" QNX_PROJECT_ROOT=\"$(pwd)/gtsam\" INSTALL_TESTS=\"false\" make -C build-files/ports/gtsam install -j$(nproc)"
+      ]
+    },
+    {
+      "name": "gtsam.build-upstream",
+      "workflow": "gtsam.yml",
+      "job": "build-upstream",
+      "port_dir": "boost",
+      "kind": "upstream",
+      "sources": [
         {
           "repository": "boostorg/boost",
           "ref": "boost-1.82.0",
@@ -1408,14 +1474,13 @@
         }
       ],
       "commands": [
-        "source ~/qnx/800/qnxsdp-env.sh\nWORKSPACE=$PWD\ncd boost/tools/build\ngit apply $WORKSPACE/build-files/ports/boost/tools_qnx.patch\ncd $WORKSPACE\nPREFIX=\"/usr/local\" QNX_PROJECT_ROOT=\"$(pwd)/boost\" make -C build-files/ports/boost install -j$(nproc)\nPREFIX=\"/usr/local\" QNX_PROJECT_ROOT=\"$(pwd)/gtsam\" INSTALL_TESTS=\"false\" make -C build-files/ports/gtsam install -j$(nproc)",
-        "source ~/qnx/800/qnxsdp-env.sh\nWORKSPACE=$PWD\ncd boost/tools/build\ngit apply $WORKSPACE/build-files/ports/boost/tools_qnx.patch\ncd $WORKSPACE\nPREFIX=\"/usr/local\" QNX_PROJECT_ROOT=\"$(pwd)/boost\" make -C build-files/ports/boost install -j$(nproc)\nPREFIX=\"/usr/local\" QNX_PROJECT_ROOT=\"$(pwd)/gtsam\" INSTALL_TESTS=\"false\" make -C build-files/ports/gtsam install -j$(nproc)",
         "source ~/qnx/800/qnxsdp-env.sh\nWORKSPACE=$PWD\ncd boost/tools/build\ngit apply $WORKSPACE/build-files/ports/boost/tools_qnx.patch\ncd $WORKSPACE\nQNX_PROJECT_ROOT=\"$(pwd)/boost\" make -C build-files/ports/boost install\nQNX_PROJECT_ROOT=\"$(pwd)/gtsam\" INSTALL_TESTS=\"false\" make -C build-files/ports/gtsam install"
       ]
     },
     {
       "name": "harfbuzz",
       "workflow": "harfbuzz.yml",
+      "job": "build",
       "port_dir": "harfbuzz",
       "kind": "upstream",
       "sources": [
@@ -1439,6 +1504,7 @@
     {
       "name": "icu",
       "workflow": "icu.yml",
+      "job": "build",
       "port_dir": "icu",
       "kind": "fork",
       "sources": [
@@ -1456,6 +1522,7 @@
     {
       "name": "jansson",
       "workflow": "jansson.yml",
+      "job": "build",
       "port_dir": "muslflt",
       "kind": "fork",
       "sources": [
@@ -1479,6 +1546,7 @@
     {
       "name": "kineto",
       "workflow": "kineto.yml",
+      "job": "build",
       "port_dir": "kineto",
       "kind": "fork",
       "sources": [
@@ -1496,6 +1564,7 @@
     {
       "name": "lely-core",
       "workflow": "lely-core.yml",
+      "job": "build",
       "port_dir": "lely-core",
       "kind": "fork",
       "sources": [
@@ -1513,6 +1582,7 @@
     {
       "name": "libcamera",
       "workflow": "libcamera.yml",
+      "job": "build",
       "port_dir": "libyaml",
       "kind": "fork",
       "sources": [
@@ -1536,6 +1606,7 @@
     {
       "name": "libdatrie",
       "workflow": "libdatrie.yml",
+      "job": "build",
       "port_dir": "libdatrie",
       "kind": "no-source",
       "sources": [],
@@ -1546,6 +1617,7 @@
     {
       "name": "libev",
       "workflow": "libev.yml",
+      "job": "build",
       "port_dir": "libev",
       "kind": "fork",
       "sources": [
@@ -1563,6 +1635,7 @@
     {
       "name": "libevent",
       "workflow": "libevent.yml",
+      "job": "build",
       "port_dir": "libevent",
       "kind": "fork",
       "sources": [
@@ -1580,6 +1653,7 @@
     {
       "name": "libexpat",
       "workflow": "libexpat.yml",
+      "job": "build",
       "port_dir": "libexpat",
       "kind": "upstream",
       "sources": [
@@ -1597,6 +1671,7 @@
     {
       "name": "libffi",
       "workflow": "libffi.yml",
+      "job": "build",
       "port_dir": "libffi",
       "kind": "upstream",
       "sources": [
@@ -1614,6 +1689,7 @@
     {
       "name": "libiconv",
       "workflow": "libiconv.yml",
+      "job": "build",
       "port_dir": "libiconv",
       "kind": "no-source",
       "sources": [],
@@ -1624,6 +1700,7 @@
     {
       "name": "libjson",
       "workflow": "libjson.yml",
+      "job": "build",
       "port_dir": "libjson",
       "kind": "upstream",
       "sources": [
@@ -1641,6 +1718,7 @@
     {
       "name": "libmetal",
       "workflow": "libmetal.yml",
+      "job": "build",
       "port_dir": "libmetal",
       "kind": "fork",
       "sources": [
@@ -1658,6 +1736,7 @@
     {
       "name": "libpng",
       "workflow": "libpng.yml",
+      "job": "build",
       "port_dir": "libpng",
       "kind": "upstream",
       "sources": [
@@ -1673,8 +1752,9 @@
       ]
     },
     {
-      "name": "libretro-cores",
+      "name": "libretro-cores.libretro_2048",
       "workflow": "libretro-cores.yml",
+      "job": "libretro_2048",
       "port_dir": "RetroPie",
       "kind": "upstream",
       "sources": [
@@ -1683,19 +1763,55 @@
           "ref": null,
           "path": "libretro-2048",
           "submodules": false
-        },
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nPREFIX=\"/usr/local\" make -C build-files/ports/RetroPie/libretro-cores/2048 JLEVEL=$(nproc)"
+      ]
+    },
+    {
+      "name": "libretro-cores.libretro_mrboom",
+      "workflow": "libretro-cores.yml",
+      "job": "libretro_mrboom",
+      "port_dir": "RetroPie",
+      "kind": "upstream",
+      "sources": [
         {
           "repository": "Javanaise/mrboom-libretro",
           "ref": null,
           "path": "mrboom-libretro",
           "submodules": true
-        },
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nPREFIX=\"/usr/local\" make -C build-files/ports/RetroPie/libretro-cores/mrboom JLEVEL=$(nproc)"
+      ]
+    },
+    {
+      "name": "libretro-cores.libretro_test",
+      "workflow": "libretro-cores.yml",
+      "job": "libretro_test",
+      "port_dir": "RetroPie",
+      "kind": "upstream",
+      "sources": [
         {
           "repository": "libretro/libretro-samples",
           "ref": null,
           "path": "libretro-samples",
           "submodules": false
-        },
+        }
+      ],
+      "commands": [
+        "source ~/qnx/800/qnxsdp-env.sh\nPREFIX=\"/usr/local\" make -C build-files/ports/RetroPie/libretro-cores/test JLEVEL=$(nproc)"
+      ]
+    },
+    {
+      "name": "libretro-cores.libretro_retro8",
+      "workflow": "libretro-cores.yml",
+      "job": "libretro_retro8",
+      "port_dir": "RetroPie",
+      "kind": "upstream",
+      "sources": [
         {
           "repository": "Jakz/retro8",
           "ref": null,
@@ -1704,15 +1820,13 @@
         }
       ],
       "commands": [
-        "source ~/qnx/800/qnxsdp-env.sh\nPREFIX=\"/usr/local\" make -C build-files/ports/RetroPie/libretro-cores/2048 JLEVEL=$(nproc)",
-        "source ~/qnx/800/qnxsdp-env.sh\nPREFIX=\"/usr/local\" make -C build-files/ports/RetroPie/libretro-cores/mrboom JLEVEL=$(nproc)",
-        "source ~/qnx/800/qnxsdp-env.sh\nPREFIX=\"/usr/local\" make -C build-files/ports/RetroPie/libretro-cores/test JLEVEL=$(nproc)",
         "source ~/qnx/800/qnxsdp-env.sh\nPREFIX=\"/usr/local\" make -C build-files/ports/RetroPie/libretro-cores/retro8 JLEVEL=$(nproc)"
       ]
     },
     {
       "name": "libsndfile",
       "workflow": "libsndfile.yml",
+      "job": "build",
       "port_dir": "libsndfile",
       "kind": "upstream",
       "sources": [
@@ -1730,6 +1844,7 @@
     {
       "name": "libssh2",
       "workflow": "libssh2.yml",
+      "job": "build",
       "port_dir": "libssh2",
       "kind": "fork",
       "sources": [
@@ -1747,6 +1862,7 @@
     {
       "name": "libthai",
       "workflow": "libthai.yml",
+      "job": "build",
       "port_dir": "libthai",
       "kind": "no-source",
       "sources": [],
@@ -1757,6 +1873,7 @@
     {
       "name": "libturbo-jpeg",
       "workflow": "libturbo-jpeg.yml",
+      "job": "build",
       "port_dir": "libjpeg-turbo",
       "kind": "upstream",
       "sources": [
@@ -1774,6 +1891,7 @@
     {
       "name": "libusb",
       "workflow": "libusb.yml",
+      "job": "build",
       "port_dir": "libusb",
       "kind": "fork",
       "sources": [
@@ -1791,6 +1909,7 @@
     {
       "name": "libuv",
       "workflow": "libuv.yml",
+      "job": "build",
       "port_dir": "libuv",
       "kind": "fork",
       "sources": [
@@ -1808,6 +1927,7 @@
     {
       "name": "libwebsockets",
       "workflow": "libwebsockets.yml",
+      "job": "build",
       "port_dir": "libuv",
       "kind": "fork",
       "sources": [
@@ -1832,6 +1952,7 @@
     {
       "name": "libxkbcommon",
       "workflow": "libxkbcommon.yml",
+      "job": "build",
       "port_dir": "libxkbcommon",
       "kind": "fork",
       "sources": [
@@ -1855,6 +1976,7 @@
     {
       "name": "libxml2",
       "workflow": "libxml2.yml",
+      "job": "build_source",
       "port_dir": "libxml2",
       "kind": "fork",
       "sources": [
@@ -1872,6 +1994,7 @@
     {
       "name": "libyaml",
       "workflow": "libyaml.yml",
+      "job": "build",
       "port_dir": "libyaml",
       "kind": "fork",
       "sources": [
@@ -1889,6 +2012,7 @@
     {
       "name": "lighttpd1.4",
       "workflow": "lighttpd1.4.yml",
+      "job": "build",
       "port_dir": "lighttpd1.4",
       "kind": "fork",
       "sources": [
@@ -1906,6 +2030,7 @@
     {
       "name": "lldpd",
       "workflow": "lldpd.yml",
+      "job": "build",
       "port_dir": "lldpd",
       "kind": "fork",
       "sources": [
@@ -1923,6 +2048,7 @@
     {
       "name": "lmbench",
       "workflow": "lmbench.yml",
+      "job": "build",
       "port_dir": "lmbench",
       "kind": "fork",
       "sources": [
@@ -1938,8 +2064,9 @@
       ]
     },
     {
-      "name": "lua",
+      "name": "lua.build",
       "workflow": "lua.yml",
+      "job": "build",
       "port_dir": "muslflt",
       "kind": "fork",
       "sources": [
@@ -1954,7 +2081,19 @@
           "ref": null,
           "path": "muslflt",
           "submodules": false
-        },
+        }
+      ],
+      "commands": [
+        "if [[ \"${{ matrix.qnx_env}}\" == 800 ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse \n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/muslflt\" make -C build-files/ports/muslflt/ install\nBUILD_TESTING=\"ON\" QNX_PROJECT_ROOT=\"$(pwd)/lua\" make -C build-files/ports/lua install"
+      ]
+    },
+    {
+      "name": "lua.build_no_muslflt",
+      "workflow": "lua.yml",
+      "job": "build_no_muslflt",
+      "port_dir": "lua",
+      "kind": "fork",
+      "sources": [
         {
           "repository": "qnx-ports/lua",
           "ref": null,
@@ -1963,13 +2102,13 @@
         }
       ],
       "commands": [
-        "if [[ \"${{ matrix.qnx_env}}\" == 800 ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse \n  source ~/qnx/710/qnxsdp-env.sh\nfi\nQNX_PROJECT_ROOT=\"$(pwd)/muslflt\" make -C build-files/ports/muslflt/ install\nBUILD_TESTING=\"ON\" QNX_PROJECT_ROOT=\"$(pwd)/lua\" make -C build-files/ports/lua install",
         "if [[ \"${{ matrix.qnx_env}}\" == 800 ]]; then\n  source ~/qnx/800/qnxsdp-env.sh\nelse \n  source ~/qnx/710/qnxsdp-env.sh\nfi\nrm build-files/ports/lua/LuaMakefile.qnx \nmv build-files/ports/lua/LuaMakefileNoMuslflt.qnx build-files/ports/lua/LuaMakefile.qnx \nBUILD_TESTING=\"ON\" QNX_PROJECT_ROOT=\"$(pwd)/lua\" make -C build-files/ports/lua install"
       ]
     },
     {
       "name": "lz4",
       "workflow": "lz4.yml",
+      "job": "build",
       "port_dir": "lz4",
       "kind": "no-source",
       "sources": [],
@@ -1980,6 +2119,7 @@
     {
       "name": "mame",
       "workflow": "mame.yml",
+      "job": "build",
       "port_dir": "SDL",
       "kind": "mixed",
       "sources": [
@@ -2027,6 +2167,7 @@
     {
       "name": "memory",
       "workflow": "memory.yml",
+      "job": "build",
       "port_dir": "memory",
       "kind": "upstream",
       "sources": [
@@ -2044,6 +2185,7 @@
     {
       "name": "minicom",
       "workflow": "minicom.yml",
+      "job": "build",
       "port_dir": "minicom",
       "kind": "no-source",
       "sources": [],
@@ -2054,6 +2196,7 @@
     {
       "name": "mosquitto",
       "workflow": "mosquitto.yml",
+      "job": "build",
       "port_dir": "mosquitto",
       "kind": "fork",
       "sources": [
@@ -2071,6 +2214,7 @@
     {
       "name": "mpfr",
       "workflow": "mpfr.yml",
+      "job": "build",
       "port_dir": "gmp",
       "kind": "no-source",
       "sources": [],
@@ -2082,6 +2226,7 @@
     {
       "name": "muslflt",
       "workflow": "muslflt.yml",
+      "job": "build",
       "port_dir": "muslflt",
       "kind": "fork",
       "sources": [
@@ -2099,6 +2244,7 @@
     {
       "name": "nanosvg",
       "workflow": "nanosvg.yml",
+      "job": "build",
       "port_dir": "nanosvg",
       "kind": "upstream",
       "sources": [
@@ -2116,6 +2262,7 @@
     {
       "name": "nettle",
       "workflow": "nettle.yml",
+      "job": "build",
       "port_dir": "nettle",
       "kind": "upstream",
       "sources": [
@@ -2133,6 +2280,7 @@
     {
       "name": "nghttp2",
       "workflow": "nghttp2.yml",
+      "job": "build",
       "port_dir": "libev",
       "kind": "mixed",
       "sources": [
@@ -2162,6 +2310,7 @@
     {
       "name": "ntpsec",
       "workflow": "ntpsec.yml",
+      "job": "build",
       "port_dir": "NTPsec",
       "kind": "no-source",
       "sources": [],
@@ -2172,6 +2321,7 @@
     {
       "name": "numpy",
       "workflow": "numpy.yml",
+      "job": "build",
       "port_dir": "numpy",
       "kind": "fork",
       "sources": [
@@ -2189,6 +2339,7 @@
     {
       "name": "numpy2",
       "workflow": "numpy2.yml",
+      "job": "build",
       "port_dir": "numpy2",
       "kind": "fork",
       "sources": [
@@ -2206,6 +2357,7 @@
     {
       "name": "oneTBB",
       "workflow": "oneTBB.yml",
+      "job": "build",
       "port_dir": "oneTBB",
       "kind": "fork",
       "sources": [
@@ -2223,6 +2375,7 @@
     {
       "name": "onnx",
       "workflow": "onnx.yml",
+      "job": "build",
       "port_dir": "protobuf",
       "kind": "fork",
       "sources": [
@@ -2258,6 +2411,7 @@
     {
       "name": "onnxruntime",
       "workflow": "onnxruntime.yml",
+      "job": "build",
       "port_dir": "onnxruntime",
       "kind": "fork",
       "sources": [
@@ -2275,6 +2429,7 @@
     {
       "name": "openal-soft",
       "workflow": "openal-soft.yml",
+      "job": "build",
       "port_dir": "libsndfile",
       "kind": "upstream",
       "sources": [
@@ -2299,6 +2454,7 @@
     {
       "name": "opencv",
       "workflow": "opencv.yml",
+      "job": "build",
       "port_dir": "muslflt",
       "kind": "fork",
       "sources": [
@@ -2328,6 +2484,7 @@
     {
       "name": "pandas",
       "workflow": "pandas.yml",
+      "job": "build",
       "port_dir": "numpy",
       "kind": "fork",
       "sources": [
@@ -2351,6 +2508,7 @@
     {
       "name": "pcre2",
       "workflow": "pcre2.yml",
+      "job": "build",
       "port_dir": "pcre2",
       "kind": "upstream",
       "sources": [
@@ -2368,6 +2526,7 @@
     {
       "name": "perl5",
       "workflow": "perl5.yml",
+      "job": "build",
       "port_dir": "perl5",
       "kind": "fork",
       "sources": [
@@ -2391,6 +2550,7 @@
     {
       "name": "pistache",
       "workflow": "pistache.yml",
+      "job": "build",
       "port_dir": "libevent",
       "kind": "fork",
       "sources": [
@@ -2415,6 +2575,7 @@
     {
       "name": "pixman",
       "workflow": "pixman.yml",
+      "job": "build",
       "port_dir": "pixman",
       "kind": "upstream",
       "sources": [
@@ -2432,6 +2593,7 @@
     {
       "name": "protobuf",
       "workflow": "protobuf.yml",
+      "job": "build",
       "port_dir": "protobuf",
       "kind": "fork",
       "sources": [
@@ -2449,6 +2611,7 @@
     {
       "name": "pugixml",
       "workflow": "pugixml.yml",
+      "job": "build",
       "port_dir": "pugixml",
       "kind": "upstream",
       "sources": [
@@ -2466,6 +2629,7 @@
     {
       "name": "pytorch",
       "workflow": "pytorch.yml",
+      "job": "build-2_3_1",
       "port_dir": "pytorch",
       "kind": "fork",
       "sources": [
@@ -2474,22 +2638,16 @@
           "ref": "qnx_v2.3.1",
           "path": "pytorch",
           "submodules": true
-        },
-        {
-          "repository": "qnx-ports/pytorch",
-          "ref": "qnx_v1.13.0",
-          "path": "pytorch",
-          "submodules": true
         }
       ],
       "commands": [
-        "WORKSPACE=$PWD\nsource ~/qnx/800/qnxsdp-env.sh\nsource /usr/local/qnx/env/bin/activate\ncd pytorch\npip install -r requirements.txt\ncd $WORKSPACE/build-files/ports/pytorch\n./scripts/v2.3.1/patch.sh $(pwd)/patches/v2.3.1 $WORKSPACE/pytorch\ncd $WORKSPACE\nexport BUILD_PYTORCH_MOBILE_WITH_HOST_TOOLCHAIN=1\nQNX_PROJECT_ROOT=\"$(pwd)/pytorch\" make -C build-files/ports/pytorch clean\nBUILD_TESTING=ON BUILD_LITE_INTERPRETER=ON QNX_PROJECT_ROOT=\"$(pwd)/pytorch\" make -C build-files/ports/pytorch install",
-        "WORKSPACE=$PWD\nsource ~/qnx/710/qnxsdp-env.sh\nsource /usr/local/qnx/env/bin/activate\ncd pytorch\npip install -r requirements.txt\ncd $WORKSPACE/build-files/ports/pytorch\n./scripts/v1.13.0/patch.sh $(pwd)/patches/v1.13.0 $WORKSPACE/pytorch\ncd $WORKSPACE\nexport BUILD_PYTORCH_MOBILE_WITH_HOST_TOOLCHAIN=1\nQNX_PROJECT_ROOT=\"$(pwd)/pytorch\" make -C build-files/ports/pytorch clean\nBUILD_TESTING=ON BUILD_LITE_INTERPRETER=ON BUILD_CAFFE2=OFF BUILD_PYTHON=OFF QNX_PROJECT_ROOT=\"$(pwd)/pytorch\" make -C build-files/ports/pytorch install"
+        "WORKSPACE=$PWD\nsource ~/qnx/800/qnxsdp-env.sh\nsource /usr/local/qnx/env/bin/activate\ncd pytorch\npip install -r requirements.txt\ncd $WORKSPACE/build-files/ports/pytorch\n./scripts/v2.3.1/patch.sh $(pwd)/patches/v2.3.1 $WORKSPACE/pytorch\ncd $WORKSPACE\nexport BUILD_PYTORCH_MOBILE_WITH_HOST_TOOLCHAIN=1\nQNX_PROJECT_ROOT=\"$(pwd)/pytorch\" make -C build-files/ports/pytorch clean\nBUILD_TESTING=ON BUILD_LITE_INTERPRETER=ON QNX_PROJECT_ROOT=\"$(pwd)/pytorch\" make -C build-files/ports/pytorch install"
       ]
     },
     {
       "name": "qt",
       "workflow": "qt.yml",
+      "job": "build",
       "port_dir": "qt",
       "kind": "upstream",
       "sources": [
@@ -2505,8 +2663,9 @@
       ]
     },
     {
-      "name": "rapidjson",
+      "name": "rapidjson.build_master",
       "workflow": "rapidjson.yml",
+      "job": "build_master",
       "port_dir": "rapidjson",
       "kind": "fork",
       "sources": [
@@ -2515,7 +2674,19 @@
           "ref": "qnx-master",
           "path": "rapidjson",
           "submodules": false
-        },
+        }
+      ],
+      "commands": [
+        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nOSLIST=\"nto\" QNX_PROJECT_ROOT=\"$(pwd)/rapidjson\" make -C build-files/ports/rapidjson install"
+      ]
+    },
+    {
+      "name": "rapidjson.build_v110",
+      "workflow": "rapidjson.yml",
+      "job": "build_v110",
+      "port_dir": "rapidjson",
+      "kind": "fork",
+      "sources": [
         {
           "repository": "qnx-ports/rapidjson",
           "ref": "qnx-v1.1.0",
@@ -2524,13 +2695,13 @@
         }
       ],
       "commands": [
-        "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nOSLIST=\"nto\" QNX_PROJECT_ROOT=\"$(pwd)/rapidjson\" make -C build-files/ports/rapidjson install",
         "if [ \"${{ matrix.qnx_env }}\" == \"710\" ]; then\n  source ~/qnx/710/qnxsdp-env.sh\nelse\n  source ~/qnx/800/qnxsdp-env.sh\nfi\nOSLIST=\"nto\" QNX_PROJECT_ROOT=\"$(pwd)/rapidjson\" make -C build-files/ports/rapidjson install"
       ]
     },
     {
       "name": "re2",
       "workflow": "re2.yml",
+      "job": "build",
       "port_dir": "googletest",
       "kind": "fork",
       "sources": [
@@ -2572,6 +2743,7 @@
     {
       "name": "restbed",
       "workflow": "restbed.yml",
+      "job": "build",
       "port_dir": "restbed",
       "kind": "fork",
       "sources": [
@@ -2589,6 +2761,7 @@
     {
       "name": "ros2-humble",
       "workflow": "ros2-humble.yml",
+      "job": "build",
       "port_dir": "googletest",
       "kind": "mixed",
       "sources": [
@@ -2612,6 +2785,7 @@
     {
       "name": "ros2-jazzy",
       "workflow": "ros2-jazzy.yml",
+      "job": "build",
       "port_dir": "googletest",
       "kind": "mixed",
       "sources": [
@@ -2635,6 +2809,7 @@
     {
       "name": "rtl-sdr",
       "workflow": "rtl-sdr.yml",
+      "job": "build",
       "port_dir": "libusb",
       "kind": "fork",
       "sources": [
@@ -2658,6 +2833,7 @@
     {
       "name": "ruy",
       "workflow": "ruy.yml",
+      "job": "build",
       "port_dir": "ruy",
       "kind": "fork",
       "sources": [
@@ -2675,6 +2851,7 @@
     {
       "name": "s2n-tls",
       "workflow": "s2n-tls.yml",
+      "job": "build",
       "port_dir": "s2n-tls",
       "kind": "fork",
       "sources": [
@@ -2692,6 +2869,7 @@
     {
       "name": "sleef",
       "workflow": "sleef.yml",
+      "job": "build",
       "port_dir": "sleef",
       "kind": "upstream",
       "sources": [
@@ -2709,6 +2887,7 @@
     {
       "name": "sqlite",
       "workflow": "sqlite.yml",
+      "job": "build",
       "port_dir": "sqlite",
       "kind": "upstream",
       "sources": [
@@ -2726,6 +2905,7 @@
     {
       "name": "sqlite_orm",
       "workflow": "sqlite_orm.yml",
+      "job": "build",
       "port_dir": "sqlite_orm",
       "kind": "upstream",
       "sources": [
@@ -2743,6 +2923,7 @@
     {
       "name": "sscep",
       "workflow": "sscep.yml",
+      "job": "build",
       "port_dir": "sscep",
       "kind": "fork",
       "sources": [
@@ -2760,6 +2941,7 @@
     {
       "name": "strongswan",
       "workflow": "strongswan.yml",
+      "job": "build",
       "port_dir": "strongswan",
       "kind": "no-source",
       "sources": [],
@@ -2770,6 +2952,7 @@
     {
       "name": "sysbench",
       "workflow": "sysbench.yml",
+      "job": "build",
       "port_dir": "sysbench",
       "kind": "fork",
       "sources": [
@@ -2787,6 +2970,7 @@
     {
       "name": "tensorflow",
       "workflow": "tensorflow.yml",
+      "job": "build",
       "port_dir": "numpy",
       "kind": "fork",
       "sources": [
@@ -2810,6 +2994,7 @@
     {
       "name": "tinyxml2",
       "workflow": "tinyxml2.yml",
+      "job": "build",
       "port_dir": "tinyxml2",
       "kind": "fork",
       "sources": [
@@ -2827,6 +3012,7 @@
     {
       "name": "tree",
       "workflow": "tree.yml",
+      "job": "build",
       "port_dir": "tree",
       "kind": "upstream",
       "sources": [
@@ -2844,6 +3030,7 @@
     {
       "name": "trompeloeil",
       "workflow": "trompeloeil.yml",
+      "job": "build",
       "port_dir": "trompeloeil",
       "kind": "upstream",
       "sources": [
@@ -2861,6 +3048,7 @@
     {
       "name": "unbound",
       "workflow": "unbound.yml",
+      "job": "build",
       "port_dir": "unbound",
       "kind": "fork",
       "sources": [
@@ -2878,6 +3066,7 @@
     {
       "name": "vim",
       "workflow": "vim.yml",
+      "job": "build",
       "port_dir": "vim",
       "kind": "upstream",
       "sources": [
@@ -2895,6 +3084,7 @@
     {
       "name": "vsomeip",
       "workflow": "vsomeip.yml",
+      "job": "build",
       "port_dir": "boost",
       "kind": "mixed",
       "sources": [
@@ -2924,6 +3114,7 @@
     {
       "name": "zlib",
       "workflow": "zlib.yml",
+      "job": "build",
       "port_dir": "zlib",
       "kind": "upstream",
       "sources": [
@@ -2941,6 +3132,7 @@
     {
       "name": "zstd",
       "workflow": "zstd.yml",
+      "job": "build",
       "port_dir": "zstd",
       "kind": "upstream",
       "sources": [

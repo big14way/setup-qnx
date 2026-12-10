@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Print the "port mode" pairs one shard of the sweep builds, one pair per line.
 
-Every port is built at the ref QNX's pipeline pins. Ports with at least one source that is not a
-qnx-ports fork are also built at that source's current default branch.
+Every build is run as QNX's pipeline runs it, at the refs it pins. Builds with at least one source
+that is not a qnx-ports fork are also run with that source at its current default branch.
 
 Usage: select_ports.py <shard> <shards> [--only name,name] [--ports sweep/ports.json]
 """
@@ -13,13 +13,10 @@ from pathlib import Path
 
 def pairs(ports, shard, shards, only=()):
     chosen = []
-    for index, port in enumerate(sorted(ports, key=lambda p: p["name"].lower())):
-        if only:
-            if port["name"] not in only:
-                continue
-        elif index % shards != shard:
-            continue
-        if not port["sources"]:
+    wanted = [port for port in sorted(ports, key=lambda p: p["name"].lower())
+              if not only or port["name"] in only]
+    for index, port in enumerate(wanted):
+        if index % shards != shard:
             continue
         chosen.append((port["name"], "pinned"))
         if any(not s["repository"].startswith("qnx-ports/") for s in port["sources"]):
@@ -36,8 +33,6 @@ def main(argv=None):
     args = parser.parse_args(argv)
     ports = json.loads(Path(args.ports).read_text())["ports"]
     only = tuple(name for name in args.only.split(",") if name)
-    if only and args.shard != 0:
-        return 0
     for name, mode in pairs(ports, args.shard, args.shards, only):
         print(name, mode)
     return 0
