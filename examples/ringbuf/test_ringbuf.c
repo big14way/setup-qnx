@@ -5,6 +5,7 @@
 
 #include <pthread.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/utsname.h>
 
@@ -49,6 +50,35 @@ static void test_wraparound(void)
         ok = ok && ringbuf_read(&rb, out, 3) == 3 && memcmp(in, out, 3) == 0;
     }
     check(ok, "100 writes and reads across the wrap point");
+    ringbuf_free(&rb);
+}
+
+/* Push random-sized chunks through a large buffer. */
+static void test_random_chunks(void)
+{
+    static char in[60000];
+    static char out[60000];
+    ringbuf_t rb;
+    size_t largest = 0;
+    int ok = 1;
+    int i;
+
+    for (i = 0; i < (int)sizeof(in); i++) {
+        in[i] = (char)(i * 31 + 7);
+    }
+    printf("# RAND_MAX is %d here\n", RAND_MAX);
+    ringbuf_init(&rb, 65536);
+    srand(1);
+    for (i = 0; i < 200; i++) {
+        size_t n = (size_t)rand() % sizeof(in) + 1;
+        if (n > largest) {
+            largest = n;
+        }
+        ok = ok && ringbuf_write(&rb, in, n) == n;
+        ok = ok && ringbuf_read(&rb, out, n) == n && memcmp(in, out, n) == 0;
+    }
+    check(ok, "200 random-sized chunks pass through intact");
+    check(largest > 40000, "the random chunks include large ones (over 40000 bytes)");
     ringbuf_free(&rb);
 }
 
@@ -111,6 +141,7 @@ int main(void)
     }
     test_basics();
     test_wraparound();
+    test_random_chunks();
     test_threads();
     printf("1..%d\n", test_number);
     return failures == 0 ? 0 : 1;
